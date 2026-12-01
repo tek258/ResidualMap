@@ -1,0 +1,4 @@
+# Testler için (uygulamayı çalıştırmak için gerekmez): python -m pytest app/server/test_api.py
+-r requirements-app.txt
+pytest
+httpx2      # FastAPI/Starlette test istemcisi (Starlette 1.8+)

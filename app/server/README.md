@@ -57,5 +57,6 @@ npm run build    # app/server/static/ güncellenir; bunu da commit'leyin
 Testler (sayıların ekibin sonuçlarıyla aynı kaldığını denetler):
 
 ```powershell
+pip install -r requirements-test.txt
 python -m pytest app/server/test_api.py
 ```
