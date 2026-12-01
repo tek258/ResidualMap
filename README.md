@@ -28,6 +28,16 @@ katmanlı bir savunma tasarlar ve savunma öncesi/sonrası artık riski ölçer.
 4. **Savunma Mimarisi** — WAF, IDS/IPS, SIEM, IAM ve ağ segmentasyonu ile katmanlı savunma kur
 5. **Artık Risk Ölçümü** — Savunma öncesi ve sonrası riski karşılaştır
 
+## Uygulamayı çalıştırma
+
+```powershell
+pip install -r requirements-app.txt
+python app/server/main.py        # yeni arayüz, http://localhost:8000
+```
+
+Ayrıntılar: [app/server/README.md](app/server/README.md). Tarama ve yeni analiz akışı şimdilik eski
+Streamlit uygulamasında: `streamlit run app/main.py` ([app/docs/README.md](app/docs/README.md)).
+
 ## Klasör Yapısı
     residualmap/
     ├── docs/ → notlar, özetler, mimari diyagramlar, toplantı notları

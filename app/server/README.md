@@ -1,0 +1,61 @@
+# ResidualMap arayüzü (FastAPI + React)
+
+Streamlit uygulamasının yerini alacak yeni arayüz. Hesap kodu değişmedi: ekranlar `app/pipeline/`,
+ekibin scriptleri (`ai/onlem_secimi.py`, `graph/`, `defense/test-waf.sh`) ve dondurulmuş sonuç
+dosyaları üzerinden çalışır.
+
+## Çalıştırma
+
+Repo kök dizininde:
+
+```powershell
+pip install -r requirements-app.txt
+python app/server/main.py
+```
+
+Tarayıcıda http://localhost:8000 açılır. Sunucu yalnızca bu bilgisayardan erişilebilir. Derlenmiş ön yüz
+`app/server/static/` içinde geldiği için **Node gerekmez**.
+
+## Ekranlar
+
+| Sekme | Ne gösterir |
+|---|---|
+| Genel bakış | Açık / zayıf / kesik yollar, kritik varlıklar, önce yapılacak önlemler, en riskli açık yollar |
+| Saldırı yolları | Liste (filtre, sayfalama, yol ayrıntısı) ve katmanlı grafik (kontroller öncesi / bugün / %30 planı sonrası; zafiyete tıklayınca "nasıl ulaşılıyor, neden bu varlığa gidiyor") |
+| Zafiyetler | AI ve CVSS skorları yan yana, ayrışanlar işaretli; "Model ne düşündü?" paneli |
+| Savunma | `test-waf.sh` sonuçları: saldırı ve kontrol istekleri yan yana. Lab açıksa "Testi çalıştır" betiği gerçekten çalıştırır |
+| Önlem planı | "Riski %X azalt" hedefine en az eforla ulaşan önlemler ve uygulama sırası |
+| Analizler | Ortam durumu, geçmiş analizler. Yeni analiz sihirbazı şimdilik önizleme |
+
+## Henüz yapılmayanlar
+
+- **Yeni analiz akışı** (tarama, bulgu seçimi, grafik üretimi, AI skorlama) bağlanmadı. Bu adımlar
+  şimdilik eski uygulamada: `streamlit run app/main.py`.
+- Ekranlar **referans analizi** (ekibin dondurulmuş sonuçları) gösterir; bir çalıştırmanın sonuçlarını
+  açma ikinci adımda gelecek.
+- Ortamı başlatma/durdurma, AI izi ve çalıştırma raporu henüz yeni arayüzde yok.
+
+## Geliştirme
+
+| | Nerede |
+|---|---|
+| API | `app/server/main.py` (uç noktalar), `referans.py` (ekran verileri), `plan.py`, `savunma.py`, `ortam_durum.py` |
+| Ekranda görünen adlar | `app/server/etiketler.py`, zafiyet açıklamaları `app/server/aciklama.py` |
+| Renkler, yazı tipi | `app/web/src/index.css` (tasarım token'ları) |
+| Ortak parçalar | `app/web/src/bilesenler/ortak.tsx` |
+| Ekranlar | `app/web/src/sayfalar/` |
+
+Ön yüzü değiştirmek için Node 20+ gerekir:
+
+```powershell
+cd app/web
+npm install
+npm run dev      # http://localhost:5173, API için python app/server/main.py açık olmalı
+npm run build    # app/server/static/ güncellenir; bunu da commit'leyin
+```
+
+Testler (sayıların ekibin sonuçlarıyla aynı kaldığını denetler):
+
+```powershell
+python -m pytest app/server/test_api.py
+```

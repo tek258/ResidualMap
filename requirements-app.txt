@@ -2,3 +2,5 @@ streamlit>=1.40
 pyvis>=0.3
 networkx>=3.0
 pandas
+fastapi>=0.110
+uvicorn>=0.29
