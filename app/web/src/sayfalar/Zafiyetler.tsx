@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useApi, type Durum, type Zafiyet } from "../api";
 import { useAnalizAdresi } from "../analiz";
+import ModelPaneli from "../bilesenler/ModelPaneli";
 import { DURUM_ROZET, Durumlu, Haplar, Kart, Metrik, Nokta, Rozet, SayfaBasligi, Sayfalama, Secici, birlestir, sayfala } from "../bilesenler/ortak";
 
 const DURUM_AD: Record<Durum, string> = { acik: "Açık", zayifladi: "Zayıfladı", kesildi: "Korunuyor" };
@@ -10,7 +11,7 @@ const AYRISMA = 1.5;
 const fark = (z: Zafiyet) => (z.ai === null || z.cvss === null ? 0 : z.ai - z.cvss);
 
 export default function Zafiyetler() {
-  const { veri, hata } = useApi<Zafiyet[]>(useAnalizAdresi("/api/zafiyetler"));
+  const { veri, hata, yenile } = useApi<Zafiyet[]>(useAnalizAdresi("/api/zafiyetler"));
   const [durum, setDurum] = useState<"hepsi" | Durum>("hepsi");
   const [kaynak, setKaynak] = useState("hepsi");
   const [sira, setSira] = useState<"ai" | "cvss">("ai");
@@ -107,11 +108,7 @@ export default function Zafiyetler() {
                       <div className="rakam text-[26px] font-semibold">{z.cvss?.toFixed(1) ?? "—"}</div>
                       <div className="text-xs text-ikincil">{Math.abs(f) < 0.05 ? "AI ile aynı" : `AI ${f > 0 ? "daha yüksek" : "daha düşük"} (${f > 0 ? "+" : ""}${f.toFixed(1)})`}</div></div>
                   </div>
-                  <div>
-                    <h3 className="mt-0 mb-1.5 text-[15px] font-semibold">Model ne düşündü?</h3>
-                    <blockquote lang="en" className="m-0 rounded-xl bg-zemin px-4 py-3 text-sm">{z.ai_gerekce ?? "Bu kayıt için gerekçe yok."}</blockquote>
-                    <p className="mt-1.5 mb-0 text-xs text-ikincil">Modelin kendi cümlesi (qwen2.5:7b, yerel). Hesap yapmaz; kanıtın türüne ve etkisine bakıp bir risk bandı seçer.</p>
-                  </div>
+                  <ModelPaneli z={z} skorlandi={yenile} />
                   <div className="flex flex-col gap-3.5 text-sm">
                     <div><div className="font-semibold">Nasıl ulaşılıyor?</div><div>{z.nasil}</div></div>
                     <div><div className="font-semibold">Saldırgan ne elde ediyor?</div><div>{z.kazanim}</div></div>

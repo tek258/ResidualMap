@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import AnalizSeridi from "./bilesenler/AnalizSeridi";
 import UstMenu from "./bilesenler/UstMenu";
 import { AnalizSaglayici } from "./analiz";
+import AiIzi from "./sayfalar/AiIzi";
 import Analizler from "./sayfalar/Analizler";
 import GenelBakis from "./sayfalar/GenelBakis";
 import Grafik from "./sayfalar/Grafik";
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/savunma" element={<Savunma />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/analizler" element={<Analizler />} />
+          <Route path="/ai-izi" element={<AiIzi />} />
           <Route path="*" element={<p>Bu sayfa yok.</p>} />
         </Routes>
       </main>

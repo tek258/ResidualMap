@@ -17,10 +17,10 @@ if str(APP_DIR) not in sys.path:          # config ve pipeline modülleri app/ a
     sys.path.insert(0, str(APP_DIR))
 
 from fastapi import Body, FastAPI, HTTPException, Query          # noqa: E402
-from fastapi.responses import FileResponse                     # noqa: E402
+from fastapi.responses import FileResponse, HTMLResponse       # noqa: E402
 from fastapi.staticfiles import StaticFiles                    # noqa: E402
 
-from server import akis, isler, kaynak, ortam_durum, plan, referans, savunma   # noqa: E402
+from server import akis, isler, kaynak, ortam_durum, plan, referans, savunma, yapay_zeka   # noqa: E402
 
 STATIC = Path(__file__).resolve().parent / "static"
 HOST, PORT = "127.0.0.1", 8000
@@ -141,6 +141,52 @@ def grafik_uret(run_id: str):
 @app.post("/api/analizler/{run_id}/skorla")
 def skorla(run_id: str, hepsi: bool = Body(False, embed=True)):
     return _hata(akis.skorla_baslat, run_id, hepsi)
+
+
+# --- Yerel AI ---
+
+@app.get("/api/zafiyetler/{vid}/prompt")
+def zafiyet_prompt(vid: str, analiz: str = kaynak.REFERANS):
+    return _hata(yapay_zeka.prompt_bilgisi, _k(analiz), vid)
+
+
+@app.post("/api/zafiyetler/{vid}/skorla")
+def zafiyet_skorla(vid: str, analiz: str = kaynak.REFERANS):
+    return _hata(yapay_zeka.canli_skorla, _k(analiz), vid)
+
+
+@app.get("/api/plan/aciklama")
+def plan_aciklamasi(analiz: str = kaynak.REFERANS, kesintisiz: bool = False, sira: int = 2):
+    i = isler.bul(yapay_zeka.plan_anahtari(_k(analiz), kesintisiz, sira))
+    return i.ozet() if i else None
+
+
+@app.post("/api/plan/aciklama")
+def plan_acikla(analiz: str = Body(kaynak.REFERANS), kesintisiz: bool = Body(False), sira: int = Body(2)):
+    return _hata(yapay_zeka.plan_acikla_baslat, _k(analiz), kesintisiz, sira)
+
+
+@app.get("/api/ai-iz")
+def ai_izi(analiz: str = kaynak.REFERANS):
+    return yapay_zeka.iz(_k(analiz)) if analiz != kaynak.REFERANS else yapay_zeka.iz(kaynak.al())
+
+
+@app.get("/api/analizler/{run_id}/rapor")
+def rapor(run_id: str):
+    html = _hata(yapay_zeka.rapor, _k(run_id))
+    return HTMLResponse(html, headers={"Content-Disposition": f'attachment; filename="residualmap-rapor-{run_id}.html"'})
+
+
+# --- Ortamı başlatma ---
+
+@app.post("/api/ortam/baslat")
+def ortam_baslat():
+    return ortam_durum.baslat()
+
+
+@app.post("/api/ortam/durdur")
+def ortam_durdur():
+    return _hata(ortam_durum.durdur)
 
 
 @app.get("/api/isler/{anahtar}")

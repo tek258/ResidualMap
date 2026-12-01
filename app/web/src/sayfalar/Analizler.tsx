@@ -41,6 +41,7 @@ export default function Analizler() {
   const [hata, setHata] = useState<string | null>(null);
   const [mesgul, setMesgul] = useState(false);
   const aktifAdim = adim ?? adimTahmini(d);
+  const [ortamIs_, setOrtamIs] = useIs(null, () => setOrtamAdres(`/api/ortam?yenile=true&t=${Date.now()}`));
   const tazele = () => { durum.yenile(); gecmis.yenile(); };
 
   useEffect(() => { setAdim(null); setHata(null); }, [taslak]);
@@ -68,10 +69,15 @@ export default function Analizler() {
             {b.ad}<span className="text-ikincil">· {b.mesaj}</span>
           </span>
         )) : <span className="text-sm text-ikincil">Denetleniyor…</span>}
-        <span className="ml-auto flex gap-5 text-sm font-medium">
+        <span className="ml-auto flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
           <button type="button" className="text-vurgu hover:text-vurgu-koyu" onClick={() => setOrtamAdres(`/api/ortam?yenile=true&t=${Date.now()}`)}>Durumu yenile</button>
           {ortam && <a href={ortam.pano_url} target="_blank" rel="noreferrer">Savunma panosu ↗</a>}
+          {ortam?.lab_hazir && <button type="button" className="text-acik-metin" disabled={mesgul}
+            onClick={() => calistir(async () => { await gonder("/api/ortam/durdur"); setOrtamAdres(`/api/ortam?yenile=true&t=${Date.now()}`); })}>Lab'ı durdur</button>}
+          {ortam && !(ortam.lab_hazir && ortam.ai_hazir) && <button type="button" className={anaDugme} disabled={ortamIs_?.durum === "calisiyor"}
+            onClick={() => calistir(async () => setOrtamIs(await gonder<IsDurumu>("/api/ortam/baslat")))}>Ortamı başlat</button>}
         </span>
+        {ortamIs_ && <div className="basis-full"><IsIzleyici is_={ortamIs_} gunluk /></div>}
       </Kart>
 
       <Kart className="flex flex-col gap-6 px-8 py-7.5">
@@ -139,7 +145,10 @@ export default function Analizler() {
                     <span className="rakam">{a.zafiyet ?? "—"}</span><span className="rakam">{a.yol ?? "—"}</span>
                     <span className="text-right font-medium">
                       {a.acilabilir
-                        ? (a.id !== analiz && <button type="button" className="text-vurgu" onClick={() => { sec(a.id); git("/"); }}>Aç</button>)
+                        ? <span className="flex justify-end gap-3">
+                            {a.id !== REFERANS && <a href={`/api/analizler/${a.id}/rapor`}>Rapor</a>}
+                            {a.id !== analiz && <button type="button" className="text-vurgu" onClick={() => { sec(a.id); git("/"); }}>Aç</button>}
+                          </span>
                         : <button type="button" className="text-vurgu" onClick={() => { taslakSec(a.id); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Devam et</button>}
                     </span>
                   </div>

@@ -104,3 +104,9 @@ def test_ornek_veriyle_analiz_akisi():
 def test_gecersiz_analiz_kimligi():
     assert c.get("/api/ozet?analiz=../../etc").status_code == 404
     assert c.get("/api/analizler/yok-boyle").status_code in (404, 409)
+
+
+def test_modele_giden_prompt_ve_rapor():
+    p = c.get("/api/zafiyetler/V035/prompt").json()
+    assert "libc6" in p["kanit"] and p["model"] and len(p["prompt"]) > 1000
+    assert c.get("/api/analizler/referans/rapor").status_code == 409    # rapor çalıştırma için

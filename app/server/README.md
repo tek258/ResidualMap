@@ -27,11 +27,17 @@ Tarayıcıda http://localhost:8000 açılır. Sunucu yalnızca bu bilgisayardan 
 | Önlem planı | "Riski %X azalt" hedefine en az eforla ulaşan önlemler ve uygulama sırası |
 | Analizler | Ortam durumu; yeni analiz (hedef → tarama → bulgu seçimi ve grafiğe bağlantı → grafik ve AI skoru); analizleri açma. Açık analiz bütün sonuç sekmelerine yansır |
 
+## Yerel AI
+
+Ollama açıksa (Analizler → "Ortamı başlat" açar): Zafiyetler'de "Modele giden prompt" ve "Şimdi canlı skorla",
+Önlem planında "Planı AI ile açıkla", Analizler'de yeni bulgular için "AI'ya sor" ve "modelle skorla".
+Bütün çağrılar sağ üstteki **AI izi** sayfasında görünür. Referans analizde canlı skor yalnızca gösterilir;
+ekibin dondurulmuş sonuçları değişmez.
+
 ## Henüz yapılmayanlar
 
 - Yeni bulguların grafiğe bağlantısını elle düzeltme (hedef, giriş, yetkinlik). Şimdilik ekip kuralı,
   MITRE CWE ve AI önerisi kullanılır; elle düzeltme Streamlit'te (`streamlit run app/main.py`, 3. adım).
-- Ortamı başlatma/durdurma, AI izi, canlı skorlama ve prompt, plan açıklaması, çalıştırma raporu.
 
 ## Geliştirme
 

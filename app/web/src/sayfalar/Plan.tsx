@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useApi, type Plan as PlanVeri } from "../api";
 import { useAnalizAdresi } from "../analiz";
+import PlanAciklamasi from "../bilesenler/PlanAciklamasi";
 import { Durumlu, Kart, Metrik, SayfaBasligi, birlestir } from "../bilesenler/ortak";
 
 const ZORLUK_RENK = { Kolay: "bg-[#ecfdf3] text-[#067647]", Orta: "bg-vurgu-acik text-vurgu-koyu", Zor: "bg-acik-zemin text-acik-metin" };
@@ -64,6 +65,7 @@ export default function Plan() {
                 )}
               </Kart>
 
+              {p.ulasilabilir && <PlanAciklamasi kesintisiz={kesintisiz} sira={hedef} />}
               {p.ulasilabilir && (
                 <Kart className="px-8 py-7">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">

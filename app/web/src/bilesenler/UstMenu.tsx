@@ -30,7 +30,10 @@ export default function UstMenu() {
             {s.ad}
           </NavLink>
         ))}
-        <NavLink to="/analizler" className="ml-auto flex items-center gap-2 text-[13px] text-ikincil hover:text-metin">
+        <NavLink to="/ai-izi" className={({ isActive }) => birlestir("ml-auto flex items-center gap-1.5 text-[13px]", isActive ? "font-semibold text-metin" : "text-ikincil hover:text-metin")}>
+          <span className="rounded-full bg-[#ece9fd] px-1.5 text-[11px] font-semibold text-[#4b3fc0]">AI</span>AI izi
+        </NavLink>
+        <NavLink to="/analizler" className="flex items-center gap-2 text-[13px] text-ikincil hover:text-metin">
           <span aria-hidden className={birlestir("size-2 rounded-full", veri?.lab_hazir ? "bg-[#12b76a]" : "bg-soluk")} />
           {durum}
         </NavLink>
