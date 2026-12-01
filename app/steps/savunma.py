@@ -8,7 +8,7 @@ import streamlit.components.v1 as components
 
 from config import GRAFANA_PANO, GRAFANA_URL, GRAPH_DIR, TARGETS
 from pipeline import ai_skor, runs, saldiri_testi
-from steps import isler, ortak, tema
+from steps import isler, ortak, somuru_panel, tema
 
 
 def render():
@@ -67,6 +67,8 @@ def render():
         if pano.ok:
             st.caption("Panoda olayların görünmesi 5-10 saniye sürebilir; zaman aralığını "
                        "\"Son 15 dakika\" seçin.")
+
+    somuru_panel.render(run_id, docker.ok and konteyner.ok)
 
     _once_sonra_grafik()
 
