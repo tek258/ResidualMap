@@ -1,7 +1,7 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useApi, type Durum, type Zafiyet } from "../api";
-import { useAnalizAdresi } from "../analiz";
+import { useAnaliz, useAnalizAdresi } from "../analiz";
+import { useKalici } from "../kalici";
 import ModelPaneli from "../bilesenler/ModelPaneli";
 import { DURUM_ROZET, Durumlu, Haplar, Kart, Metrik, Nokta, Rozet, SayfaBasligi, Sayfalama, Secici, birlestir, sayfala } from "../bilesenler/ortak";
 
@@ -12,11 +12,12 @@ const fark = (z: Zafiyet) => (z.ai === null || z.cvss === null ? 0 : z.ai - z.cv
 
 export default function Zafiyetler() {
   const { veri, hata, yenile } = useApi<Zafiyet[]>(useAnalizAdresi("/api/zafiyetler"));
-  const [durum, setDurum] = useState<"hepsi" | Durum>("hepsi");
-  const [kaynak, setKaynak] = useState("hepsi");
-  const [sira, setSira] = useState<"ai" | "cvss">("ai");
-  const [sayfa, setSayfa] = useState(0);
-  const [secili, setSecili] = useState("V035");
+  const { analiz } = useAnaliz();
+  const [durum, setDurum] = useKalici<"hepsi" | Durum>(`zaf.durum.${analiz}`, "hepsi");
+  const [kaynak, setKaynak] = useKalici(`zaf.kaynak.${analiz}`, "hepsi");
+  const [sira, setSira] = useKalici<"ai" | "cvss">("zaf.sira", "ai");
+  const [sayfa, setSayfa] = useKalici(`zaf.sayfa.${analiz}`, 0);
+  const [secili, setSecili] = useKalici(`zaf.secili.${analiz}`, "V035");
 
   return (
     <>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { gonder, useApi, type Analiz, type AnalizDurumu, type Baglanti, type BulguOzeti, type IsDurumu, type Ortam, type Savunma } from "../api";
 import { REFERANS, useAnaliz } from "../analiz";
+import { useKalici, yaz } from "../kalici";
 import IsIzleyici, { useIs } from "../bilesenler/IsIzleyici";
 import { Durumlu, Kart, SayfaBasligi, Secici, birlestir } from "../bilesenler/ortak";
 
@@ -37,16 +38,22 @@ export default function Analizler() {
   const [taslak, setTaslak] = useState<string | null>(taslakOku);
   const durum = useApi<AnalizDurumu>(taslak ? `/api/analizler/${taslak}` : null);
   const d = taslak ? durum.veri : null;
-  const [adim, setAdim] = useState<number | null>(null);
+  const [adim, setAdim] = useKalici<number | null>(`analiz.adim.${taslak}`, null);
   const [hata, setHata] = useState<string | null>(null);
   const [mesgul, setMesgul] = useState(false);
   const aktifAdim = adim ?? adimTahmini(d);
-  const [ortamIs_, setOrtamIs] = useIs(null, () => setOrtamAdres(`/api/ortam?yenile=true&t=${Date.now()}`));
+  // "Ortamı başlat" sürerken sayfadan çıkılıp dönülürse ilerleme yeniden görünsün
+  const [acilis] = useState(() => Date.now());
+  const ortamIsi = useApi<IsDurumu>(`/api/isler/ortam?t=${acilis}`).veri;
+  const [ortamIs_, setOrtamIs] = useIs(ortamIsi, () => setOrtamAdres(`/api/ortam?yenile=true&t=${Date.now()}`));
   const tazele = () => { durum.yenile(); gecmis.yenile(); };
 
-  useEffect(() => { setAdim(null); setHata(null); }, [taslak]);
+  useEffect(() => { setHata(null); }, [taslak]);
 
-  const taslakSec = (id: string | null, a: number | null = null) => { taslakYaz(id); setTaslak(id); setAdim(a); };
+  const taslakSec = (id: string | null, a: number | null = null) => {
+    taslakYaz(id); setTaslak(id);
+    if (id) yaz(`analiz.adim.${id}`, a);
+  };
   const calistir = async (f: () => Promise<unknown>) => {
     setHata(null); setMesgul(true);
     try { await f(); } catch (e) { setHata((e as Error).message); } finally { setMesgul(false); }
@@ -174,7 +181,7 @@ type AdimOrtak = { d: AnalizDurumu; calistir: (f: () => Promise<unknown>) => voi
 const KISA_AD: Record<string, string> = { zap: "ZAP", trivy: "Trivy", challenges: "challenge" };
 
 function TaramaAdimi({ d, labHazir, sonraki, tazele, calistir, mesgul }: AdimOrtak & { labHazir: boolean; sonraki: () => void; tazele: () => void }) {
-  const [yontem, setYontem] = useState<Record<string, Yontem>>(() =>
+  const [yontem, setYontem] = useKalici<Record<string, Yontem>>(`analiz.yontem.${d.id}`,
     Object.fromEntries(KAYNAKLAR.map(([k]) => [k, labHazir ? "canli" : "repo"])));
   const [is_, setIs] = useIs(d.isler.tarama, () => sonraki());
   const suruyor = is_?.durum === "calisiyor";
@@ -208,7 +215,7 @@ function TaramaAdimi({ d, labHazir, sonraki, tazele, calistir, mesgul }: AdimOrt
 function BulguAdimi({ d, sonraki, tazele, calistir, mesgul }: AdimOrtak & { sonraki: () => void; tazele: () => void }) {
   const ozet = useApi<BulguOzeti>(`/api/analizler/${d.id}/bulgular`).veri;
   const bag = useApi<Baglanti>(`/api/analizler/${d.id}/baglanti`);
-  const [secim, setSecim] = useState<"kural" | "envanter">((d.bulgular?.secim as "kural" | "envanter") ?? "kural");
+  const [secim, setSecim] = useKalici<"kural" | "envanter">(`analiz.secim.${d.id}`, (d.bulgular?.secim as "kural" | "envanter") ?? "kural");
   const [is_, setIs] = useIs(d.isler.baglanti, () => bag.yenile());
   const [hepsi, setHepsi] = useState(false);
   if (!ozet) return <p className="m-0 text-ikincil" role="status">Ham veri okunuyor…</p>;
@@ -274,7 +281,7 @@ function BulguAdimi({ d, sonraki, tazele, calistir, mesgul }: AdimOrtak & { sonr
 }
 
 function GrafikAdimi({ d, yenile, calistir, mesgul, ac }: AdimOrtak & { yenile: () => void; ac: () => void }) {
-  const [ozet, setOzet] = useState<{ zafiyet: number; kenar: number; yol: number; hedefsiz: number; ai: { hazir: number; model: number; eksik: number } } | null>(null);
+  const [ozet, setOzet] = useKalici<{ zafiyet: number; kenar: number; yol: number; hedefsiz: number; ai: { hazir: number; model: number; eksik: number } } | null>(`analiz.grafik.${d.id}`, null);
   const [is_, setIs] = useIs(d.isler.skorla, () => yenile());
   const eksik = ozet?.ai.eksik ?? 0;
   const g = ozet ?? (d.grafik && { ...d.grafik, hedefsiz: 0, ai: null });

@@ -191,10 +191,9 @@ def ortam_durdur():
 
 @app.get("/api/isler/{anahtar}")
 def is_durumu(anahtar: str):
+    """İşin durumu; böyle bir iş hiç başlatılmadıysa null (sayfa açılırken sürmekte olan işi sormak için)."""
     i = isler.bul(anahtar)
-    if not i:
-        raise HTTPException(404, "Böyle bir iş yok.")
-    return i.ozet()
+    return i.ozet() if i else None
 
 
 @app.post("/api/isler/{anahtar}/iptal")

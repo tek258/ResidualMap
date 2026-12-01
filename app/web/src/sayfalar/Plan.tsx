@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { useApi, type Plan as PlanVeri } from "../api";
 import { useAnalizAdresi } from "../analiz";
+import { useKalici } from "../kalici";
 import PlanAciklamasi from "../bilesenler/PlanAciklamasi";
 import { Durumlu, Kart, Metrik, SayfaBasligi, birlestir } from "../bilesenler/ortak";
 
@@ -8,8 +8,8 @@ const ZORLUK_RENK = { Kolay: "bg-[#ecfdf3] text-[#067647]", Orta: "bg-vurgu-acik
 const etiket = "rounded-full px-2.5 py-0.5 text-xs font-medium";
 
 export default function Plan() {
-  const [kesintisiz, setKesintisiz] = useState(false);
-  const [hedef, setHedef] = useState(2);       // planlar dizisinde sıra: %10, %20, %30, %40, %50, en fazla
+  const [kesintisiz, setKesintisiz] = useKalici("plan.kesintisiz", false);
+  const [hedef, setHedef] = useKalici("plan.hedef", 2);       // planlar dizisinde sıra: %10, %20, %30, %40, %50, en fazla
   const { veri, hata } = useApi<PlanVeri>(useAnalizAdresi(`/api/plan?kesintisiz=${kesintisiz}`));
 
   return (

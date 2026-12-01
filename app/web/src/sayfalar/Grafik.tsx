@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useApi, type Grafik as GrafikVeri, type Mod, type Zafiyet } from "../api";
 import YolBasligi from "../bilesenler/YolBasligi";
-import { useAnalizAdresi } from "../analiz";
+import { useAnaliz, useAnalizAdresi } from "../analiz";
+import { useKalici } from "../kalici";
 import { DURUM_AD, DURUM_CIZGI, DURUM_ROZET, Durumlu, Haplar, Kart, Nokta, Rozet, birlestir } from "../bilesenler/ortak";
 
 const MOD_AD: Record<Mod, string> = { once: "Kontroller öncesi", bugun: "Bugün", plan: "%30 planı sonrası" };
@@ -11,8 +11,9 @@ const ADIM_RENK = ["bg-cizgi-acik text-kesik-metin", "bg-vurgu-acik text-vurgu-k
 export default function Grafik() {
   const { veri, hata } = useApi<GrafikVeri>(useAnalizAdresi("/api/grafik"));
   const zaf = useApi<Zafiyet[]>(useAnalizAdresi("/api/zafiyetler")).veri;
-  const [mod, setMod] = useState<Mod>("bugun");
-  const [secim, setSecili] = useState("V002");
+  const { analiz } = useAnaliz();
+  const [mod, setMod] = useKalici<Mod>("grafik.mod", "bugun");
+  const [secim, setSecili] = useKalici(`grafik.secili.${analiz}`, "V002");
 
   return (
     <>

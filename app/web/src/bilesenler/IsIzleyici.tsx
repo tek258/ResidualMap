@@ -11,7 +11,8 @@ export function useIs(baslangic: IsDurumu | null, bitti?: (i: IsDurumu) => void)
     const t = setTimeout(async () => {
       const r = await fetch(`/api/isler/${encodeURIComponent(is_.anahtar)}`);
       if (!r.ok) return;
-      const j: IsDurumu = await r.json();
+      const j: IsDurumu | null = await r.json();
+      if (!j) return;           // sunucu yeniden başlatıldıysa iş artık yok
       setIs(j);
       if (j.durum !== "calisiyor") bitti?.(j);
     }, 1500);

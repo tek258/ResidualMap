@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useApi, type Durum, type Plan, type Yol } from "../api";
 import YolBasligi from "../bilesenler/YolBasligi";
-import { useAnalizAdresi } from "../analiz";
+import { useAnaliz, useAnalizAdresi } from "../analiz";
+import { useKalici } from "../kalici";
 import { DURUM_ROZET, Durumlu, Haplar, Kart, Nokta, Rozet, Sayfalama, birlestir, sayfala } from "../bilesenler/ortak";
 
 type Filtre = "hepsi" | Durum;
@@ -16,9 +17,10 @@ const ACIKLAMA: Record<Durum, [string, string]> = {
 export default function Yollar() {
   const { veri, hata } = useApi<Yol[]>(useAnalizAdresi("/api/yollar"));
   const plan = useApi<Plan>(useAnalizAdresi("/api/plan")).veri;
-  const [filtre, setFiltre] = useState<Filtre>("acik");
-  const [sayfa, setSayfa] = useState(0);
-  const [secili, setSecili] = useState<number | null>(null);
+  const { analiz } = useAnaliz();
+  const [filtre, setFiltre] = useKalici<Filtre>(`yollar.filtre.${analiz}`, "acik");
+  const [sayfa, setSayfa] = useKalici(`yollar.sayfa.${analiz}`, 0);
+  const [secili, setSecili] = useKalici<number | null>(`yollar.secili.${analiz}`, null);
 
   const sirali = useMemo(() => [...(veri ?? [])].sort((a, b) => (b.risk_bugun ?? -1) - (a.risk_bugun ?? -1) || (b.risk_once ?? -1) - (a.risk_once ?? -1) || a.id - b.id), [veri]);
   const liste = sirali.filter((y) => filtre === "hepsi" || y.durum.bugun === filtre);

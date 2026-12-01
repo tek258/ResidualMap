@@ -91,7 +91,7 @@ export interface Baglanti {
 
 const onbellek = new Map<string, unknown>();
 
-/** GET isteği; aynı adres ikinci kez istenince önbellekten anında döner. `yenile` önbelleği atlar. */
+/** GET isteği. Aynı adres yeniden istenince önceki yanıt anında gösterilir, güncel hali arka planda gelir. */
 export function useApi<T>(adres: string | null): { veri: T | null; hata: string | null; yenile: () => void } {
   const [veri, setVeri] = useState<T | null>(() => (adres ? (onbellek.get(adres) as T) ?? null : null));
   const [hata, setHata] = useState<string | null>(null);
@@ -99,7 +99,9 @@ export function useApi<T>(adres: string | null): { veri: T | null; hata: string 
   useEffect(() => {
     let iptal = false;
     if (!adres) { setVeri(null); return; }
-    if (surum === 0 && onbellek.has(adres)) { setVeri(onbellek.get(adres) as T); return; }
+    // Eldeki veri hemen gösterilir, güncel hali arka planda çekilir (sayfaya dönüldüğünde eski kalmasın)
+    if (surum === 0 && onbellek.has(adres)) setVeri(onbellek.get(adres) as T);
+    else if (surum === 0) setVeri(null);
     fetch(adres)
       .then(async (r) => {
         if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail ?? `HTTP ${r.status}`);

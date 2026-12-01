@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { useApi, type Ortam } from "../api";
 import { birlestir } from "./ortak";
@@ -12,7 +13,8 @@ const SEKMELER = [
 ];
 
 export default function UstMenu() {
-  const { veri } = useApi<Ortam>("/api/ortam");
+  const { veri, yenile } = useApi<Ortam>("/api/ortam");
+  useEffect(() => { const t = setInterval(yenile, 30000); return () => clearInterval(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const durum = !veri ? "Ortam denetleniyor…"
     : veri.lab_hazir ? (veri.ai_hazir ? "Lab hazır · AI açık" : "Lab hazır · AI kapalı")
     : "Lab kapalı · referans sonuçlar";

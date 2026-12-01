@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { gonder, useApi, type Ortam, type Ozet, type Savunma as SavunmaVeri, type SavunmaTesti } from "../api";
 import { Durumlu, Kart, Metrik, SayfaBasligi, birlestir } from "../bilesenler/ortak";
+import { useKalici } from "../kalici";
 
 const TUR: Record<SavunmaTesti["tur"], [string, string]> = {
   saldiri: ["bg-savunma text-white", "bg-savunma-acik text-savunma"],
@@ -15,7 +16,7 @@ export default function Savunma() {
   const ozet = useApi<Ozet>("/api/ozet").veri;
   const ortam = useApi<Ortam>("/api/ortam").veri;
   const [goster, setGoster] = useState<number | null>(null);    // null: hepsi görünür
-  const [uyari, setUyari] = useState<string | null>(null);
+  const [uyari, setUyari] = useKalici<string | null>("savunma.uyari", null);
   const onceki = useRef(veri?.calisma.durum);
   const calisiyor = veri?.calisma.durum === "calisiyor";
 

@@ -116,8 +116,10 @@ def _arka_planda(args, cwd=None):
     """Süreci uygulamadan bağımsız başlatır (uygulama kapansa da çalışmaya devam eder)."""
     ek = {}
     if SISTEM == "Windows":
-        ek["creationflags"] = (subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
-                               | getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        # DETACHED_PROCESS kullanılmaz: o bayrakla süreç konsolsuz kalır ve CREATE_NO_WINDOW yok sayılır;
+        # konsolsuz sürecin başlattığı her konsol programı (örneğin Ollama'nın model "runner"ı) yeni bir
+        # pencere açar. CREATE_NO_WINDOW süreç ağacına gizli bir konsol verir, uygulama kapansa da çalışır.
+        ek["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP | getattr(subprocess, "CREATE_NO_WINDOW", 0)
     else:
         ek["start_new_session"] = True
     subprocess.Popen(args, cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -245,6 +247,10 @@ def ollama_baslat():
     yol = _ollama_yolu()
     if not yol:
         return Sonuc(False, "Ollama bulunamadı. Kurulum: KURULUM.md (isteğe bağlı, yalnızca AI için).")
+    tepsi = Path(yol).with_name("ollama app.exe")
+    if SISTEM == "Windows" and tepsi.exists():
+        _arka_planda([str(tepsi)])     # tepsi uygulaması sunucuyu ve model süreçlerini pencere açmadan yönetir
+        return Sonuc(True, "Ollama başlatıldı.")
     _arka_planda([yol, "serve"])
     return Sonuc(True, "Ollama başlatıldı.")
 
