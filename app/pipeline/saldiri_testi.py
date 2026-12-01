@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from config import REPO_ROOT
+from pipeline.surec import PENCERESIZ
 
 BETIK = REPO_ROOT / "defense" / "test-waf.sh"
 # İki satır biçimi: "etiket -> HTTP 403  (beklenen 403) OK" (istek satırları) ve
@@ -105,7 +106,7 @@ def calistir(target, timeout=120):
     try:
         r = subprocess.run([bash_bul(), BETIK.name, target["tarayici_url"]], cwd=BETIK.parent,
                            capture_output=True, text=True, encoding="utf-8", errors="replace",
-                           timeout=timeout)
+                           timeout=timeout, **PENCERESIZ)
     except subprocess.TimeoutExpired:
         return Sonuc(False, f"Test {timeout} sn içinde bitmedi.", sure=time.time() - t0)
     satirlar = ayristir(r.stdout)

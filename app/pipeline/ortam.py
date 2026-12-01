@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from config import OLLAMA_URL, REPO_ROOT
+from pipeline.surec import PENCERESIZ
 
 DEFENSE_DIR = REPO_ROOT / "defense"
 SISTEM = platform.system()            # "Windows", "Darwin", "Linux"
@@ -104,7 +105,7 @@ class Sonuc:
 def _calistir(args, timeout=20, cwd=None):
     try:
         return subprocess.run(args, capture_output=True, text=True, timeout=timeout, cwd=cwd,
-                              encoding="utf-8", errors="replace")
+                              encoding="utf-8", errors="replace", **PENCERESIZ)
     except FileNotFoundError:
         return None
     except subprocess.TimeoutExpired:
@@ -187,7 +188,7 @@ def lab_baslat(satir_cb=None, timeout=1800):
     """`docker compose --profile siem up -d`. İlk seferde imajları indirir (birkaç GB)."""
     try:
         p = subprocess.Popen([*_compose(), "up", "-d"], cwd=DEFENSE_DIR, stdout=subprocess.PIPE,
-                             stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+                             stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", **PENCERESIZ)
     except FileNotFoundError:
         return Sonuc(False, "Docker komutu bulunamadı.")
     son, t0 = "", time.time()

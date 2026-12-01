@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 
 from config import RAW_DIR
 from pipeline.ortam import docker_komutu
+from pipeline.surec import PENCERESIZ
 
 ZAP_IMAGE = "ghcr.io/zaproxy/zaproxy:2.17.0"     # S5-K2 ile aynı sürüm (sabit)
 TRIVY_IMAGE = "aquasec/trivy:0.75.0"             # S5-K2 ile aynı sürüm (sabit)
@@ -135,7 +136,7 @@ def _calistir(cmd, timeout, on_line, stdout_dosyasi=None):
             cmd,
             stdout=out if out else subprocess.PIPE,
             stderr=subprocess.PIPE if out else subprocess.STDOUT,
-            text=True, encoding="utf-8", errors="replace",
+            text=True, encoding="utf-8", errors="replace", **PENCERESIZ,
         )
     except FileNotFoundError:
         if out:
