@@ -25,15 +25,13 @@ Tarayıcıda http://localhost:8000 açılır. Sunucu yalnızca bu bilgisayardan 
 | Zafiyetler | AI ve CVSS skorları yan yana, ayrışanlar işaretli; "Model ne düşündü?" paneli |
 | Savunma | `test-waf.sh` sonuçları: saldırı ve kontrol istekleri yan yana. Lab açıksa "Testi çalıştır" betiği gerçekten çalıştırır |
 | Önlem planı | "Riski %X azalt" hedefine en az eforla ulaşan önlemler ve uygulama sırası |
-| Analizler | Ortam durumu, geçmiş analizler. Yeni analiz sihirbazı şimdilik önizleme |
+| Analizler | Ortam durumu; yeni analiz (hedef → tarama → bulgu seçimi ve grafiğe bağlantı → grafik ve AI skoru); analizleri açma. Açık analiz bütün sonuç sekmelerine yansır |
 
 ## Henüz yapılmayanlar
 
-- **Yeni analiz akışı** (tarama, bulgu seçimi, grafik üretimi, AI skorlama) bağlanmadı. Bu adımlar
-  şimdilik eski uygulamada: `streamlit run app/main.py`.
-- Ekranlar **referans analizi** (ekibin dondurulmuş sonuçları) gösterir; bir çalıştırmanın sonuçlarını
-  açma ikinci adımda gelecek.
-- Ortamı başlatma/durdurma, AI izi ve çalıştırma raporu henüz yeni arayüzde yok.
+- Yeni bulguların grafiğe bağlantısını elle düzeltme (hedef, giriş, yetkinlik). Şimdilik ekip kuralı,
+  MITRE CWE ve AI önerisi kullanılır; elle düzeltme Streamlit'te (`streamlit run app/main.py`, 3. adım).
+- Ortamı başlatma/durdurma, AI izi, canlı skorlama ve prompt, plan açıklaması, çalıştırma raporu.
 
 ## Geliştirme
 

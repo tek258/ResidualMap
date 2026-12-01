@@ -8,19 +8,19 @@ export type DurumlarModa = Record<Mod, Durum>;
 export interface Onlem {
   id: string; ad: string; tur: string; efor_saat: number; zorluk: "Kolay" | "Orta" | "Zor";
   kesinti: "var" | "dusuk" | "yok"; kesinti_ad: string; zafiyetler: string[]; gerekce: string;
-  tek_basina_dusus: number; tek_basina_zayiflatan: number;
+  tek_basina_dusus: number; tek_basina_zayiflatan: number; otomatik: boolean;
 }
 
 export interface Yol {
   id: number; giris: string; hedef: string; zafiyetler: { id: string; ad: string }[];
-  risk_once: number; risk_bugun: number; durum: DurumlarModa; kontroller: string[];
+  risk_once: number | null; risk_bugun: number | null; durum: DurumlarModa; kontroller: string[];
 }
 
 export interface Ozet {
-  zafiyet: number; yol: number; varlik: number; durum: Record<Durum, number>;
+  zafiyet: number; yol: number; varlik: number; kaynak_sayisi: number; risksiz_yol: number; acik_bagimlilik: number; durum: Record<Durum, number>;
   zafiyet_riski: { once: number; sonra: number; azalma_yuzde: number };
   yol_riski: number; kesilenler_testle: boolean;
-  plan30: { onlem: number; yol_riski: number; azalma_yuzde: number };
+  plan30: { hedef: number | null; onlem: number; yol_riski: number; azalma_yuzde: number } | null;
   hedefler: { ad: string; risk: number; acik: number; zayifladi: number; kesildi: number }[];
   onlemler: Onlem[]; acik_yollar: Yol[];
 }
@@ -29,13 +29,13 @@ export interface Grafik {
   genislik: number; yukseklik: number;
   dugumler: { id: string; tur: "giris" | "zafiyet" | "hedef"; ad: string; x: number; y: number; w: number; durum?: DurumlarModa }[];
   kenarlar: { d: string; durum: DurumlarModa; dugumler: string[] }[];
-  yollar: { giris: string; hedef: string; giris_id: string; hedef_id: string; zafiyetler: string[]; durum: DurumlarModa; risk: number }[];
+  yollar: { giris: string; hedef: string; giris_id: string; hedef_id: string; zafiyetler: string[]; durum: DurumlarModa; risk: number | null }[];
 }
 
 export interface Zafiyet {
   id: string; ad: string; tam_ad: string; kaynak: string; cwe: string; cve: string | null;
   cvss: number | null; ai: number | null; ai_sinif: string | null; ai_gerekce: string | null;
-  durum: DurumlarModa; yol: number; emin_degil: boolean; kanit: string;
+  durum: DurumlarModa; yol: number; emin_degil: boolean; yeni: boolean; ai_kaynak: string | null; kanit: string;
   nasil: string; kazanim: string; neden: { hedef: string; metin: string; zincir: boolean }[]; durdur: string;
 }
 
@@ -48,7 +48,7 @@ export interface Savunma {
 
 export interface PlanAdimi { onlem: string; yol_riski: number; acik: number; zayifladi: number; kesildi: number }
 export interface Plan {
-  taban_yol_riski: number; taban_acik: number; en_fazla_yuzde: number;
+  taban_yol_riski: number; taban_acik: number; en_fazla_yuzde: number; yontem: "kesin" | "açgözlü";
   planlar: ({ hedef: number | null; ulasilabilir: false } | {
     hedef: number | null; ulasilabilir: true; efor_saat: number; yol_riski: number; azalma_yuzde: number; adimlar: PlanAdimi[];
   })[];
@@ -61,17 +61,44 @@ export interface Ortam {
   hedef: { ad: string; aciklama: string; adres: string; imaj: string };
 }
 
-export interface Analiz { id: string; ad: string; aciklama: string; tarih: string | null; zafiyet: number | null; yol: number | null; acik: boolean }
+export interface Analiz { id: string; ad: string; aciklama: string; tarih: string | null; zafiyet: number | null; yol: number | null; acilabilir: boolean; son_adim?: string }
+
+export interface IsDurumu {
+  anahtar: string; baslik: string; durum: "calisiyor" | "bitti" | "hata" | "iptal"; ilerleme: number | null;
+  mesaj: string; sure_sn: number; gunluk: string[]; hata: string; sonuc: unknown;
+}
+
+export interface AnalizDurumu {
+  id: string; olusturma: string; ornek_veri: boolean;
+  tarama: Record<string, { ad: string; yontem: string; ok: boolean; mesaj: string; ozet: Record<string, number> }>;
+  ham_veri: string[]; bulgular: { secim?: string; kayit: number; envanterden: number; yeni: number } | null;
+  grafik: { zafiyet: number; kenar: number; yol: number } | null;
+  envanter_var: boolean; grafik_var: boolean;
+  ai: { hazir: boolean; mesaj: string; model: string };
+  isler: Record<"tarama" | "baglanti" | "skorla", IsDurumu | null>;
+}
+
+export interface BulguOzeti {
+  aday: number; kaynaklar: Record<string, { ad: string; aday: number; kural: number }>;
+  kural: { toplam: number; envanterde: number; yeni: number };
+  envanter: { toplam: number; bulunan: number; bulunamayan: number; kaynagi_yok: number };
+}
+
+export interface Baglanti {
+  dagilim: Record<string, number>;
+  yeniler: { id: string; ad: string; cwe: string; hedef: string | null; kaynak: string | null; gerekce: string }[];
+}
 
 const onbellek = new Map<string, unknown>();
 
 /** GET isteği; aynı adres ikinci kez istenince önbellekten anında döner. `yenile` önbelleği atlar. */
-export function useApi<T>(adres: string): { veri: T | null; hata: string | null; yenile: () => void } {
-  const [veri, setVeri] = useState<T | null>(() => (onbellek.get(adres) as T) ?? null);
+export function useApi<T>(adres: string | null): { veri: T | null; hata: string | null; yenile: () => void } {
+  const [veri, setVeri] = useState<T | null>(() => (adres ? (onbellek.get(adres) as T) ?? null : null));
   const [hata, setHata] = useState<string | null>(null);
   const [surum, setSurum] = useState(0);
   useEffect(() => {
     let iptal = false;
+    if (!adres) { setVeri(null); return; }
     if (surum === 0 && onbellek.has(adres)) { setVeri(onbellek.get(adres) as T); return; }
     fetch(adres)
       .then(async (r) => {
@@ -86,8 +113,9 @@ export function useApi<T>(adres: string): { veri: T | null; hata: string | null;
 }
 
 /** POST isteği. Hata varsa sunucunun mesajını fırlatır. */
-export async function gonder<T = unknown>(adres: string): Promise<T> {
-  const r = await fetch(adres, { method: "POST" });
+export async function gonder<T = unknown>(adres: string, govde?: unknown): Promise<T> {
+  const r = await fetch(adres, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: govde === undefined ? undefined : JSON.stringify(govde) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.detail ?? `HTTP ${r.status}`);
   return j as T;

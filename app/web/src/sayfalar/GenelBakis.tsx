@@ -1,25 +1,27 @@
 import { Link } from "react-router-dom";
 import { useApi, type Ozet } from "../api";
+import { REFERANS, useAnaliz, useAnalizAdresi } from "../analiz";
 import { iyelik } from "../turkce";
 import { DurumCubugu, Durumlu, Kart, Lejant, Metrik, Rozet } from "../bilesenler/ortak";
 
 const sayi = (x: number) => x.toFixed(1);
 
 export default function GenelBakis() {
-  const { veri, hata } = useApi<Ozet>("/api/ozet");
+  const { veri, hata } = useApi<Ozet>(useAnalizAdresi("/api/ozet"));
+  const { analiz } = useAnaliz();
   return (
     <Durumlu veri={veri} hata={hata}>
       {(o) => (
         <div className="flex flex-col gap-12">
           <section className="flex max-w-[860px] flex-col gap-3">
-            <div className="text-[13px] text-ikincil">OWASP Juice Shop lab · {o.zafiyet} zafiyet, 3 kaynak · referans analiz</div>
+            <div className="text-[13px] text-ikincil">OWASP Juice Shop lab · {o.zafiyet} zafiyet, {o.kaynak_sayisi} kaynak · {analiz === REFERANS ? "referans analiz" : `analiz ${analiz}`}</div>
             <h1 className="m-0 text-[40px] leading-tight font-semibold tracking-tight">
               {o.varlik} kritik varlığa giden {o.yol} yolun{" "}
               <span className="text-acik">{iyelik(o.durum.acik)} hâlâ açık.</span>
             </h1>
             <p className="m-0 text-lg text-ikincil">
-              Mevcut kontroller {o.durum.kesildi} yolu kesiyor, {o.durum.zayifladi} yolu zayıflatıyor. Açık yolların çoğu
-              kütüphane açığı ve yama bekliyor; {o.plan30.onlem} önlemlik bir plan kalan yol riskini %{o.plan30.azalma_yuzde} azaltır.
+              Mevcut kontroller {o.durum.kesildi} yolu kesiyor, {o.durum.zayifladi} yolu zayıflatıyor.
+              {o.acik_bagimlilik > o.durum.acik / 2 ? " Açık yolların çoğu kütüphane açığı ve yama bekliyor" : " Açık yollar için önlem planına bakın"}{o.plan30 ? `; ${o.plan30.onlem} önlemlik bir plan kalan yol riskini %${o.plan30.azalma_yuzde} azaltır` : ""}.
             </p>
           </section>
 
@@ -36,11 +38,11 @@ export default function GenelBakis() {
             <Metrik etiket="Artık zafiyet riski" deger={<span className="text-savunma">−%{o.zafiyet_riski.azalma_yuzde}</span>}
               alt={`${Math.round(o.zafiyet_riski.once)} → ${Math.round(o.zafiyet_riski.sonra)}, kontroller açıkken`} />
             <Metrik etiket="Kalan yol riski" deger={sayi(o.yol_riski)} alt={`${o.yol} yolun toplam riski`} />
-            <Link to="/plan" className="block rounded-kart border border-vurgu-cizgi bg-vurgu-acik px-6 py-6 text-vurgu-koyu hover:text-vurgu-koyu">
-              <div className="text-sm">%30 hedefli plan ile</div>
+            {o.plan30 && <Link to="/plan" className="block rounded-kart border border-vurgu-cizgi bg-vurgu-acik px-6 py-6 text-vurgu-koyu hover:text-vurgu-koyu">
+              <div className="text-sm">{o.plan30.hedef ? `%${o.plan30.hedef} hedefli plan ile` : "En kapsamlı plan ile"}</div>
               <div className="rakam mt-1 text-[34px] font-semibold">{o.plan30.onlem} önlem</div>
               <div className="mt-2 text-[13px]">yol riski {sayi(o.yol_riski)} → {sayi(o.plan30.yol_riski)} · Planı aç →</div>
-            </Link>
+            </Link>}
           </section>
 
           <div className="flex flex-wrap items-start gap-7">
@@ -95,7 +97,7 @@ export default function GenelBakis() {
               {o.acik_yollar.map((y) => (
                 <Kart key={y.id} as="div" className="flex flex-col gap-3.5 px-6 py-6">
                   <div className="flex items-center justify-between">
-                    <Rozet className="bg-acik-zemin text-acik-metin">Açık · risk {sayi(y.risk_bugun)}</Rozet>
+                    <Rozet className="bg-acik-zemin text-acik-metin">Açık · risk {y.risk_bugun === null ? "—" : sayi(y.risk_bugun)}</Rozet>
                     <span className="text-[13px] text-ikincil">{y.kontroller.length ? y.kontroller.join(", ") : "Kontrol yok"}</span>
                   </div>
                   <div className="flex flex-col gap-1.5 text-sm">

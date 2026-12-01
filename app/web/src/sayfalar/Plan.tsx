@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useApi, type Plan as PlanVeri } from "../api";
+import { useAnalizAdresi } from "../analiz";
 import { Durumlu, Kart, Metrik, SayfaBasligi, birlestir } from "../bilesenler/ortak";
 
 const ZORLUK_RENK = { Kolay: "bg-[#ecfdf3] text-[#067647]", Orta: "bg-vurgu-acik text-vurgu-koyu", Zor: "bg-acik-zemin text-acik-metin" };
@@ -8,7 +9,7 @@ const etiket = "rounded-full px-2.5 py-0.5 text-xs font-medium";
 export default function Plan() {
   const [kesintisiz, setKesintisiz] = useState(false);
   const [hedef, setHedef] = useState(2);       // planlar dizisinde sıra: %10, %20, %30, %40, %50, en fazla
-  const { veri, hata } = useApi<PlanVeri>(`/api/plan?kesintisiz=${kesintisiz}`);
+  const { veri, hata } = useApi<PlanVeri>(useAnalizAdresi(`/api/plan?kesintisiz=${kesintisiz}`));
 
   return (
     <>
@@ -67,7 +68,8 @@ export default function Plan() {
                 <Kart className="px-8 py-7">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                     <h2 className="m-0 text-xl font-semibold">Yol haritası</h2>
-                    <span className="text-[13px] text-ikincil">Her adım, kalan önlemler içinde riski en çok düşüreni. İstediğiniz adımda durabilirsiniz.</span>
+                    <span className="text-[13px] text-ikincil">Her adım, kalan önlemler içinde riski en çok düşüreni. İstediğiniz adımda durabilirsiniz.
+                      {v.yontem === "açgözlü" && " Önlem sayısı fazla olduğu için bileşim açgözlü seçimle bulundu (en iyisi olmayabilir)."}</span>
                   </div>
                   <ol className="mt-5 mb-0 flex list-none flex-col p-0">
                     {p.adimlar.map((a, i) => {
@@ -80,6 +82,7 @@ export default function Plan() {
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="font-semibold">{o.ad}</span>
                               <span className={birlestir(etiket, ZORLUK_RENK[o.zorluk])}>{o.zorluk}</span>
+                              {o.otomatik && <span className={birlestir(etiket, "bg-cizgi-acik text-kesik-metin")} title={o.gerekce}>Otomatik öneri</span>}
                               <span className={birlestir(etiket, o.kesinti === "var" ? "bg-zayif-zemin text-zayif-metin" : "bg-cizgi-acik text-kesik-metin")}>
                                 {o.kesinti === "var" ? "Kesinti gerekir" : "Kesintisiz"}
                               </span>

@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useApi, type Durum, type Zafiyet } from "../api";
+import { useAnalizAdresi } from "../analiz";
 import { DURUM_ROZET, Durumlu, Haplar, Kart, Metrik, Nokta, Rozet, SayfaBasligi, Sayfalama, Secici, birlestir, sayfala } from "../bilesenler/ortak";
 
 const DURUM_AD: Record<Durum, string> = { acik: "Açık", zayifladi: "Zayıfladı", kesildi: "Korunuyor" };
 const SINIF_RENK: Record<string, string> = { Kritik: "#B42318", "Yüksek": "#F04438", Orta: "#FDB022", "Düşük": "#A3A9B8" };
 const AYRISMA = 1.5;
-const fark = (z: Zafiyet) => (z.ai ?? 0) - (z.cvss ?? 0);
+const fark = (z: Zafiyet) => (z.ai === null || z.cvss === null ? 0 : z.ai - z.cvss);
 
 export default function Zafiyetler() {
-  const { veri, hata } = useApi<Zafiyet[]>("/api/zafiyetler");
+  const { veri, hata } = useApi<Zafiyet[]>(useAnalizAdresi("/api/zafiyetler"));
   const [durum, setDurum] = useState<"hepsi" | Durum>("hepsi");
   const [kaynak, setKaynak] = useState("hepsi");
   const [sira, setSira] = useState<"ai" | "cvss">("ai");
@@ -43,7 +44,7 @@ export default function Zafiyetler() {
                   alt={`${sayDurum("zayifladi")} zayıfladı · ${sayDurum("kesildi")} kontrolle korunuyor`} />
                 <Metrik etiket="Kaynak" deger="3" alt={`${sayKaynak("Challenge")} challenge · ${sayKaynak("Trivy")} Trivy · ${sayKaynak("ZAP")} ZAP`} />
                 <Metrik tur="vurgu" etiket="AI ile CVSS ayrışıyor" deger={v.filter((x) => Math.abs(fark(x)) >= AYRISMA).length}
-                  alt="en az 1.5 puan fark · uzman uyumu AI 24/33, CVSS 19/33" />
+                  alt={`en az 1.5 puan fark${v.some((x) => x.ai === null) ? ` · ${v.filter((x) => x.ai === null).length} kayıtta AI skoru yok` : " · uzman uyumu AI 24/33, CVSS 19/33"}`} />
               </section>
 
               <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
@@ -72,7 +73,7 @@ export default function Zafiyetler() {
                             x.id === z.id ? "bg-vurgu-acik" : "hover:bg-zemin")}>
                           <span className="flex items-center gap-2 text-[13px] font-semibold"><Nokta durum={x.durum.bugun} />{x.id}</span>
                           <span className="min-w-0"><span className="block truncate font-medium">{x.ad}</span>
-                            <span className="block text-xs text-ikincil">{x.kaynak} · {x.cwe} · {x.ai_sinif ?? "AI skoru yok"}</span></span>
+                            <span className="block text-xs text-ikincil">{x.kaynak} · {x.cwe} · {x.ai_sinif ?? "AI skoru yok"}{x.yeni && " · yeni"}</span></span>
                           <span className="flex items-center gap-2">
                             <span aria-hidden className="h-1.5 flex-1 overflow-hidden rounded-full bg-cizgi-acik">
                               <span className="block h-full rounded-full" style={{ width: `${(x.ai ?? 0) * 10}%`, background: SINIF_RENK[x.ai_sinif ?? "Düşük"] }} />

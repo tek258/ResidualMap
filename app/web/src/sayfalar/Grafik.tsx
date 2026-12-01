@@ -2,16 +2,17 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useApi, type Grafik as GrafikVeri, type Mod, type Zafiyet } from "../api";
 import YolBasligi from "../bilesenler/YolBasligi";
+import { useAnalizAdresi } from "../analiz";
 import { DURUM_AD, DURUM_CIZGI, DURUM_ROZET, Durumlu, Haplar, Kart, Nokta, Rozet, birlestir } from "../bilesenler/ortak";
 
 const MOD_AD: Record<Mod, string> = { once: "Kontroller öncesi", bugun: "Bugün", plan: "%30 planı sonrası" };
 const ADIM_RENK = ["bg-cizgi-acik text-kesik-metin", "bg-vurgu-acik text-vurgu-koyu", "bg-acik-zemin text-acik-metin", "bg-savunma-acik text-savunma"];
 
 export default function Grafik() {
-  const { veri, hata } = useApi<GrafikVeri>("/api/grafik");
-  const zaf = useApi<Zafiyet[]>("/api/zafiyetler").veri;
+  const { veri, hata } = useApi<GrafikVeri>(useAnalizAdresi("/api/grafik"));
+  const zaf = useApi<Zafiyet[]>(useAnalizAdresi("/api/zafiyetler")).veri;
   const [mod, setMod] = useState<Mod>("bugun");
-  const [secili, setSecili] = useState("V002");
+  const [secim, setSecili] = useState("V002");
 
   return (
     <>
@@ -19,6 +20,8 @@ export default function Grafik() {
       <Durumlu veri={veri} hata={hata}>
         {(g) => {
           const say = (m: Mod) => g.yollar.filter((y) => y.durum[m] === "acik").length;
+          const secili = g.dugumler.some((d) => d.id === secim) ? secim : (g.dugumler.find((d) => d.tur === "zafiyet")?.id ?? g.dugumler[0]?.id);
+          if (!secili) return <p className="text-ikincil">Bu analizde saldırı yolu yok.</p>;
           const ilgili = new Set(g.kenarlar.filter((k) => k.dugumler.includes(secili)).flatMap((k) => k.dugumler));
           const dugum = g.dugumler.find((d) => d.id === secili)!;
           const z = zaf?.find((x) => x.id === secili);
@@ -107,7 +110,7 @@ export default function Grafik() {
                         <div key={i} className="flex items-start gap-2.5 border-t border-cizgi-acik py-2.5 text-sm">
                           <span className="mt-1.5"><Nokta durum={y.durum[mod]} /></span>
                           <div><div>{y.giris} → {y.zafiyetler.join(" → ")} → {y.hedef}</div>
-                            <div className="text-xs text-ikincil">{DURUM_AD[y.durum[mod]]} · risk {y.risk.toFixed(1)}</div></div>
+                            <div className="text-xs text-ikincil">{DURUM_AD[y.durum[mod]]} · risk {y.risk === null ? "—" : y.risk.toFixed(1)}</div></div>
                         </div>
                       ))}
                       <p className="mt-2.5 mb-0 text-[13px] text-ikincil">Bir zafiyete tıklayın; nasıl ulaşıldığını ve neden bu varlığa gittiğini görün.</p>
@@ -116,7 +119,7 @@ export default function Grafik() {
                   <Link to="/plan" className="text-sm font-medium">Bu yolları kapatan önlemler →</Link>
                 </Kart>
               </div>
-              <p className="m-0 text-[13px] text-ikincil">"%30 planı sonrası", Önlem planı ekranındaki %30 hedefinin grafiğe etkisini gösterir. {g.kenarlar.length} kenar, {g.yollar.length} yol; ekibin dondurulmuş sonuçları.</p>
+              <p className="m-0 text-[13px] text-ikincil">"%30 planı sonrası", Önlem planındaki %30 hedefinin (ulaşılamıyorsa en kapsamlı planın) grafiğe etkisini gösterir. {g.kenarlar.length} kenar, {g.yollar.length} yol.</p>
             </>
           );
         }}

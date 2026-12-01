@@ -61,17 +61,22 @@ def durum(yenile=False):
 
 
 def analizler():
-    """Referans analiz ve runs/ altındaki çalıştırmalar."""
+    """Referans analiz ve runs/ altındaki çalıştırmalar. "acilabilir": sonuçları sekmelerde gösterilebilir mi."""
     from pipeline import runs
     liste = [{"id": "referans", "ad": "Referans analiz", "aciklama": "Ekibin dondurulmuş envanteri · rapordaki sonuçlar",
-              "tarih": None, "zafiyet": 36, "yol": 36, "acik": True}]
+              "tarih": None, "zafiyet": 36, "yol": 36, "acilabilir": True}]
     for m in runs.list_runs():
-        g = m.get("steps", {}).get("grafik", {})
+        adimlar = m.get("steps", {})
+        g = adimlar.get("grafik", {})
+        acilabilir = (runs.run_dir(m["run_id"]) / "graph" / "paths.json").exists() and "grafik" in adimlar
+        son = "grafik" if "grafik" in adimlar else "bulgular" if "bulgular" in adimlar else \
+              "tarama" if "tarama" in adimlar else "hedef"
         liste.append({
             "id": m["run_id"], "ad": m["run_id"],
             "aciklama": ("Örnek veri" if m.get("ornek_veri") else "Canlı tarama")
-                        + " · tamamlanan adımlar: " + (", ".join(m.get("steps", {})) or "yok"),
-            "tarih": m.get("created") or m["run_id"][:8],
-            "zafiyet": g.get("zafiyet"), "yol": g.get("yol"), "acik": False,
+                        + ({"grafik": " · tamamlandı", "bulgular": " · grafik bekliyor", "tarama": " · bulgu seçimi bekliyor",
+                            "hedef": " · tarama bekliyor"}[son]),
+            "tarih": m.get("created"), "zafiyet": g.get("zafiyet"), "yol": g.get("yol"),
+            "acilabilir": acilabilir, "son_adim": son,
         })
     return liste

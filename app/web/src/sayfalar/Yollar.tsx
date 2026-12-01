@@ -2,9 +2,11 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useApi, type Durum, type Plan, type Yol } from "../api";
 import YolBasligi from "../bilesenler/YolBasligi";
+import { useAnalizAdresi } from "../analiz";
 import { DURUM_ROZET, Durumlu, Haplar, Kart, Nokta, Rozet, Sayfalama, birlestir, sayfala } from "../bilesenler/ortak";
 
 type Filtre = "hepsi" | Durum;
+const r = (x: number | null) => (x === null ? "—" : x.toFixed(1));
 const ACIKLAMA: Record<Durum, [string, string]> = {
   acik: ["Açık", "Yoldaki zafiyetleri hiçbir kontrol engellemiyor; saldırgan bu yolu bugün kullanabilir."],
   zayifladi: ["Zayıfladı", "Kontroller riski azaltıyor ama yolu tamamen kesmiyor."],
@@ -12,13 +14,13 @@ const ACIKLAMA: Record<Durum, [string, string]> = {
 };
 
 export default function Yollar() {
-  const { veri, hata } = useApi<Yol[]>("/api/yollar");
-  const plan = useApi<Plan>("/api/plan").veri;
+  const { veri, hata } = useApi<Yol[]>(useAnalizAdresi("/api/yollar"));
+  const plan = useApi<Plan>(useAnalizAdresi("/api/plan")).veri;
   const [filtre, setFiltre] = useState<Filtre>("acik");
   const [sayfa, setSayfa] = useState(0);
   const [secili, setSecili] = useState<number | null>(null);
 
-  const sirali = useMemo(() => [...(veri ?? [])].sort((a, b) => b.risk_bugun - a.risk_bugun || b.risk_once - a.risk_once || a.id - b.id), [veri]);
+  const sirali = useMemo(() => [...(veri ?? [])].sort((a, b) => (b.risk_bugun ?? -1) - (a.risk_bugun ?? -1) || (b.risk_once ?? -1) - (a.risk_once ?? -1) || a.id - b.id), [veri]);
   const liste = sirali.filter((y) => filtre === "hepsi" || y.durum.bugun === filtre);
   const s = sayfala(liste, sayfa, 12);
   const yol = veri?.find((y) => y.id === (secili ?? sirali[0]?.id));
@@ -48,7 +50,7 @@ export default function Yollar() {
                     <span className="font-medium">{y.zafiyetler.map((z) => z.id).join(" → ")}</span>
                     <span aria-hidden className="text-soluk">→</span><span className="font-semibold">{y.hedef}</span>
                   </span>
-                  <span className="rakam text-right whitespace-nowrap"><span className="text-ikincil">{y.risk_once.toFixed(1)}</span> → <span className="font-semibold">{y.risk_bugun.toFixed(1)}</span></span>
+                  <span className="rakam text-right whitespace-nowrap"><span className="text-ikincil">{r(y.risk_once)}</span> → <span className="font-semibold">{r(y.risk_bugun)}</span></span>
                 </button>
               ))}
               <Sayfalama sayfa={s.sayfa} toplam={s.toplam} git={setSayfa} bilgi={s.bilgi("yol")} />
@@ -62,8 +64,8 @@ export default function Yollar() {
                   <p className="m-0 text-sm text-ikincil">{ACIKLAMA[yol.durum.bugun][1]}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-[14px] bg-zemin px-4 py-3.5"><div className="text-[13px] text-ikincil">Kontroller öncesi</div><div className="rakam text-2xl font-semibold">{yol.risk_once.toFixed(1)}</div></div>
-                  <div className="rounded-[14px] bg-zemin px-4 py-3.5"><div className="text-[13px] text-ikincil">Bugün</div><div className="rakam text-2xl font-semibold">{yol.risk_bugun.toFixed(1)}</div></div>
+                  <div className="rounded-[14px] bg-zemin px-4 py-3.5"><div className="text-[13px] text-ikincil">Kontroller öncesi</div><div className="rakam text-2xl font-semibold">{r(yol.risk_once)}</div></div>
+                  <div className="rounded-[14px] bg-zemin px-4 py-3.5"><div className="text-[13px] text-ikincil">Bugün</div><div className="rakam text-2xl font-semibold">{r(yol.risk_bugun)}</div></div>
                 </div>
                 <div>
                   <h3 className="mt-0 mb-3 text-[15px] font-semibold">Yolun adımları</h3>

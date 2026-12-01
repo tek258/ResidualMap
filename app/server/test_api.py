@@ -71,3 +71,36 @@ def test_zafiyet_aciklamalari_dolu():
 
 def test_bilinmeyen_api_404():
     assert c.get("/api/yok").status_code == 404
+
+
+def test_ornek_veriyle_analiz_akisi():
+    """Örnek veriyle yeni analiz: kurala göre seçim, grafik, sonuçların o analizden okunması."""
+    import shutil
+    from pipeline import runs
+    rid = c.post("/api/analizler", json={"ornek": True}).json()["id"]
+    try:
+        ozet = c.get(f"/api/analizler/{rid}/bulgular").json()
+        assert ozet["aday"] == 290 and ozet["kural"]["toplam"] == 61
+        b = c.post(f"/api/analizler/{rid}/bulgular", json={"secim": "kural"}).json()
+        assert (b["kayit"], b["yeni"]) == (61, 46)
+        assert b["dagilim"]["belirsiz"] == 4
+        g = c.post(f"/api/analizler/{rid}/grafik").json()
+        assert g["zafiyet"] == 61 and g["yol"] > 36
+        o = c.get(f"/api/ozet?analiz={rid}").json()
+        assert o["zafiyet"] == 61 and o["yol"] == g["yol"]
+        p = c.get(f"/api/plan?analiz={rid}").json()
+        assert p["yontem"] == "açgözlü" and p["planlar"][2]["ulasilabilir"]
+        assert len(c.get(f"/api/zafiyetler?analiz={rid}").json()) == 61
+        # Envanter seçimiyle aynı çalıştırma referans sayılarını verir
+        c.post(f"/api/analizler/{rid}/bulgular", json={"secim": "envanter"})
+        c.post(f"/api/analizler/{rid}/grafik")
+        o = c.get(f"/api/ozet?analiz={rid}").json()
+        assert (o["zafiyet"], o["yol"]) == (36, 36)
+        assert o["durum"] == {"acik": 19, "zayifladi": 4, "kesildi": 13}
+    finally:
+        shutil.rmtree(runs.run_dir(rid), ignore_errors=True)
+
+
+def test_gecersiz_analiz_kimligi():
+    assert c.get("/api/ozet?analiz=../../etc").status_code == 404
+    assert c.get("/api/analizler/yok-boyle").status_code in (404, 409)
