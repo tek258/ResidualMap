@@ -83,6 +83,15 @@ def ozet(k):
         if len(secilen) == 3:
             break
     pl = planlar(k, False)
+    # Katalogdaki bütün önlemler alınınca (en kapsamlı plan) zafiyetlerin durumu
+    en = next((p for p in pl["planlar"] if p["hedef"] is None and p["ulasilabilir"]), None)
+    en_secim = [a["onlem"] for a in en["adimlar"]] if en else []
+    en_etk = m.senaryo(en_secim, "gerekce")["etkinlik"] if en else k.etkinlik
+    en_durum = [k.durum(en_etk, [v]) for v in k.envanter]
+    en_fazla = {"onlem": len(en_secim), "yol_riski": round(en["yol_riski"], 1) if en else round(taban["yol_riski"], 1),
+                "acik": en_durum.count("acik"), "zayifladi": en_durum.count("zayifladi"),
+                "kesildi": en_durum.count("kesildi"),
+                "tam_kapanmayan": en_durum.count("acik") + en_durum.count("zayifladi")}
     p30 = next((p for p in pl["planlar"] if p["hedef"] == 30 and p["ulasilabilir"]), None) \
         or next((p for p in pl["planlar"] if p["hedef"] is None and p["ulasilabilir"]), None)
     kaynaklar = {_kaynak_adi(r) for r in k.envanter.values()}
@@ -100,6 +109,7 @@ def ozet(k):
         "onlemler": onlemler,
         "acik_yollar": secilen,
         "risksiz_yol": getattr(m, "risksiz_yol", 0),
+        "en_fazla": en_fazla,
         "acik_bagimlilik": sum(1 for p in y if p["durum"]["bugun"] == "acik" and p["giris"] == GIRIS_ADI["dependency"]),
     }
 

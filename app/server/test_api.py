@@ -24,6 +24,9 @@ def test_ozet_rapordaki_sayilarla_ayni():
     assert o["zafiyet_riski"]["azalma_yuzde"] == 32          # artık risk 240 → 163
     assert o["yol_riski"] == pytest.approx(154.8, abs=0.05)
     assert o["kesilenler_testle"] is True
+    # Bütün önlemler alınınca: tamamen açık zafiyet kalmaz, 24'ü yalnızca zayıflar (plan aşaması, 0.63 < 0.9)
+    assert o["en_fazla"] == {"onlem": 15, "yol_riski": 64.3, "acik": 0, "zayifladi": 24, "kesildi": 12,
+                             "tam_kapanmayan": 24}
 
 
 def test_grafik_repodaki_grafikle_ayni():

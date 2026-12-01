@@ -21,6 +21,7 @@ export interface Ozet {
   zafiyet_riski: { once: number; sonra: number; azalma_yuzde: number };
   yol_riski: number; kesilenler_testle: boolean;
   plan30: { hedef: number | null; onlem: number; yol_riski: number; azalma_yuzde: number } | null;
+  en_fazla: { onlem: number; yol_riski: number; acik: number; zayifladi: number; kesildi: number; tam_kapanmayan: number };
   hedefler: { ad: string; risk: number; acik: number; zayifladi: number; kesildi: number }[];
   onlemler: Onlem[]; acik_yollar: Yol[];
 }

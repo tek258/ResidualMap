@@ -16,12 +16,17 @@ export default function GenelBakis() {
           <section className="flex max-w-[860px] flex-col gap-3">
             <div className="text-[13px] text-ikincil">OWASP Juice Shop lab · {o.zafiyet} zafiyet, {o.kaynak_sayisi} kaynak · {analiz === REFERANS ? "referans analiz" : `analiz ${analiz}`}</div>
             <h1 className="m-0 text-[40px] leading-tight font-semibold tracking-tight">
-              {o.varlik} kritik varlığa giden {o.yol} yolun{" "}
-              <span className="text-acik">{iyelik(o.durum.acik)} hâlâ açık.</span>
+              {o.en_fazla.tam_kapanmayan > 0 ? <>
+                Bütün önlemler alınsa bile{" "}
+                <span className="text-acik">{o.en_fazla.tam_kapanmayan} zafiyet tam kapanmıyor.</span>
+              </> : "Bütün önlemler alınınca tam kapanmayan zafiyet kalmıyor."}
             </h1>
             <p className="m-0 text-lg text-ikincil">
-              Mevcut kontroller {o.durum.kesildi} yolu kesiyor, {o.durum.zayifladi} yolu zayıflatıyor.
-              {o.acik_bagimlilik > o.durum.acik / 2 ? " Açık yolların çoğu kütüphane açığı ve yama bekliyor" : " Açık yollar için önlem planına bakın"}{o.plan30 ? `; ${o.plan30.onlem} önlemlik bir plan kalan yol riskini %${o.plan30.azalma_yuzde} azaltır` : ""}.
+              Bugün {o.varlik} kritik varlığa giden {o.yol} yolun {iyelik(o.durum.acik)} açık; kontroller {o.durum.kesildi} yolu
+              kesiyor, {o.durum.zayifladi} yolu zayıflatıyor. Katalogdaki {o.en_fazla.onlem} önlemin hepsi alınınca
+              {o.en_fazla.acik ? ` ${o.en_fazla.acik} zafiyet açık kalıyor, ${o.en_fazla.zayifladi} zafiyet` : ` açık zafiyet kalmıyor; ${o.en_fazla.zayifladi} zafiyet`} yalnızca
+              zayıflıyor: önlemler uygulanıp testle doğrulanana kadar kapanmış sayılmaz. Yol riski {sayi(o.yol_riski)} → {sayi(o.en_fazla.yol_riski)} olur
+              {o.plan30 ? `; ${o.plan30.onlem} önlemlik bir plan riski %${o.plan30.azalma_yuzde} azaltır` : ""}.
             </p>
           </section>
 
