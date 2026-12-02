@@ -134,13 +134,19 @@ def sonuclar():
     return {**veri, "calisma": dict(_canli)}
 
 
+def suruyor_mu():
+    return _canli["durum"] == "calisiyor"
+
+
 def baslat():
     """Testi arka planda başlatır. Dönüş: (başladı mı, mesaj)."""
     from pipeline import saldiri_testi
-    from . import ortam_durum
+    from . import ortam_durum, somuru
     with _kilit:
         if _canli["durum"] == "calisiyor":
             return False, "Test zaten çalışıyor."
+        if somuru.suruyor_mu():   # ikisi de lab'a istek gönderir; gösterim WAF modunu değiştirir
+            return False, "Canlı sömürü gösterimi çalışıyor; bitince tekrar deneyin."
         hazir, neden = saldiri_testi.hazir_mi()
         if not hazir:
             return False, neden
