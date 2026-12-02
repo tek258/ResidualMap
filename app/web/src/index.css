@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+/* Tasarım token'ları: bütün renkler, yazı tipi ve yarıçaplar burada. Bir rengi değiştirmek
+   bütün uygulamayı değiştirir. Tailwind sınıfı olarak kullanılır: bg-zemin, text-ikincil, ... */
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-zemin: #f6f7fb;
+  --color-yuzey: #ffffff;
+  --color-cizgi: #e8eaf2;
+  --color-cizgi-acik: #f0f1f6;
+  --color-cizgi-koyu: #e1e4ee;
+  --color-metin: #161b2e;
+  --color-ikincil: #5b6378;
+  --color-soluk: #8a91a3;
+
+  --color-vurgu: #4f5bd5;
+  --color-vurgu-koyu: #3a45b0;
+  --color-vurgu-acik: #eef0ff;
+  --color-vurgu-cizgi: #dadffb;
+
+  --color-savunma: #0f7b6f;
+  --color-savunma-koyu: #0b5a51;
+  --color-savunma-acik: #e6f4f1;
+
+  --color-acik: #d92d20;
+  --color-acik-metin: #b42318;
+  --color-acik-zemin: #fef3f2;
+  --color-zayif: #fdb022;
+  --color-zayif-cizgi: #f5a524;
+  --color-zayif-metin: #93370d;
+  --color-zayif-zemin: #fffaeb;
+  --color-kesik: #c9ced8;
+  --color-kesik-metin: #475467;
+
+  --radius-kart: 20px;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background: var(--color-zemin);
+    color: var(--color-metin);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  a { color: var(--color-vurgu); text-decoration: none; }
+  a:hover { color: var(--color-vurgu-koyu); }
+  button { cursor: pointer; font: inherit; }
+  :focus-visible { outline: 2px solid var(--color-vurgu); outline-offset: 2px; }
+  .rakam { font-variant-numeric: tabular-nums; }
+}

@@ -18,6 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from config import OLLAMA_URL, REPO_ROOT
+from pipeline.surec import PENCERESIZ
 
 DEFENSE_DIR = REPO_ROOT / "defense"
 SISTEM = platform.system()            # "Windows", "Darwin", "Linux"
@@ -104,7 +105,7 @@ class Sonuc:
 def _calistir(args, timeout=20, cwd=None):
     try:
         return subprocess.run(args, capture_output=True, text=True, timeout=timeout, cwd=cwd,
-                              encoding="utf-8", errors="replace")
+                              encoding="utf-8", errors="replace", **PENCERESIZ)
     except FileNotFoundError:
         return None
     except subprocess.TimeoutExpired:
@@ -115,8 +116,10 @@ def _arka_planda(args, cwd=None):
     """Süreci uygulamadan bağımsız başlatır (uygulama kapansa da çalışmaya devam eder)."""
     ek = {}
     if SISTEM == "Windows":
-        ek["creationflags"] = (subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
-                               | getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        # DETACHED_PROCESS kullanılmaz: o bayrakla süreç konsolsuz kalır ve CREATE_NO_WINDOW yok sayılır;
+        # konsolsuz sürecin başlattığı her konsol programı (örneğin Ollama'nın model "runner"ı) yeni bir
+        # pencere açar. CREATE_NO_WINDOW süreç ağacına gizli bir konsol verir, uygulama kapansa da çalışır.
+        ek["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP | getattr(subprocess, "CREATE_NO_WINDOW", 0)
     else:
         ek["start_new_session"] = True
     subprocess.Popen(args, cwd=cwd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -187,7 +190,7 @@ def lab_baslat(satir_cb=None, timeout=1800):
     """`docker compose --profile siem up -d`. İlk seferde imajları indirir (birkaç GB)."""
     try:
         p = subprocess.Popen([*_compose(), "up", "-d"], cwd=DEFENSE_DIR, stdout=subprocess.PIPE,
-                             stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+                             stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", **PENCERESIZ)
     except FileNotFoundError:
         return Sonuc(False, "Docker komutu bulunamadı.")
     son, t0 = "", time.time()
@@ -244,6 +247,10 @@ def ollama_baslat():
     yol = _ollama_yolu()
     if not yol:
         return Sonuc(False, "Ollama bulunamadı. Kurulum: KURULUM.md (isteğe bağlı, yalnızca AI için).")
+    tepsi = Path(yol).with_name("ollama app.exe")
+    if SISTEM == "Windows" and tepsi.exists():
+        _arka_planda([str(tepsi)])     # tepsi uygulaması sunucuyu ve model süreçlerini pencere açmadan yönetir
+        return Sonuc(True, "Ollama başlatıldı.")
     _arka_planda([yol, "serve"])
     return Sonuc(True, "Ollama başlatıldı.")
 

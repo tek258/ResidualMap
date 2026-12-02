@@ -12,7 +12,8 @@ class Durum:
 
 def _docker(args, timeout):
     from pipeline.ortam import docker_komutu   # PATH'te yoksa bilinen kurulum yeri (Mac)
-    return subprocess.run([docker_komutu(), *args], capture_output=True, text=True, timeout=timeout)
+    from pipeline.surec import PENCERESIZ
+    return subprocess.run([docker_komutu(), *args], capture_output=True, text=True, timeout=timeout, **PENCERESIZ)
 
 
 def docker_durumu(timeout=8):
