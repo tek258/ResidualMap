@@ -20,7 +20,7 @@ from fastapi import Body, FastAPI, HTTPException, Query          # noqa: E402
 from fastapi.responses import FileResponse, HTMLResponse       # noqa: E402
 from fastapi.staticfiles import StaticFiles                    # noqa: E402
 
-from server import akis, isler, kaynak, ortam_durum, plan, referans, savunma, yapay_zeka   # noqa: E402
+from server import akis, isler, kaynak, ortam_durum, plan, referans, savunma, somuru, yapay_zeka   # noqa: E402
 
 STATIC = Path(__file__).resolve().parent / "static"
 HOST, PORT = "127.0.0.1", 8000
@@ -84,6 +84,24 @@ def savunma_calistir():
     if not basladi:
         raise HTTPException(409, mesaj)
     return {"mesaj": mesaj}
+
+
+# --- Canlı sömürü gösterimi (#140, V001) ---
+
+@app.get("/api/savunma/somuru")
+def somuru_durumu():
+    """Son gösterimin sonucu (yoksa null) ve süren iş."""
+    return somuru.durum()
+
+
+@app.post("/api/savunma/somuru/calistir")
+def somuru_calistir():
+    """Gösterimi başlatır (~15 sn). İlerleme: GET /api/isler/canli-somuru; bitince sonuç işin
+    `sonuc` alanında ve GET /api/savunma/somuru'da."""
+    basladi, mesaj = somuru.baslat()
+    if not basladi:
+        raise HTTPException(409, mesaj)
+    return {"mesaj": mesaj, "is": somuru.ANAHTAR}
 
 
 # --- Ortam ve analizler ---
