@@ -113,3 +113,92 @@ def test_modele_giden_prompt_ve_rapor():
     p = c.get("/api/zafiyetler/V035/prompt").json()
     assert "libc6" in p["kanit"] and p["model"] and len(p["prompt"]) > 1000
     assert c.get("/api/analizler/referans/rapor").status_code == 409    # rapor çalıştırma için
+
+
+# --- Canlı sömürü gösterimi (#140). Lab gerektirmez: betik ve ortam durumu taklit edilir. ---
+
+SOMURU_CIKTISI = {   # defense/canli-somuru.py --json çıktısının biçimi
+    "hedef": "http://localhost:8080", "zafiyet": "V001", "zaman": "2026-12-02T21:00:00",
+    "ilk_waf_modu": "On", "son_waf_modu": "On", "ok": True, "mesaj": "Zafiyet gerçek, savunma kapatıyor.",
+    "savunmasiz": {"kontrol_http": 401, "saldiri_http": 200, "token_var": True, "email": "admin@juice-sh.op",
+                   "rol": "admin", "token_kisa": "eyJ…abc", "ids": {"on": 1, "arka": 1, "imzalar": []},
+                   "waf_modu": "DetectionOnly"},
+    "savunmali": {"kontrol_http": 401, "saldiri_http": 403, "token_var": False, "ids": {"on": 1, "arka": 0, "imzalar": []},
+                  "waf_modu": "On"},
+    "kontroller": [{"ad": "Savunmalı: aynı saldırı engellendi", "ok": True, "detay": "HTTP 403", "zorunlu": True},
+                   {"ad": "IDS iki modda da alarm üretti", "ok": False, "detay": "", "zorunlu": False}],
+    "cikti": "…",
+}
+
+
+@pytest.fixture
+def sahte_lab(monkeypatch, tmp_path):
+    """Lab açık görünür, betik çağrısı taklit edilir, son sonuç geçici klasöre yazılır."""
+    import threading
+    from pipeline import canli_somuru
+    from server import ortam_durum, somuru
+    monkeypatch.setattr(somuru, "SON", tmp_path / "canli_somuru.json")
+    monkeypatch.setattr(ortam_durum, "durum", lambda yenile=False: {"lab_hazir": True})
+    durdur = threading.Event()
+    durdur.set()
+
+    def calistir(target, timeout=120):
+        assert target["tarayici_url"].startswith("http://localhost")
+        durdur.wait(5)
+        return canli_somuru.Sonuc(True, SOMURU_CIKTISI["mesaj"], SOMURU_CIKTISI, "…")
+    monkeypatch.setattr(canli_somuru, "calistir", calistir)
+    return durdur
+
+
+def _is_bitene_kadar(anahtar, sure=5):
+    import time
+    bitis = time.time() + sure
+    while time.time() < bitis:
+        i = c.get(f"/api/isler/{anahtar}").json()
+        if i and i["durum"] != "calisiyor":
+            return i
+        time.sleep(0.05)
+    raise AssertionError("iş bitmedi")
+
+
+def test_somuru_sonucu_yokken(sahte_lab):
+    s = c.get("/api/savunma/somuru").json()
+    assert s["sonuc"] is None and s["zafiyet"]["id"] == "V001"
+
+
+def test_somuru_lab_kapaliyken_baslamaz(monkeypatch):
+    from server import ortam_durum
+    monkeypatch.setattr(ortam_durum, "durum", lambda yenile=False: {"lab_hazir": False})
+    r = c.post("/api/savunma/somuru/calistir")
+    assert r.status_code == 409 and "Lab" in r.json()["detail"]
+
+
+def test_somuru_akisi_ve_kilit(sahte_lab):
+    from server import somuru
+    sahte_lab.clear()                                     # betik "çalışırken" bekletilir
+    r = c.post("/api/savunma/somuru/calistir")
+    assert r.status_code == 200 and r.json()["is"] == somuru.ANAHTAR
+    try:
+        # Gösterim sürerken ikisi de başlamaz (gösterim WAF modunu değiştiriyor)
+        assert c.post("/api/savunma/somuru/calistir").status_code == 409
+        r = c.post("/api/savunma/calistir")
+        assert r.status_code == 409 and "sömürü" in r.json()["detail"]
+    finally:
+        sahte_lab.set()
+    i = _is_bitene_kadar(somuru.ANAHTAR)
+    assert i["durum"] == "bitti"
+    s = c.get("/api/savunma/somuru").json()["sonuc"]
+    assert s == i["sonuc"]                                # kaydedilen sonuçla işin sonucu aynı
+    a, b = s["fazlar"]
+    assert (a["id"], a["saldiri_http"], a["sonuc"]) == ("savunmasiz", 200, "admin oturumu alındı")
+    assert a["oturum"]["rol"] == "admin" and a["ids"]["arka"] == 1
+    assert (b["id"], b["saldiri_http"], b["sonuc"], b["oturum"]) == ("savunmali", 403, "engellendi", None)
+    assert [k["durum"] for k in s["kontroller"]] == ["ok", "uyari"]    # zorunlu olmayan → uyarı
+    assert s["ok"] and not s["waf_geri_alinamadi"]
+
+
+def test_somuru_waf_geri_alinamadiysa_isaretlenir():
+    from server import somuru
+    s = somuru.duzenle({**SOMURU_CIKTISI, "ok": False, "son_waf_modu": "?"})
+    assert s["waf_geri_alinamadi"] and not s["ok"]
+    assert somuru.duzenle({**SOMURU_CIKTISI, "savunmali": None})["fazlar"][0]["id"] == "savunmasiz"
