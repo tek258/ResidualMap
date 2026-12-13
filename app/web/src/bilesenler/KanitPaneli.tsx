@@ -25,9 +25,22 @@ export default function KanitPaneli({ z }: { z: Zafiyet }) {
             <div className="font-mono text-xs break-words text-vurgu-koyu">
               {d.konum}{d.uc_nokta ? ` · ${d.uc_nokta}` : ""}
             </div>
+            {d.giris && (
+              <div className="text-xs text-ikincil">
+                Giriş rotası: <span className="font-medium text-metin">{d.giris.rota}</span>
+                <span className="font-mono"> · {d.giris.kanit}</span>
+                {d.giris.oturum ? " · oturum gerekir" : " · oturumsuz"}
+              </div>
+            )}
             {d.erisilebilirlik && (
               <div className="text-xs text-ikincil">
                 Erişilebilirlik: <span className="font-medium text-metin">{d.erisilebilirlik}</span>
+                {d.carpan != null && <> · yol olasılığı <span className="rakam font-semibold text-metin">×{d.carpan.toFixed(2)}</span></>}
+              </div>
+            )}
+            {d.tetikleyen_yol && (
+              <div className="text-xs text-ikincil">
+                {d.tetikleyen_yol.startsWith("Tetikleyen yol yok") ? d.tetikleyen_yol : <>Tetikleyen yol: <span className="text-metin">{d.tetikleyen_yol}</span></>}
               </div>
             )}
             <p className="m-0 text-[13px] leading-relaxed">{d.kod_aciklama}</p>
@@ -56,6 +69,12 @@ export default function KanitPaneli({ z }: { z: Zafiyet }) {
       </div>
       {detayAcik && (
         <div className="mt-2 flex flex-col gap-2 rounded-xl bg-zemin px-3.5 py-3 text-xs">
+          {d?.hedef_kaniti && (
+            <div>
+              <div className="font-semibold text-ikincil">Hedef kanıtı (CIA {d.hedef_kaniti.cia})</div>
+              <div className="mt-0.5 break-words">{d.hedef_kaniti.gerekce}</div>
+            </div>
+          )}
           {d?.zincir && (
             <div>
               <div className="font-semibold text-ikincil">Bağımlılık zinciri</div>

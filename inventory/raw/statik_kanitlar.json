@@ -1,7 +1,7 @@
 {
   "hedef_imaj": "bkimminich/juice-shop:v20.2.0@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b",
   "imaj_surumu": "20.2.0",
-  "dogrulama_kipi": "canli_imaj",
+  "dogrulama_kipi": "kayitli_json",
   "toplam_kayit": 36,
   "dogrulanan_kayit": 36,
   "savunma_ozeti": {
@@ -25,7 +25,19 @@
         "aciklama": "Kullanıcı e-posta alanı parametreli sorgu yerine doğrudan ham SQL dizgesine birleştiriliyor (sequelize.query).",
         "dosya_dogrulandi": true,
         "toplam_satir": 84,
-        "kod_satiri": "models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')"
+        "kod_satiri": "models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')",
+        "giris": {
+          "nokta": "login",
+          "rota": "POST /rest/user/login",
+          "kanit": "server.ts:615",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "routes/login.ts:34 ham SQL sorgusu kimlik doğrulamayı atlatıp ilk kullanıcı olan yöneticinin oturum jetonunu döndürüyor (admin_session).",
+        "cia": "C:H/I:H/A:H"
       },
       "savunma": {
         "dayanak": "test",
@@ -52,7 +64,19 @@
         "aciklama": "Arama parametresi (req.query.q) parametresiz LIKE sorgusuna doğrudan ekleniyor; aynı veritabanındaki Users tablosuna erişim açık.",
         "dosya_dogrulandi": true,
         "toplam_satir": 75,
-        "kod_satiri": "models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL)"
+        "kod_satiri": "models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL)",
+        "giris": {
+          "nokta": "search",
+          "rota": "GET /rest/products/search",
+          "kanit": "server.ts:621",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "routes/search.ts:23 UNION enjeksiyonu Users tablosundaki e-posta ve parola karmalarını okutuyor; oturum açtırmıyor, veri sızdırıyor.",
+        "cia": "C:H/I:N/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -78,7 +102,19 @@
         "aciklama": "Sipariş numarası hem NoSQL $where ifadesine doğrulanmadan giriyor hem de ön yüzde bypassSecurityTrustHtml ile güvenli işaretleniyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 30,
-        "kod_satiri": "result.data[0] = { orderId: id }"
+        "kod_satiri": "result.data[0] = { orderId: id }",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /rest/track-order/:id",
+          "kanit": "server.ts:636 (track-result.component.ts:49 #/track-result)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "track-result.component.ts:49 bypassSecurityTrustHtml ile yansıyan betik kurbanın tarayıcısında çalışıp oturum jetonunu çaldırabiliyor (stolen_session).",
+        "cia": "C:L/I:L/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -106,7 +142,19 @@
         "aciklama": "URL parçasındaki (#/search) arama değeri sunucuya gönderilmeden tarayıcıda sanitizer.bypassSecurityTrustHtml ile DOM'a yazılıyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 213,
-        "kod_satiri": "this.searchValue = this.sanitizer.bypassSecurityTrustHtml(queryParam) // vuln-code-snippet vuln-line localXssChallenge xssBonusChallenge"
+        "kod_satiri": "this.searchValue = this.sanitizer.bypassSecurityTrustHtml(queryParam) // vuln-code-snippet vuln-line localXssChallenge xssBonusChallenge",
+        "giris": {
+          "nokta": "search",
+          "rota": "GET /#/search",
+          "kanit": "search-result.component.ts:135-144 (istemci tarafı yönlendirme)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "search-result.component.ts:135-144 URL parçasındaki değer DOM'a betik olarak yazılıyor; kurbanın oturumu çalınabiliyor (stolen_session).",
+        "cia": "C:L/I:L/A:N"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -131,7 +179,19 @@
         "aciklama": "server.ts:389 satırında PUT /api/Products/:id için security.isAuthorized() yorum satırı bırakılmış (kimlik doğrulamasız erişim, PR:N doğrulandı); ürün açıklaması ön yüzde bypassSecurityTrustHtml ile işleniyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 814,
-        "kod_satiri": "// app.put('/api/Products/:id', security.isAuthorized()) // vuln-code-snippet vuln-line changeProductChallenge"
+        "kod_satiri": "// app.put('/api/Products/:id', security.isAuthorized()) // vuln-code-snippet vuln-line changeProductChallenge",
+        "giris": {
+          "nokta": "api",
+          "rota": "PUT /api/Products/:id",
+          "kanit": "server.ts:389 (security.isAuthorized() satırı yorumda)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "server.ts:389 yetkisiz PUT /api/Products/:id ile kalıcı betik ürün açıklamasına yazılıyor; ürünü açan her kullanıcının oturumu çalınabiliyor (stolen_session).",
+        "cia": "C:L/I:L/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -160,7 +220,19 @@
         "aciklama": "retrieveBasket() fonksiyonu oturum açmış kullanıcının kendi sepet kimliğini (user.bid) istenen req.params.id ile karşılaştırmadan BasketModel.findOne çalıştırıyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 37,
-        "kod_satiri": "res.json(utils.queryResultToJson(basket))"
+        "kod_satiri": "res.json(utils.queryResultToJson(basket))",
+        "giris": {
+          "nokta": "api",
+          "rota": "GET /rest/basket/:id",
+          "kanit": "server.ts:622 (server.ts:375 security.isAuthorized())",
+          "oturum": true
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "routes/basket.ts:18-31 sepet sahipliğini doğrulamadan başka kullanıcıların sepet verisini döndürdüğü için doğrudan hassas veri sızıntısına yol açar; oturum, parola ya da hesap kontrolü vermez.",
+        "cia": "C:H/I:N/A:N"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -182,7 +254,19 @@
         "aciklama": "addBasketItem() ham JSON gövdesindeki ilk BasketId değerini oturumla doğruluyor (satır 37), ancak kaydı dizideki son BasketId değeriyle (satır 42) oluşturuyor (yinelenen anahtar uyumsuzluğu).",
         "dosya_dogrulandi": true,
         "toplam_satir": 102,
-        "kod_satiri": "res.json({ status: 'success', data: addedBasketItem })"
+        "kod_satiri": "res.json({ status: 'success', data: addedBasketItem })",
+        "giris": {
+          "nokta": "api",
+          "rota": "POST /api/BasketItems",
+          "kanit": "server.ts:446 (server.ts:377 security.isAuthorized())",
+          "oturum": true
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "routes/basketItems.ts:37-42 ilk BasketId'yi doğrulayıp sonuncusunu kaydediyor; başka bir kullanıcının hesabına bağlı sepete onun adına yazılıyor (hesap verisi bütünlüğü).",
+        "cia": "C:N/I:H/A:N"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -204,7 +288,19 @@
         "aciklama": "Finale REST üzerinden açılan kullanıcı oluşturma kancası, istemci gövdesindeki role alanını filtrelemeden Sequelize UserModel kaydına aktarıyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 814,
-        "kod_satiri": "resource.create.send.before((req: Request, res: Response, context: { instance: { id: any }, continue: any }) => { // vuln-code-snippet vuln-"
+        "kod_satiri": "resource.create.send.before((req: Request, res: Response, context: { instance: { id: any }, continue: any }) => { // vuln-code-snippet vuln-",
+        "giris": {
+          "nokta": "api",
+          "rota": "POST /api/Users",
+          "kanit": "server.ts:427-441 (POST için security.isAuthorized() yok; yalnızca GET server.ts:382)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "server.ts:427-441 POST /api/Users gövdesindeki role alanını süzmüyor; role=admin ile yönetici hesabı açılıyor (admin_session).",
+        "cia": "C:H/I:H/A:H"
       },
       "savunma": {
         "dayanak": "test",
@@ -228,7 +324,19 @@
         "aciklama": "Express uygulaması /ftp yolunu serveIndex('ftp') ve servePublicFiles() ile kimlik doğrulamasız dizin listelemeye açıyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 814,
-        "kod_satiri": "app.use('/ftp/quarantine/:file', serveQuarantineFiles()) // vuln-code-snippet neutral-line directoryListingChallenge"
+        "kod_satiri": "app.use('/ftp/quarantine/:file', serveQuarantineFiles()) // vuln-code-snippet neutral-line directoryListingChallenge",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /ftp",
+          "kanit": "server.ts:288-289",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "server.ts:288-289 /ftp dizini listeleniyor ve gizli belgeler (ör. acquisitions.md) indirilebiliyor.",
+        "cia": "C:H/I:N/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -253,7 +361,19 @@
         "aciklama": "server.ts:328 üzerindeki /file-upload yolu kimlik doğrulama katmanı olmadan handleXmlUpload çalıştırıyor; .xml uzantılı dosyalar libxml ile ayrıştırılıyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 141,
-        "kod_satiri": "} catch (err: unknown) {"
+        "kod_satiri": "} catch (err: unknown) {",
+        "giris": {
+          "nokta": "api",
+          "rota": "POST /file-upload",
+          "kanit": "server.ts:328 (security.isAuthorized() yok; defense/test-waf.sh:93 oturumsuz 204)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "routes/fileUpload.ts:70-80 XML dış varlıkları çözülüyor; sunucudaki dosyalar (ör. /etc/passwd) yanıtla okunabiliyor.",
+        "cia": "C:H/I:N/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -279,7 +399,19 @@
         "aciklama": "Parola sıfırlama uç noktası ek doğrulama veya e-posta onayı olmadan yalnızca statik güvenlik sorusu yanıtının HMAC eşleşmesiyle parolayı güncelliyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 87,
-        "kod_satiri": "}"
+        "kod_satiri": "}",
+        "giris": {
+          "nokta": "login",
+          "rota": "POST /rest/user/reset-password",
+          "kanit": "server.ts:362, 617",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "routes/resetPassword.ts:35-47 tahmin edilebilir güvenlik sorusu cevabıyla başka bir kullanıcının parolası değiştirilip hesabı ele geçiriliyor.",
+        "cia": "C:H/I:H/A:N"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -303,7 +435,19 @@
         "aciklama": "POST /profile uç noktası CSRF belirteci veya Origin kontrolü yapmadan yalnızca req.cookies.token çereziyle kullanıcı adını güncelliyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 50,
-        "kod_satiri": "res.redirect(process.env.BASE_PATH + '/profile')"
+        "kod_satiri": "res.redirect(process.env.BASE_PATH + '/profile')",
+        "giris": {
+          "nokta": "web",
+          "rota": "POST /profile",
+          "kanit": "server.ts:686",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "routes/updateUserProfile.ts:15-44 CSRF koruması yok; başka bir siteden kurbanın oturumuyla profil değişikliği yaptırılıyor.",
+        "cia": "C:N/I:L/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -327,7 +471,19 @@
         "aciklama": "isRedirectAllowed() hedef URL'yi tam eşitlik yerine url.includes(allowedUrl) alt dizge kontrolüyle doğruluyor ve listede kaldırılmış üç kripto adresi bulunuyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 198,
-        "kod_satiri": "// vuln-code-snippet end redirectCryptoCurrencyChallenge redirectChallenge"
+        "kod_satiri": "// vuln-code-snippet end redirectCryptoCurrencyChallenge redirectChallenge",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /redirect",
+          "kanit": "server.ts:678",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "lib/insecurity.ts:121-140 eski izin listesi dış adrese yönlendirmeye izin veriyor; güvenilir alan adıyla kimlik bilgisi oltalaması mümkün.",
+        "cia": "C:L/I:L/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -349,16 +505,28 @@
         "tur": "istemci",
         "konum": "frontend/src/app/login/login.component.ts:62-63 (routes/login.ts:65)",
         "uc_nokta": "GET /main.js (ön yüz derlenmiş paket)",
-        "aciklama": "login.component.ts:62-63 içinde testing@juice-sh.op test hesabının kullanıcı adı ve parolası açık metin sınıf alanı olarak istemci paketine gömülmüş (standart müşteri hesabı olduğu doğrulandı).",
+        "aciklama": "login.component.ts:62-63 içinde testing@juice-sh.op test hesabının kullanıcı adı ve parolası açık metin sınıf alanı olarak istemci paketine gömülmüş (data/static/users.yml:271-274: email testing, key LetUsTest, role admin; yönetici hesabı olduğu doğrulandı).",
         "dosya_dogrulandi": true,
         "toplam_satir": 152,
-        "kod_satiri": "public testingPassword = 'IamUsedForTesting'"
+        "kod_satiri": "public testingPassword = 'IamUsedForTesting'",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /main.js",
+          "kanit": "server.ts:307 (express.static frontend/dist/frontend)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "login.component.ts:62-63 içindeki testing@juice-sh.op hesabının data/static/users.yml:271-274 içinde admin rolünde olduğu doğrulandı; açık parola yönetici girişi sağlıyor (admin_credentials).",
+        "cia": "C:H/I:N/A:N"
       },
       "savunma": {
         "dayanak": "gerekce",
         "kurallar": [],
         "aciklama": "Kimlik bilgisi uygulamanın statik ön yüz JavaScript paketinde yer aldığından WAF veya ağ katmanı kontrolleri dosya içeriğini değiştiremez.",
-        "esleme_kaniti": "statik_kanitlar.json (frontend/src/app/login/login.component.ts:62-63): testing@juice-sh.op musteri kimlik bilgileri derlenmis istemci JavaScript paketine gomulu oldugundan sunucu onundeki ag kontrolleri statik dosya icerigini degistiremez"
+        "esleme_kaniti": "statik_kanitlar.json (frontend/src/app/login/login.component.ts:62-63): testing@juice-sh.op yonetici hesabi (data/static/users.yml:271-274 role admin) kimlik bilgileri derlenmis istemci JavaScript paketine gomulu oldugundan sunucu onundeki ag kontrolleri statik dosya icerigini degistiremez"
       }
     },
     "V015": {
@@ -374,7 +542,19 @@
         "aciklama": "Varsayılan yönetici hesabı sözlükte yaygın bulunan zayıf parolayla oluşturuluyor ve uygulama katmanında giriş denemesi sınırı bulunmuyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 141,
-        "kod_satiri": "}, // vuln-code-snippet end weakPasswordChallenge"
+        "kod_satiri": "}, // vuln-code-snippet end weakPasswordChallenge",
+        "giris": {
+          "nokta": "login",
+          "rota": "POST /rest/user/login",
+          "kanit": "server.ts:615",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "models/user.ts:36-75 parola gücü denetlenmiyor; yönetici hesabının zayıf parolası kaba kuvvetle bulunup yönetici oturumu açılıyor (admin_session).",
+        "cia": "C:H/I:H/A:H"
       },
       "savunma": {
         "dayanak": "test",
@@ -398,7 +578,19 @@
         "aciklama": "server.ts:701 satırında geliştirme amaçlı errorhandler() orta katmanı üretim modunda da açık bırakılarak Express sürümü ve dosya/satır yığın izini döndürüyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 814,
-        "kod_satiri": "app.use(errorhandler())"
+        "kod_satiri": "app.use(errorhandler())",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /* (hata yanıtları)",
+          "kanit": "server.ts:701 (app.use(errorhandler()))",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "server.ts:701 errorhandler() yığın izi ve sürüm bilgisini yanıtta gösteriyor; iç yapı sızıyor.",
+        "cia": "C:L/I:N/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -422,7 +614,19 @@
         "aciklama": "server.ts:186-188 yalnızca helmet.noSniff() ve helmet.frameguard() etkinleştiriyor; genel yanıtlar için Content-Security-Policy politikası tanımlanmamış (ZAP 10038).",
         "dosya_dogrulandi": true,
         "toplam_satir": 814,
-        "kod_satiri": "// app.use(helmet.xssFilter()); // = no protection from persisted XSS via RESTful API"
+        "kod_satiri": "// app.use(helmet.xssFilter()); // = no protection from persisted XSS via RESTful API",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /* (yanıt başlıkları)",
+          "kanit": "server.ts:186-188 (helmet.xssFilter yorumda, CSP yok)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "server.ts:186-188 CSP yok; enjekte edilen betikler engellenmeden çalışıp oturum çalınmasını kolaylaştırıyor.",
+        "cia": "C:L/I:L/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -446,7 +650,19 @@
         "aciklama": "server.ts:182-183 üzerinde kısıtsız app.use(cors()) çağrısı tüm yanıtlara Access-Control-Allow-Origin: * başlığı ekliyor (ZAP 10098).",
         "dosya_dogrulandi": true,
         "toplam_satir": 814,
-        "kod_satiri": "app.use(cors())"
+        "kod_satiri": "app.use(cors())",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /* (CORS başlığı)",
+          "kanit": "server.ts:182-183 (app.use(cors()))",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "server.ts:182-183 cors() her kökene izin veriyor; başka bir site kullanıcının yanıt verisini okuyabiliyor.",
+        "cia": "C:L/I:N/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -470,7 +686,19 @@
         "aciklama": "İlk pasif ZAP taramasında (10036) ters vekil katmanındaki varsayılan Nginx sürüm başlığı (Server: nginx/...) dışarıya görünüyordu.",
         "dosya_dogrulandi": true,
         "toplam_satir": 188,
-        "kod_satiri": "server_tokens ${SERVER_TOKENS};"
+        "kod_satiri": "server_tokens ${SERVER_TOKENS};",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /* (Server başlığı)",
+          "kanit": "defense/nginx/default.conf.template:10 (server_tokens)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "defense/nginx/default.conf.template:10 Server başlığı yazılım ve sürüm bilgisini sızdırıyor.",
+        "cia": "C:L/I:N/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -494,7 +722,19 @@
         "aciklama": "Derlenmiş Angular ön yüz paketindeki üçüncü taraf çalışma zamanı yardımcıları ZAP pasif tarayıcısında (eklenti 10110) dinamik JS fonksiyon kalıbı olarak işaretleniyor.",
         "dosya_dogrulandi": true,
         "toplam_satir": 1,
-        "kod_satiri": "derlenmis on yuz paketi (1207722 bayt)"
+        "kod_satiri": "derlenmis on yuz paketi (1207722 bayt)",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /main.js",
+          "kanit": "server.ts:307 (express.static frontend/dist/frontend)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "main.js içindeki dinamik JS fonksiyon kalıpları istemci tarafı betik enjeksiyonu yüzeyini genişletiyor; oturum çalınmasına zemin hazırlıyor.",
+        "cia": "C:L/I:L/A:N"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -518,7 +758,19 @@
         "aciklama": "Uygulama yanıtlarında kesitler arası izolasyon başlıkları (Cross-Origin-Opener-Policy ve Cross-Origin-Embedder-Policy) tanımlı değil (ZAP 90004).",
         "dosya_dogrulandi": true,
         "toplam_satir": 814,
-        "kod_satiri": "// app.use(helmet.xssFilter()); // = no protection from persisted XSS via RESTful API"
+        "kod_satiri": "// app.use(helmet.xssFilter()); // = no protection from persisted XSS via RESTful API",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /* (yanıt başlıkları)",
+          "kanit": "server.ts:186-188 (COOP/COEP/CORP başlıkları yok)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "server.ts:186-188 COOP/COEP/CORP başlıkları yok; pencereler arası saldırılarla kullanıcı oturumu hedeflenebiliyor.",
+        "cia": "C:L/I:N/A:N"
       },
       "savunma": {
         "dayanak": "test",
@@ -546,7 +798,14 @@
         "kurulu_konumlar": [
           "node_modules/jsonwebtoken/package.json@0.4.0",
           "node_modules/express-jwt/node_modules/jsonwebtoken/package.json@0.1.0"
-        ]
+        ],
+        "tetikleyen_yol": "lib/insecurity.ts:10-11, 52-54: security.isAuthorized() ile korunan bütün /api/* ve /rest/* istekleri (JWT doğrulama) ve POST /rest/user/login (jwt.sign)"
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "jsonwebtoken@0.4.0/0.1.0 algoritma doğrulamasını zorlamıyor (lib/insecurity.ts:52); sahte imzalı jetonla yönetici kimliğine bürünülüyor (forged_identity).",
+        "cia": "C:H/I:H/A:H"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -572,7 +831,14 @@
         "kurulu_konumlar": [
           "node_modules/lodash/package.json@4.18.1",
           "node_modules/sanitize-html/node_modules/lodash/package.json@2.4.2"
-        ]
+        ],
+        "tetikleyen_yol": "lib/insecurity.ts:13, 58 sanitizeHtml(): models/feedback.ts:44 üzerinden POST /api/Feedbacks yorum alanı"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "lodash@2.4.2 prototip kirletme (I:H/A:H) sanitize-html üzerinden Object.prototype'ı değiştiriyor; Node sürecinde kod yürütmeye zemin hazırlıyor.",
+        "cia": "C:N/I:H/A:H"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -598,7 +864,14 @@
         "kurulu_konumlar": [
           "node_modules/lodash/package.json@4.18.1",
           "node_modules/sanitize-html/node_modules/lodash/package.json@2.4.2"
-        ]
+        ],
+        "tetikleyen_yol": "Tetikleyen yol yok: sanitize-html@1.4.2 lodash.template'i çağırmıyor; açıklı fonksiyon yalnızca pakette duruyor"
+      },
+      "erisilebilirlik_carpani": 0.25,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "lodash.template komut enjeksiyonu (C:H/I:H/A:H) sunucuda keyfi kod çalıştırıyor; açıklı fonksiyon çağrılmadığı için erişilebilirlik ×0.25.",
+        "cia": "C:H/I:H/A:H"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -623,7 +896,14 @@
         "dosya_dogrulandi": true,
         "kurulu_konumlar": [
           "node_modules/crypto-js/package.json@3.3.0"
-        ]
+        ],
+        "tetikleyen_yol": "routes/order.ts:42-43 (pdfkit): POST /rest/basket/:id/checkout (server.ts:623) sipariş PDF'i üretimi"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "crypto-js@3.3.0 zayıf PBKDF2 varsayılanları, V002 ile elde edilen parola karmalarının yönetici parolasına çevrilmesini kolaylaştırıyor (admin_credentials).",
+        "cia": "C:H/I:H/A:N"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -648,7 +928,14 @@
         "dosya_dogrulandi": true,
         "kurulu_konumlar": [
           "node_modules/crypto-js/package.json@3.3.0"
-        ]
+        ],
+        "tetikleyen_yol": "routes/order.ts:42-43 (pdfkit): POST /rest/basket/:id/checkout (server.ts:623) sipariş PDF'i üretimi"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "crypto-js@3.3.0 zayıf rastgelelik pdfkit (routes/order.ts:42-43) tarafından kullanılıyor; tahmin edilebilir değerler sipariş belgesi verisini açığa çıkarabiliyor (C:H). Oturum jetonu üretiminde kullanılmadığı için hesap ele geçirme değil.",
+        "cia": "C:H/I:H/A:H"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -673,7 +960,14 @@
         "dosya_dogrulandi": true,
         "kurulu_konumlar": [
           "node_modules/decompress/package.json@4.2.1"
-        ]
+        ],
+        "tetikleyen_yol": "HTTP isteğiyle tetiklenmiyor: download -> decompress yalnızca açılışta data/datacreator.ts:346, 390, 418 yapılandırmadaki görsel adreslerini indirirken çalışıyor (lib/utils.ts:108 downloadToFile)"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "decompress@4.2.1 Zip Slip ile arşiv dışına keyfi dosya yazıyor (C:H/I:H); çalıştırılabilir dosyanın üzerine yazılarak kod yürütülebiliyor.",
+        "cia": "C:H/I:H/A:N"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -698,7 +992,14 @@
         "dosya_dogrulandi": true,
         "kurulu_konumlar": [
           "node_modules/proxy-addr/package.json@2.0.7"
-        ]
+        ],
+        "tetikleyen_yol": "server.ts:450: /api/Quantitys/:id IpFilter izin listesi ve Express'in her istekte yaptığı istemci IP çözümlemesi"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "proxy-addr@2.0.7 istemci IP'sinin sahtelenmesine izin veriyor; server.ts:450 IpFilter izin listesiyle korunan ayrıcalıklı /api/Quantitys/:id ucu aşılabiliyor.",
+        "cia": "C:H/I:H/A:N"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -723,7 +1024,14 @@
         "dosya_dogrulandi": true,
         "kurulu_konumlar": [
           "node_modules/sqlite3/node_modules/tar/package.json@6.2.1"
-        ]
+        ],
+        "tetikleyen_yol": "Tetikleyen yol yok: tar@6.2.1 yalnızca sqlite3 derleme/kurulum alt bağımlılığı"
+      },
+      "erisilebilirlik_carpani": 0.1,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "tar@6.2.1 Unicode normalizasyonu ile arşiv dışına dosya yazdırabiliyor (I:H); yalnızca derleme bağımlılığı olduğu için erişilebilirlik ×0.10.",
+        "cia": "C:L/I:H/A:L"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -748,7 +1056,14 @@
         "dosya_dogrulandi": true,
         "kurulu_konumlar": [
           "node_modules/express-jwt/package.json@0.1.3"
-        ]
+        ],
+        "tetikleyen_yol": "lib/insecurity.ts:52 security.isAuthorized(): korunan bütün /api/* ve /rest/* uçları"
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "express-jwt@0.1.3 yetki denetimini atlatmaya izin veriyor (lib/insecurity.ts:52); yönetici yetkisi gerektiren uçlara erişiliyor (admin_session).",
+        "cia": "C:H/I:H/A:N"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -774,7 +1089,14 @@
         "kurulu_konumlar": [
           "node_modules/moment/package.json@2.30.1",
           "node_modules/express-jwt/node_modules/moment/package.json@2.0.0"
-        ]
+        ],
+        "tetikleyen_yol": "Tetikleyen yol yok: express-jwt -> jsonwebtoken@0.1.0 alt ağacında moment.locale() çağrılmıyor"
+      },
+      "erisilebilirlik_carpani": 0.25,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "moment@2.0.0 locale yol geçişi (NVD C:N/I:H/A:N) Node'da keyfi bir .js dosyasını yerel ayar diye require ettirebiliyor, bu da kod yüklemek demek; moment.locale() çağrılmadığı için erişilebilirlik ×0.25. V027'den farkı: dosya yazmıyor, var olan dosyayı yüklüyor.",
+        "cia": "C:N/I:H/A:N"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -800,7 +1122,14 @@
         "kurulu_konumlar": [
           "node_modules/moment/package.json@2.30.1",
           "node_modules/express-jwt/node_modules/moment/package.json@2.0.0"
-        ]
+        ],
+        "tetikleyen_yol": "Tetikleyen yol yok: jsonwebtoken@0.1.0 kullanıcı girdisini moment() tarih ayrıştırıcısına iletmiyor"
+      },
+      "erisilebilirlik_carpani": 0.25,
+      "hedef_kaniti": {
+        "hedef": "node_target_dos",
+        "gerekce": "moment@2.0.0 düzenli ifade karmaşıklığı (A:H) uzun tarih dizgesiyle işlemciyi kilitliyor; hizmet kesintisi.",
+        "cia": "C:N/I:N/A:H"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -826,7 +1155,14 @@
         "kurulu_konumlar": [
           "node_modules/ws/package.json@8.21.0",
           "node_modules/engine.io/node_modules/ws/package.json@7.4.6"
-        ]
+        ],
+        "tetikleyen_yol": "server.ts:770, lib/startup/registerWebsocketEvents.ts:7: /socket.io/ WebSocket bağlantıları"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_dos",
+        "gerekce": "ws@7.4.6 çok sayıda başlıkla boş işaretçi hatası (A:H) /socket.io/ sunucusunu çökertiyor; hizmet kesintisi.",
+        "cia": "C:N/I:N/A:H"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -851,7 +1187,14 @@
         "dosya_dogrulandi": true,
         "kurulu_konumlar": [
           "node_modules/multer/package.json@1.4.5-lts.2"
-        ]
+        ],
+        "tetikleyen_yol": "server.ts:328-329: POST /file-upload ve POST /profile/image/file (multer)"
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_dos",
+        "gerekce": "multer@1.4.5-lts.2 bozuk çok parçalı istekte yakalanmayan istisna (A:H) süreci sonlandırıyor; hizmet kesintisi.",
+        "cia": "C:N/I:N/A:H"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -876,7 +1219,14 @@
         "dosya_dogrulandi": true,
         "kurulu_konumlar": [
           "/var/lib/dpkg/status.d/libc6@2.41-12+deb13u3"
-        ]
+        ],
+        "tetikleyen_yol": "Bütün istekler (Node.js süreci glibc üzerinde çalışıyor); açıklı fonksiyona HTTP girdisiyle ulaşıldığı doğrulanmadı"
+      },
+      "erisilebilirlik_carpani": 0.25,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "glibc yığın taşması (C:H/I:H/A:H) Node sürecinde bellek bozulmasıyla kod yürütmeye yol açabiliyor; HTTP girdisiyle ulaşıldığı doğrulanmadığı için erişilebilirlik ×0.25.",
+        "cia": "C:H/I:H/A:H"
       },
       "savunma": {
         "dayanak": "gerekce",
@@ -901,7 +1251,14 @@
         "dosya_dogrulandi": true,
         "kurulu_konumlar": [
           "/var/lib/dpkg/status.d/libc6@2.41-12+deb13u3"
-        ]
+        ],
+        "tetikleyen_yol": "Bütün istekler (Node.js süreci glibc üzerinde çalışıyor); açıklı fonksiyona HTTP girdisiyle ulaşıldığı doğrulanmadı"
+      },
+      "erisilebilirlik_carpani": 0.25,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "glibc bellek taşması (C:H/I:H/A:H) Node sürecinde kod yürütmeye yol açabiliyor; HTTP girdisiyle ulaşıldığı doğrulanmadığı için erişilebilirlik ×0.25.",
+        "cia": "C:H/I:H/A:H"
       },
       "savunma": {
         "dayanak": "gerekce",

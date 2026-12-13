@@ -203,7 +203,7 @@ TANIMLAR: dict[str, dict] = {
         "satirlar": [62, 63],
         "ek_dosya": "routes/login.ts:65",
         "uc_nokta": "GET /main.js (ön yüz derlenmiş paket)",
-        "kod_ozeti": "login.component.ts:62-63 içinde testing@juice-sh.op test hesabının kullanıcı adı ve parolası açık metin sınıf alanı olarak istemci paketine gömülmüş (standart müşteri hesabı olduğu doğrulandı).",
+        "kod_ozeti": "login.component.ts:62-63 içinde testing@juice-sh.op test hesabının kullanıcı adı ve parolası açık metin sınıf alanı olarak istemci paketine gömülmüş (data/static/users.yml:271-274: email testing, key LetUsTest, role admin; yönetici hesabı olduğu doğrulandı).",
         "savunma_ozeti": "Kimlik bilgisi uygulamanın statik ön yüz JavaScript paketinde yer aldığından WAF veya ağ katmanı kontrolleri dosya içeriğini değiştiremez.",
         "sanal_yama_id": [],
         "crs_id": [],
@@ -449,6 +449,124 @@ TANIMLAR: dict[str, dict] = {
 }
 
 
+# --- Saldırı grafiği kanıtları: giriş rotası, tetikleyen yol, hedef gerekçesi, erişilebilirlik çarpanı ---
+# Kaynak: bkimminich/juice-shop:v20.2.0 (server.ts rota tablosu, routes/*, data/static/users.yml) ve NVD CVSS v3.1
+# CIA etki vektörü. Envanterdeki entry_point / auth_required / hedef bu tablolarla denetlenir (uyuşmazlık = hata).
+
+# Giriş noktası kuralı (rota -> düğüm). Sıra önemli: ilk eşleşen kazanır.
+GIRIS_KURALI = [
+    ("login", ("/rest/user/login", "/rest/user/reset-password")),
+    ("search", ("/rest/products/search", "/#/search")),
+    ("api", ("/api/", "/rest/basket", "/file-upload")),
+]
+
+
+def giris_kurali(rota: str) -> str:
+    yol = rota.split(" ", 1)[-1]
+    for nokta, onekler in GIRIS_KURALI:
+        if yol.startswith(onekler):
+            return nokta
+    return "web"
+
+
+# Uygulama / yapılandırma / istemci kayıtları: (rota, server.ts ya da yapılandırma kanıtı, oturum gerekir mi)
+GIRIS_ROTALARI: dict[str, tuple[str, str, bool]] = {
+    "V001": ("POST /rest/user/login", "server.ts:615", False),
+    "V002": ("GET /rest/products/search", "server.ts:621", False),
+    "V003": ("GET /rest/track-order/:id", "server.ts:636 (track-result.component.ts:49 #/track-result)", False),
+    "V004": ("GET /#/search", "search-result.component.ts:135-144 (istemci tarafı yönlendirme)", False),
+    "V005": ("PUT /api/Products/:id", "server.ts:389 (security.isAuthorized() satırı yorumda)", False),
+    "V006": ("GET /rest/basket/:id", "server.ts:622 (server.ts:375 security.isAuthorized())", True),
+    "V007": ("POST /api/BasketItems", "server.ts:446 (server.ts:377 security.isAuthorized())", True),
+    "V008": ("POST /api/Users", "server.ts:427-441 (POST için security.isAuthorized() yok; yalnızca GET server.ts:382)", False),
+    "V009": ("GET /ftp", "server.ts:288-289", False),
+    "V010": ("POST /file-upload", "server.ts:328 (security.isAuthorized() yok; defense/test-waf.sh:93 oturumsuz 204)", False),
+    "V011": ("POST /rest/user/reset-password", "server.ts:362, 617", False),
+    "V012": ("POST /profile", "server.ts:686", False),
+    "V013": ("GET /redirect", "server.ts:678", False),
+    "V014": ("GET /main.js", "server.ts:307 (express.static frontend/dist/frontend)", False),
+    "V015": ("POST /rest/user/login", "server.ts:615", False),
+    "V016": ("GET /* (hata yanıtları)", "server.ts:701 (app.use(errorhandler()))", False),
+    "V017": ("GET /* (yanıt başlıkları)", "server.ts:186-188 (helmet.xssFilter yorumda, CSP yok)", False),
+    "V018": ("GET /* (CORS başlığı)", "server.ts:182-183 (app.use(cors()))", False),
+    "V019": ("GET /* (Server başlığı)", "defense/nginx/default.conf.template:10 (server_tokens)", False),
+    "V020": ("GET /main.js", "server.ts:307 (express.static frontend/dist/frontend)", False),
+    "V021": ("GET /* (yanıt başlıkları)", "server.ts:186-188 (COOP/COEP/CORP başlıkları yok)", False),
+}
+
+# Bağımlılık ve OS paketi kayıtları: açıklı koda hangi HTTP/WebSocket yolunun ulaştığı (ya da ulaşmadığı)
+TETIKLEYEN_YOL: dict[str, str] = {
+    "V022": "lib/insecurity.ts:10-11, 52-54: security.isAuthorized() ile korunan bütün /api/* ve /rest/* istekleri (JWT doğrulama) ve POST /rest/user/login (jwt.sign)",
+    "V023": "lib/insecurity.ts:13, 58 sanitizeHtml(): models/feedback.ts:44 üzerinden POST /api/Feedbacks yorum alanı",
+    "V024": "Tetikleyen yol yok: sanitize-html@1.4.2 lodash.template'i çağırmıyor; açıklı fonksiyon yalnızca pakette duruyor",
+    "V025": "routes/order.ts:42-43 (pdfkit): POST /rest/basket/:id/checkout (server.ts:623) sipariş PDF'i üretimi",
+    "V026": "routes/order.ts:42-43 (pdfkit): POST /rest/basket/:id/checkout (server.ts:623) sipariş PDF'i üretimi",
+    "V027": "HTTP isteğiyle tetiklenmiyor: download -> decompress yalnızca açılışta data/datacreator.ts:346, 390, 418 yapılandırmadaki görsel adreslerini indirirken çalışıyor (lib/utils.ts:108 downloadToFile)",
+    "V028": "server.ts:450: /api/Quantitys/:id IpFilter izin listesi ve Express'in her istekte yaptığı istemci IP çözümlemesi",
+    "V029": "Tetikleyen yol yok: tar@6.2.1 yalnızca sqlite3 derleme/kurulum alt bağımlılığı",
+    "V030": "lib/insecurity.ts:52 security.isAuthorized(): korunan bütün /api/* ve /rest/* uçları",
+    "V031": "Tetikleyen yol yok: express-jwt -> jsonwebtoken@0.1.0 alt ağacında moment.locale() çağrılmıyor",
+    "V032": "Tetikleyen yol yok: jsonwebtoken@0.1.0 kullanıcı girdisini moment() tarih ayrıştırıcısına iletmiyor",
+    "V033": "server.ts:770, lib/startup/registerWebsocketEvents.ts:7: /socket.io/ WebSocket bağlantıları",
+    "V034": "server.ts:328-329: POST /file-upload ve POST /profile/image/file (multer)",
+    "V035": "Bütün istekler (Node.js süreci glibc üzerinde çalışıyor); açıklı fonksiyona HTTP girdisiyle ulaşıldığı doğrulanmadı",
+    "V036": "Bütün istekler (Node.js süreci glibc üzerinde çalışıyor); açıklı fonksiyona HTTP girdisiyle ulaşıldığı doğrulanmadı",
+}
+
+# Erişilebilirlik sınıfı -> yol sömürülme olasılığı çarpanı (graph/find_paths.py ile aynı tablo)
+ERISILEBILIRLIK_CARPANI = {
+    "uygulama": 1.0, "yapilandirma": 1.0, "istemci": 1.0, "dogrudan_calisma_zamani": 1.0,
+    "dolayli_calisma_zamani": 0.6,
+    "dolayli_kisitli": 0.25, "isletim_sistemi_paketi": 0.25,
+    "kurulum_bagimliligi": 0.1,
+}
+
+# Kayıt bazlı hedef: (hedef düğümü, gerekçe). CIA vektörü envanterdeki cvss_vector'dan eklenir.
+HEDEF_KANITI: dict[str, tuple[str, str]] = {
+    "V001": ("node_target_admin", "routes/login.ts:34 ham SQL sorgusu kimlik doğrulamayı atlatıp ilk kullanıcı olan yöneticinin oturum jetonunu döndürüyor (admin_session)."),
+    "V002": ("node_target_leak", "routes/search.ts:23 UNION enjeksiyonu Users tablosundaki e-posta ve parola karmalarını okutuyor; oturum açtırmıyor, veri sızdırıyor."),
+    "V003": ("node_target_account_takeover", "track-result.component.ts:49 bypassSecurityTrustHtml ile yansıyan betik kurbanın tarayıcısında çalışıp oturum jetonunu çaldırabiliyor (stolen_session)."),
+    "V004": ("node_target_account_takeover", "search-result.component.ts:135-144 URL parçasındaki değer DOM'a betik olarak yazılıyor; kurbanın oturumu çalınabiliyor (stolen_session)."),
+    "V005": ("node_target_account_takeover", "server.ts:389 yetkisiz PUT /api/Products/:id ile kalıcı betik ürün açıklamasına yazılıyor; ürünü açan her kullanıcının oturumu çalınabiliyor (stolen_session)."),
+    "V006": ("node_target_leak", "routes/basket.ts:18-31 sepet sahipliğini doğrulamadan başka kullanıcıların sepet verisini döndürdüğü için doğrudan hassas veri sızıntısına yol açar; oturum, parola ya da hesap kontrolü vermez."),
+    "V007": ("node_target_account_takeover", "routes/basketItems.ts:37-42 ilk BasketId'yi doğrulayıp sonuncusunu kaydediyor; başka bir kullanıcının hesabına bağlı sepete onun adına yazılıyor (hesap verisi bütünlüğü)."),
+    "V008": ("node_target_admin", "server.ts:427-441 POST /api/Users gövdesindeki role alanını süzmüyor; role=admin ile yönetici hesabı açılıyor (admin_session)."),
+    "V009": ("node_target_leak", "server.ts:288-289 /ftp dizini listeleniyor ve gizli belgeler (ör. acquisitions.md) indirilebiliyor."),
+    "V010": ("node_target_leak", "routes/fileUpload.ts:70-80 XML dış varlıkları çözülüyor; sunucudaki dosyalar (ör. /etc/passwd) yanıtla okunabiliyor."),
+    "V011": ("node_target_account_takeover", "routes/resetPassword.ts:35-47 tahmin edilebilir güvenlik sorusu cevabıyla başka bir kullanıcının parolası değiştirilip hesabı ele geçiriliyor."),
+    "V012": ("node_target_account_takeover", "routes/updateUserProfile.ts:15-44 CSRF koruması yok; başka bir siteden kurbanın oturumuyla profil değişikliği yaptırılıyor."),
+    "V013": ("node_target_account_takeover", "lib/insecurity.ts:121-140 eski izin listesi dış adrese yönlendirmeye izin veriyor; güvenilir alan adıyla kimlik bilgisi oltalaması mümkün."),
+    "V014": ("node_target_admin", "login.component.ts:62-63 içindeki testing@juice-sh.op hesabının data/static/users.yml:271-274 içinde admin rolünde olduğu doğrulandı; açık parola yönetici girişi sağlıyor (admin_credentials)."),
+    "V015": ("node_target_admin", "models/user.ts:36-75 parola gücü denetlenmiyor; yönetici hesabının zayıf parolası kaba kuvvetle bulunup yönetici oturumu açılıyor (admin_session)."),
+    "V016": ("node_target_leak", "server.ts:701 errorhandler() yığın izi ve sürüm bilgisini yanıtta gösteriyor; iç yapı sızıyor."),
+    "V017": ("node_target_account_takeover", "server.ts:186-188 CSP yok; enjekte edilen betikler engellenmeden çalışıp oturum çalınmasını kolaylaştırıyor."),
+    "V018": ("node_target_leak", "server.ts:182-183 cors() her kökene izin veriyor; başka bir site kullanıcının yanıt verisini okuyabiliyor."),
+    "V019": ("node_target_leak", "defense/nginx/default.conf.template:10 Server başlığı yazılım ve sürüm bilgisini sızdırıyor."),
+    "V020": ("node_target_account_takeover", "main.js içindeki dinamik JS fonksiyon kalıpları istemci tarafı betik enjeksiyonu yüzeyini genişletiyor; oturum çalınmasına zemin hazırlıyor."),
+    "V021": ("node_target_account_takeover", "server.ts:186-188 COOP/COEP/CORP başlıkları yok; pencereler arası saldırılarla kullanıcı oturumu hedeflenebiliyor."),
+    "V022": ("node_target_admin", "jsonwebtoken@0.4.0/0.1.0 algoritma doğrulamasını zorlamıyor (lib/insecurity.ts:52); sahte imzalı jetonla yönetici kimliğine bürünülüyor (forged_identity)."),
+    "V023": ("node_target_rce", "lodash@2.4.2 prototip kirletme (I:H/A:H) sanitize-html üzerinden Object.prototype'ı değiştiriyor; Node sürecinde kod yürütmeye zemin hazırlıyor."),
+    "V024": ("node_target_rce", "lodash.template komut enjeksiyonu (C:H/I:H/A:H) sunucuda keyfi kod çalıştırıyor; açıklı fonksiyon çağrılmadığı için erişilebilirlik ×0.25."),
+    "V025": ("node_target_admin", "crypto-js@3.3.0 zayıf PBKDF2 varsayılanları, V002 ile elde edilen parola karmalarının yönetici parolasına çevrilmesini kolaylaştırıyor (admin_credentials)."),
+    "V026": ("node_target_leak", "crypto-js@3.3.0 zayıf rastgelelik pdfkit (routes/order.ts:42-43) tarafından kullanılıyor; tahmin edilebilir değerler sipariş belgesi verisini açığa çıkarabiliyor (C:H). Oturum jetonu üretiminde kullanılmadığı için hesap ele geçirme değil."),
+    "V027": ("node_target_rce", "decompress@4.2.1 Zip Slip ile arşiv dışına keyfi dosya yazıyor (C:H/I:H); çalıştırılabilir dosyanın üzerine yazılarak kod yürütülebiliyor."),
+    "V028": ("node_target_admin", "proxy-addr@2.0.7 istemci IP'sinin sahtelenmesine izin veriyor; server.ts:450 IpFilter izin listesiyle korunan ayrıcalıklı /api/Quantitys/:id ucu aşılabiliyor."),
+    "V029": ("node_target_rce", "tar@6.2.1 Unicode normalizasyonu ile arşiv dışına dosya yazdırabiliyor (I:H); yalnızca derleme bağımlılığı olduğu için erişilebilirlik ×0.10."),
+    "V030": ("node_target_admin", "express-jwt@0.1.3 yetki denetimini atlatmaya izin veriyor (lib/insecurity.ts:52); yönetici yetkisi gerektiren uçlara erişiliyor (admin_session)."),
+    "V031": ("node_target_rce", "moment@2.0.0 locale yol geçişi (NVD C:N/I:H/A:N) Node'da keyfi bir .js dosyasını yerel ayar diye require ettirebiliyor, bu da kod yüklemek demek; moment.locale() çağrılmadığı için erişilebilirlik ×0.25. V027'den farkı: dosya yazmıyor, var olan dosyayı yüklüyor."),
+    "V032": ("node_target_dos", "moment@2.0.0 düzenli ifade karmaşıklığı (A:H) uzun tarih dizgesiyle işlemciyi kilitliyor; hizmet kesintisi."),
+    "V033": ("node_target_dos", "ws@7.4.6 çok sayıda başlıkla boş işaretçi hatası (A:H) /socket.io/ sunucusunu çökertiyor; hizmet kesintisi."),
+    "V034": ("node_target_dos", "multer@1.4.5-lts.2 bozuk çok parçalı istekte yakalanmayan istisna (A:H) süreci sonlandırıyor; hizmet kesintisi."),
+    "V035": ("node_target_rce", "glibc yığın taşması (C:H/I:H/A:H) Node sürecinde bellek bozulmasıyla kod yürütmeye yol açabiliyor; HTTP girdisiyle ulaşıldığı doğrulanmadığı için erişilebilirlik ×0.25."),
+    "V036": ("node_target_rce", "glibc bellek taşması (C:H/I:H/A:H) Node sürecinde kod yürütmeye yol açabiliyor; HTTP girdisiyle ulaşıldığı doğrulanmadığı için erişilebilirlik ×0.25."),
+}
+
+
+def cia(vektor: str) -> str:
+    p = dict(x.split(":") for x in (vektor or "").split("/")[1:] if ":" in x)
+    return "/".join(f"{k}:{p[k]}" for k in ("C", "I", "A") if k in p)
+
+
 NODE_DENETIM_BETIGI = r"""
 const fs = require("fs");
 const path = require("path");
@@ -664,6 +782,28 @@ def kanit_uret(cevrimdisi: bool = False) -> dict:
         if vid == "V010" and sav["internal_ag"]:
             kural_etiketleri.append("Docker backend ağı internal:true (defense/docker-compose.yml:181)")
 
+        # 3. Saldırı grafiği girdileri: giriş rotası / tetikleyen yol, hedef, erişilebilirlik çarpanı
+        inv = envanter[vid]
+        if "dosya" in t:
+            rota, rota_kaniti, oturum = GIRIS_ROTALARI[vid]
+            beklenen_giris = giris_kurali(rota)
+            kaynak_kodu["giris"] = {"nokta": beklenen_giris, "rota": rota, "kanit": rota_kaniti, "oturum": oturum}
+            if (inv.get("requires_capability") or "none") == "none" and inv["entry_point"] != beklenen_giris:
+                hatalar.append(f"{vid}: entry_point {inv['entry_point']!r}, rota kuralına göre {beklenen_giris!r} ({rota})")
+            if (inv["auth_required"] == "evet") != oturum:
+                hatalar.append(f"{vid}: auth_required {inv['auth_required']!r}, rota kanıtı {'evet' if oturum else 'hayir'} ({rota_kaniti})")
+            sinif = t["kategori"]
+        else:
+            kaynak_kodu["tetikleyen_yol"] = TETIKLEYEN_YOL[vid]
+            if (inv.get("requires_capability") or "none") == "none" and inv["entry_point"] != "dependency":
+                hatalar.append(f"{vid}: bağımlılık kaydının entry_point'i 'dependency' olmalı")
+            sinif = t["erisilebilirlik"]
+        hedef, gerekce = HEDEF_KANITI[vid]
+        if inv.get("hedef") != hedef:
+            hatalar.append(f"{vid}: envanterdeki hedef {inv.get('hedef')!r}, kanıtlı hedef {hedef!r}")
+        if inv.get("hedef_gerekcesi") != gerekce:
+            hatalar.append(f"{vid}: envanterdeki hedef_gerekcesi statik kanıttakiyle aynı değil")
+
         kayitlar[vid] = {
             "vuln_id": vid,
             "ad": envanter[vid]["name"],
@@ -671,6 +811,8 @@ def kanit_uret(cevrimdisi: bool = False) -> dict:
             "cve_id": envanter[vid]["cve_id"] or None,
             "dogrulandi": True,
             "kaynak_kodu": kaynak_kodu,
+            "erisilebilirlik_carpani": ERISILEBILIRLIK_CARPANI[sinif],
+            "hedef_kaniti": {"hedef": hedef, "gerekce": gerekce, "cia": cia(inv["cvss_vector"])},
             "savunma": {
                 "dayanak": e.get("dayanak", ""),
                 "kurallar": kural_etiketleri,
@@ -752,6 +894,32 @@ def md_yaz(paket: dict) -> None:
             f"| **{vid}** | `{k['cve_id']}`<br>{k['ad']} | `{kk['zincir']}`<br>Konum: `{kk['konum']}` | "
             f"**{erisim}**<br>`{kk['uc_nokta']}` | {k['savunma']['aciklama']} |"
         )
+    HEDEF_AD = {"node_target_admin": "Yönetici erişimi", "node_target_leak": "Veri sızıntısı",
+                "node_target_account_takeover": "Hesap ele geçirme", "node_target_rce": "Kod çalıştırma",
+                "node_target_dos": "Hizmet kesintisi"}
+    satirlar += [
+        "",
+        "## 3. Saldırı Grafiği Girdileri: Giriş, Hedef ve Erişilebilirlik",
+        "",
+        "Giriş noktası `server.ts` rota tablosundan kuralla türetilir (`login`: kimlik doğrulama ve parola sıfırlama; "
+        "`search`: ürün arama; `api`: `/api/*`, `/rest/basket*`, `/file-upload`; diğerleri `web`). Bağımlılıklar "
+        "`dependency` girişinden gelir; açıklı koda ulaşan yol `tetikleyen_yol` alanındadır. Hedef CWE kümesinden "
+        "değil, kayıt bazlı kod kanıtı ve NVD CIA vektöründen gelir. Yoldaki olasılık "
+        "`P_i = CVSS olasılığı × erişilebilirlik çarpanı` (`graph/find_paths.py`). Envanterdeki `entry_point`, "
+        "`auth_required`, `hedef` ve `hedef_gerekcesi` bu tabloyla uyuşmazsa araç hata verir.",
+        "",
+        "| ID | Giriş / tetikleyen yol | Hedef | CIA | Çarpan | Hedef gerekçesi |",
+        "|---|---|---|---|---|---|",
+    ]
+    for vid, k in sorted(paket["kayitlar"].items()):
+        kk, hk = k["kaynak_kodu"], k["hedef_kaniti"]
+        if "giris" in kk:
+            g = kk["giris"]
+            giris = f"`{g['nokta']}`: `{g['rota']}`<br>{g['kanit']}" + (" (oturum gerekir)" if g["oturum"] else "")
+        else:
+            giris = f"`dependency`: {kk['tetikleyen_yol']}"
+        satirlar.append(f"| **{vid}** | {giris} | {HEDEF_AD.get(hk['hedef'], hk['hedef'])} | `{hk['cia']}` | "
+                        f"×{k['erisilebilirlik_carpani']:.2f} | {hk['gerekce']} |")
     satirlar.append("")
     CIKTI_MD.write_text("\n".join(satirlar), encoding="utf-8")
 

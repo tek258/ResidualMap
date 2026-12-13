@@ -111,7 +111,7 @@ def kur(run_dir):
             self.eslenmemis = [v for v in invd if not donmus_mu(v)]
             self.adlar = {v: r["name"] for v, r in invd.items()}
 
-            olasilik = {v: fp.hesapla_cvss_probabilities(r.get("cvss_vector", "")) for v, r in invd.items()}
+            olasilik = {v: fp.etkin_olasilik(r) for v, r in invd.items()}
             self.yollar, self.risksiz_yol = [], 0
             for p in json.loads((run_dir / "graph" / "paths.json").read_text(encoding="utf-8")):
                 zaf = [n for n in p["path"] if n.startswith("V")]

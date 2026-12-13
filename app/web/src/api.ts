@@ -36,6 +36,9 @@ export interface Grafik {
 export interface ZafiyetDogrulama {
   tur: string; konum: string; uc_nokta: string; zincir?: string | null; erisilebilirlik?: string | null;
   kod_aciklama: string; savunma_aciklama: string; kurallar: string[]; kanit_dosyasi: string; dayanak: string;
+  giris?: { nokta: string; rota: string; kanit: string; oturum: boolean } | null;
+  tetikleyen_yol?: string | null; carpan?: number | null;
+  hedef_kaniti?: { hedef: string; gerekce: string; cia: string } | null;
 }
 
 export interface Zafiyet {

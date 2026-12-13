@@ -12,6 +12,7 @@
     "target": "node_target_admin",
     "relation": "Leads To",
     "technique_name": "Unauthorized Administrator Access",
+    "hedef_gerekcesi": "routes/login.ts:34 ham SQL sorgusu kimlik doğrulamayı atlatıp ilk kullanıcı olan yöneticinin oturum jetonunu döndürüyor (admin_session).",
     "status": "kesildi",
     "cutting_control": "sanal_yama"
   },
@@ -28,6 +29,7 @@
     "target": "node_target_leak",
     "relation": "Leads To",
     "technique_name": "Sensitive Data Exfiltration & Database Exposure",
+    "hedef_gerekcesi": "routes/search.ts:23 UNION enjeksiyonu Users tablosundaki e-posta ve parola karmalarını okutuyor; oturum açtırmıyor, veri sızdırıyor.",
     "status": "kesildi",
     "cutting_control": "sanal_yama"
   },
@@ -44,6 +46,7 @@
     "target": "node_target_account_takeover",
     "relation": "Leads To",
     "technique_name": "Account Takeover via Client-Side Attack",
+    "hedef_gerekcesi": "track-result.component.ts:49 bypassSecurityTrustHtml ile yansıyan betik kurbanın tarayıcısında çalışıp oturum jetonunu çaldırabiliyor (stolen_session).",
     "status": "kesildi",
     "cutting_control": "sanal_yama"
   },
@@ -60,6 +63,7 @@
     "target": "node_target_account_takeover",
     "relation": "Leads To",
     "technique_name": "Account Takeover via Client-Side Attack",
+    "hedef_gerekcesi": "search-result.component.ts:135-144 URL parçasındaki değer DOM'a betik olarak yazılıyor; kurbanın oturumu çalınabiliyor (stolen_session).",
     "status": "zayifladi",
     "cutting_control": "ids"
   },
@@ -76,6 +80,7 @@
     "target": "node_target_account_takeover",
     "relation": "Leads To",
     "technique_name": "Account Takeover via Client-Side Attack",
+    "hedef_gerekcesi": "server.ts:389 yetkisiz PUT /api/Products/:id ile kalıcı betik ürün açıklamasına yazılıyor; ürünü açan her kullanıcının oturumu çalınabiliyor (stolen_session).",
     "status": "kesildi",
     "cutting_control": "waf"
   },
@@ -89,9 +94,10 @@
   },
   {
     "source": "V006",
-    "target": "node_target_account_takeover",
+    "target": "node_target_leak",
     "relation": "Leads To",
-    "technique_name": "Account Takeover via Client-Side Attack",
+    "technique_name": "Sensitive Data Exfiltration & Database Exposure",
+    "hedef_gerekcesi": "routes/basket.ts:18-31 sepet sahipliğini doğrulamadan başka kullanıcıların sepet verisini döndürdüğü için doğrudan hassas veri sızıntısına yol açar; oturum, parola ya da hesap kontrolü vermez.",
     "status": "acik",
     "cutting_control": null
   },
@@ -108,14 +114,15 @@
     "target": "node_target_account_takeover",
     "relation": "Leads To",
     "technique_name": "Account Takeover via Client-Side Attack",
+    "hedef_gerekcesi": "routes/basketItems.ts:37-42 ilk BasketId'yi doğrulayıp sonuncusunu kaydediyor; başka bir kullanıcının hesabına bağlı sepete onun adına yazılıyor (hesap verisi bütünlüğü).",
     "status": "acik",
     "cutting_control": null
   },
   {
-    "source": "node_entry_web",
+    "source": "node_entry_api",
     "target": "V008",
     "relation": "Entry Point",
-    "technique_name": "Access via web",
+    "technique_name": "Access via api",
     "status": "kesildi",
     "cutting_control": "sanal_yama"
   },
@@ -124,6 +131,7 @@
     "target": "node_target_admin",
     "relation": "Leads To",
     "technique_name": "Unauthorized Administrator Access",
+    "hedef_gerekcesi": "server.ts:427-441 POST /api/Users gövdesindeki role alanını süzmüyor; role=admin ile yönetici hesabı açılıyor (admin_session).",
     "status": "kesildi",
     "cutting_control": "sanal_yama"
   },
@@ -140,6 +148,7 @@
     "target": "node_target_leak",
     "relation": "Leads To",
     "technique_name": "Sensitive Data Exfiltration & Database Exposure",
+    "hedef_gerekcesi": "server.ts:288-289 /ftp dizini listeleniyor ve gizli belgeler (ör. acquisitions.md) indirilebiliyor.",
     "status": "kesildi",
     "cutting_control": "iam"
   },
@@ -156,14 +165,15 @@
     "target": "node_target_leak",
     "relation": "Leads To",
     "technique_name": "Sensitive Data Exfiltration & Database Exposure",
+    "hedef_gerekcesi": "routes/fileUpload.ts:70-80 XML dış varlıkları çözülüyor; sunucudaki dosyalar (ör. /etc/passwd) yanıtla okunabiliyor.",
     "status": "kesildi",
     "cutting_control": "sanal_yama"
   },
   {
-    "source": "node_entry_web",
+    "source": "node_entry_login",
     "target": "V011",
     "relation": "Entry Point",
-    "technique_name": "Access via web",
+    "technique_name": "Access via login",
     "status": "acik",
     "cutting_control": null
   },
@@ -172,6 +182,7 @@
     "target": "node_target_account_takeover",
     "relation": "Leads To",
     "technique_name": "Account Takeover via Client-Side Attack",
+    "hedef_gerekcesi": "routes/resetPassword.ts:35-47 tahmin edilebilir güvenlik sorusu cevabıyla başka bir kullanıcının parolası değiştirilip hesabı ele geçiriliyor.",
     "status": "acik",
     "cutting_control": null
   },
@@ -188,6 +199,7 @@
     "target": "node_target_account_takeover",
     "relation": "Leads To",
     "technique_name": "Account Takeover via Client-Side Attack",
+    "hedef_gerekcesi": "routes/updateUserProfile.ts:15-44 CSRF koruması yok; başka bir siteden kurbanın oturumuyla profil değişikliği yaptırılıyor.",
     "status": "kesildi",
     "cutting_control": "sanal_yama"
   },
@@ -204,6 +216,7 @@
     "target": "node_target_account_takeover",
     "relation": "Leads To",
     "technique_name": "Account Takeover via Client-Side Attack",
+    "hedef_gerekcesi": "lib/insecurity.ts:121-140 eski izin listesi dış adrese yönlendirmeye izin veriyor; güvenilir alan adıyla kimlik bilgisi oltalaması mümkün.",
     "status": "kesildi",
     "cutting_control": "sanal_yama"
   },
@@ -220,6 +233,7 @@
     "target": "node_target_admin",
     "relation": "Leads To",
     "technique_name": "Unauthorized Administrator Access",
+    "hedef_gerekcesi": "login.component.ts:62-63 içindeki testing@juice-sh.op hesabının data/static/users.yml:271-274 içinde admin rolünde olduğu doğrulandı; açık parola yönetici girişi sağlıyor (admin_credentials).",
     "status": "acik",
     "cutting_control": null
   },
@@ -236,6 +250,7 @@
     "target": "node_target_admin",
     "relation": "Leads To",
     "technique_name": "Unauthorized Administrator Access",
+    "hedef_gerekcesi": "models/user.ts:36-75 parola gücü denetlenmiyor; yönetici hesabının zayıf parolası kaba kuvvetle bulunup yönetici oturumu açılıyor (admin_session).",
     "status": "zayifladi",
     "cutting_control": "waf"
   },
@@ -252,6 +267,7 @@
     "target": "node_target_leak",
     "relation": "Leads To",
     "technique_name": "Sensitive Data Exfiltration & Database Exposure",
+    "hedef_gerekcesi": "server.ts:701 errorhandler() yığın izi ve sürüm bilgisini yanıtta gösteriyor; iç yapı sızıyor.",
     "status": "zayifladi",
     "cutting_control": "waf"
   },
@@ -268,6 +284,7 @@
     "target": "node_target_account_takeover",
     "relation": "Leads To",
     "technique_name": "Account Takeover via Client-Side Attack",
+    "hedef_gerekcesi": "server.ts:186-188 CSP yok; enjekte edilen betikler engellenmeden çalışıp oturum çalınmasını kolaylaştırıyor.",
     "status": "zayifladi",
     "cutting_control": "waf"
   },
@@ -284,6 +301,7 @@
     "target": "node_target_leak",
     "relation": "Leads To",
     "technique_name": "Sensitive Data Exfiltration & Database Exposure",
+    "hedef_gerekcesi": "server.ts:182-183 cors() her kökene izin veriyor; başka bir site kullanıcının yanıt verisini okuyabiliyor.",
     "status": "kesildi",
     "cutting_control": "waf"
   },
@@ -300,6 +318,7 @@
     "target": "node_target_leak",
     "relation": "Leads To",
     "technique_name": "Sensitive Data Exfiltration & Database Exposure",
+    "hedef_gerekcesi": "defense/nginx/default.conf.template:10 Server başlığı yazılım ve sürüm bilgisini sızdırıyor.",
     "status": "kesildi",
     "cutting_control": "waf"
   },
@@ -316,6 +335,7 @@
     "target": "node_target_account_takeover",
     "relation": "Leads To",
     "technique_name": "Account Takeover via Client-Side Attack",
+    "hedef_gerekcesi": "main.js içindeki dinamik JS fonksiyon kalıpları istemci tarafı betik enjeksiyonu yüzeyini genişletiyor; oturum çalınmasına zemin hazırlıyor.",
     "status": "acik",
     "cutting_control": null
   },
@@ -332,6 +352,7 @@
     "target": "node_target_account_takeover",
     "relation": "Leads To",
     "technique_name": "Account Takeover via Client-Side Attack",
+    "hedef_gerekcesi": "server.ts:186-188 COOP/COEP/CORP başlıkları yok; pencereler arası saldırılarla kullanıcı oturumu hedeflenebiliyor.",
     "status": "kesildi",
     "cutting_control": "waf"
   },
@@ -348,6 +369,7 @@
     "target": "node_target_admin",
     "relation": "Leads To",
     "technique_name": "Unauthorized Administrator Access",
+    "hedef_gerekcesi": "jsonwebtoken@0.4.0/0.1.0 algoritma doğrulamasını zorlamıyor (lib/insecurity.ts:52); sahte imzalı jetonla yönetici kimliğine bürünülüyor (forged_identity).",
     "status": "acik",
     "cutting_control": null
   },
@@ -364,6 +386,7 @@
     "target": "node_target_rce",
     "relation": "Leads To",
     "technique_name": "Remote Code Execution & System Compromise",
+    "hedef_gerekcesi": "lodash@2.4.2 prototip kirletme (I:H/A:H) sanitize-html üzerinden Object.prototype'ı değiştiriyor; Node sürecinde kod yürütmeye zemin hazırlıyor.",
     "status": "acik",
     "cutting_control": null
   },
@@ -380,6 +403,7 @@
     "target": "node_target_rce",
     "relation": "Leads To",
     "technique_name": "Remote Code Execution & System Compromise",
+    "hedef_gerekcesi": "lodash.template komut enjeksiyonu (C:H/I:H/A:H) sunucuda keyfi kod çalıştırıyor; açıklı fonksiyon çağrılmadığı için erişilebilirlik ×0.25.",
     "status": "acik",
     "cutting_control": null
   },
@@ -388,6 +412,7 @@
     "target": "node_target_admin",
     "relation": "Leads To",
     "technique_name": "Unauthorized Administrator Access",
+    "hedef_gerekcesi": "crypto-js@3.3.0 zayıf PBKDF2 varsayılanları, V002 ile elde edilen parola karmalarının yönetici parolasına çevrilmesini kolaylaştırıyor (admin_credentials).",
     "status": "acik",
     "cutting_control": null
   },
@@ -401,9 +426,10 @@
   },
   {
     "source": "V026",
-    "target": "node_target_account_takeover",
+    "target": "node_target_leak",
     "relation": "Leads To",
-    "technique_name": "Account Takeover via Client-Side Attack",
+    "technique_name": "Sensitive Data Exfiltration & Database Exposure",
+    "hedef_gerekcesi": "crypto-js@3.3.0 zayıf rastgelelik pdfkit (routes/order.ts:42-43) tarafından kullanılıyor; tahmin edilebilir değerler sipariş belgesi verisini açığa çıkarabiliyor (C:H). Oturum jetonu üretiminde kullanılmadığı için hesap ele geçirme değil.",
     "status": "acik",
     "cutting_control": null
   },
@@ -420,6 +446,7 @@
     "target": "node_target_rce",
     "relation": "Leads To",
     "technique_name": "Remote Code Execution & System Compromise",
+    "hedef_gerekcesi": "decompress@4.2.1 Zip Slip ile arşiv dışına keyfi dosya yazıyor (C:H/I:H); çalıştırılabilir dosyanın üzerine yazılarak kod yürütülebiliyor.",
     "status": "acik",
     "cutting_control": null
   },
@@ -436,6 +463,7 @@
     "target": "node_target_admin",
     "relation": "Leads To",
     "technique_name": "Unauthorized Administrator Access",
+    "hedef_gerekcesi": "proxy-addr@2.0.7 istemci IP'sinin sahtelenmesine izin veriyor; server.ts:450 IpFilter izin listesiyle korunan ayrıcalıklı /api/Quantitys/:id ucu aşılabiliyor.",
     "status": "acik",
     "cutting_control": null
   },
@@ -452,6 +480,7 @@
     "target": "node_target_rce",
     "relation": "Leads To",
     "technique_name": "Remote Code Execution & System Compromise",
+    "hedef_gerekcesi": "tar@6.2.1 Unicode normalizasyonu ile arşiv dışına dosya yazdırabiliyor (I:H); yalnızca derleme bağımlılığı olduğu için erişilebilirlik ×0.10.",
     "status": "acik",
     "cutting_control": null
   },
@@ -468,6 +497,7 @@
     "target": "node_target_admin",
     "relation": "Leads To",
     "technique_name": "Unauthorized Administrator Access",
+    "hedef_gerekcesi": "express-jwt@0.1.3 yetki denetimini atlatmaya izin veriyor (lib/insecurity.ts:52); yönetici yetkisi gerektiren uçlara erişiliyor (admin_session).",
     "status": "acik",
     "cutting_control": null
   },
@@ -484,6 +514,7 @@
     "target": "node_target_rce",
     "relation": "Leads To",
     "technique_name": "Remote Code Execution & System Compromise",
+    "hedef_gerekcesi": "moment@2.0.0 locale yol geçişi (NVD C:N/I:H/A:N) Node'da keyfi bir .js dosyasını yerel ayar diye require ettirebiliyor, bu da kod yüklemek demek; moment.locale() çağrılmadığı için erişilebilirlik ×0.25. V027'den farkı: dosya yazmıyor, var olan dosyayı yüklüyor.",
     "status": "acik",
     "cutting_control": null
   },
@@ -500,6 +531,7 @@
     "target": "node_target_dos",
     "relation": "Leads To",
     "technique_name": "Denial of Service & Resource Exhaustion",
+    "hedef_gerekcesi": "moment@2.0.0 düzenli ifade karmaşıklığı (A:H) uzun tarih dizgesiyle işlemciyi kilitliyor; hizmet kesintisi.",
     "status": "acik",
     "cutting_control": null
   },
@@ -516,6 +548,7 @@
     "target": "node_target_dos",
     "relation": "Leads To",
     "technique_name": "Denial of Service & Resource Exhaustion",
+    "hedef_gerekcesi": "ws@7.4.6 çok sayıda başlıkla boş işaretçi hatası (A:H) /socket.io/ sunucusunu çökertiyor; hizmet kesintisi.",
     "status": "acik",
     "cutting_control": null
   },
@@ -532,6 +565,7 @@
     "target": "node_target_dos",
     "relation": "Leads To",
     "technique_name": "Denial of Service & Resource Exhaustion",
+    "hedef_gerekcesi": "multer@1.4.5-lts.2 bozuk çok parçalı istekte yakalanmayan istisna (A:H) süreci sonlandırıyor; hizmet kesintisi.",
     "status": "acik",
     "cutting_control": null
   },
@@ -548,6 +582,7 @@
     "target": "node_target_rce",
     "relation": "Leads To",
     "technique_name": "Remote Code Execution & System Compromise",
+    "hedef_gerekcesi": "glibc yığın taşması (C:H/I:H/A:H) Node sürecinde bellek bozulmasıyla kod yürütmeye yol açabiliyor; HTTP girdisiyle ulaşıldığı doğrulanmadığı için erişilebilirlik ×0.25.",
     "status": "acik",
     "cutting_control": null
   },
@@ -564,6 +599,7 @@
     "target": "node_target_rce",
     "relation": "Leads To",
     "technique_name": "Remote Code Execution & System Compromise",
+    "hedef_gerekcesi": "glibc bellek taşması (C:H/I:H/A:H) Node sürecinde kod yürütmeye yol açabiliyor; HTTP girdisiyle ulaşıldığı doğrulanmadığı için erişilebilirlik ×0.25.",
     "status": "acik",
     "cutting_control": null
   },

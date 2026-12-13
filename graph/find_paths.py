@@ -40,6 +40,50 @@ def hesapla_cvss_probabilities(cvss_vector):
         return None
 
 
+# Erişilebilirlik çarpanı: statik kanıttaki (inventory/raw/statik_kanitlar.json, tools/kanit_dogrula.py)
+# erişilebilirlik sınıfı, yolun sömürülme olasılığını ölçekler. Etkin olasılık:
+#     P_i = CVSS sömürülebilirlik olasılığı × erişilebilirlik çarpanı
+# Bu fonksiyon yol riskini hesaplayan her yerde (paths_after.py, ai/onlem_secimi.py,
+# app/pipeline/calisma_modeli.py) aynen kullanılır. Statik kanıtı olmayan kayıtlarda (yeni taramalar) 1.0.
+ERISILEBILIRLIK_CARPANI = {
+    "uygulama": 1.0, "yapilandirma": 1.0, "istemci": 1.0, "dogrudan_calisma_zamani": 1.0,
+    "dolayli_calisma_zamani": 0.6,
+    "dolayli_kisitli": 0.25, "isletim_sistemi_paketi": 0.25,
+    "kurulum_bagimliligi": 0.1,
+}
+STATIK_KANITLAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "inventory", "raw",
+                               "statik_kanitlar.json")
+_carpan_onbellek = {}
+
+
+def erisilebilirlik_carpanlari(kanit_yolu=STATIK_KANITLAR):
+    """{(CVE, küçük harfli ad): çarpan}. Anahtar kayıt numarası değil: uygulamanın çalıştırma
+    klasörlerinde aynı numara başka bir bulguya ait olabilir, aynı CVE ve ad ise aynı bulgudur."""
+    if not os.path.exists(kanit_yolu):
+        return {}
+    imza = (kanit_yolu, os.path.getmtime(kanit_yolu))
+    if imza not in _carpan_onbellek:
+        with open(kanit_yolu, encoding="utf-8") as f:
+            kayitlar = json.load(f).get("kayitlar", {})
+        _carpan_onbellek.clear()
+        _carpan_onbellek[imza] = {
+            ((k.get("cve_id") or "").strip().upper(), (k.get("ad") or "").strip().lower()):
+                float(k.get("erisilebilirlik_carpani", 1.0))
+            for k in kayitlar.values()}
+    return _carpan_onbellek[imza]
+
+
+def erisilebilirlik_carpani(row):
+    anahtar = ((row.get("cve_id") or "").strip().upper(), (row.get("name") or "").strip().lower())
+    return erisilebilirlik_carpanlari().get(anahtar, 1.0)
+
+
+def etkin_olasilik(row):
+    """Envanter satırı için yoldaki P_i: CVSS olasılığı × erişilebilirlik çarpanı (vektör yoksa None)."""
+    p = hesapla_cvss_probabilities(row.get("cvss_vector", ""))
+    return None if p is None else round(p * erisilebilirlik_carpani(row), 4)
+
+
 def load_inventory_and_v2(csv_path=None):
     vuln_data = {}
     v2_scores = {}
@@ -62,12 +106,12 @@ def load_inventory_and_v2(csv_path=None):
         for row in reader:
             vid = row.get("vuln_id")
             if vid:
-                vector = row.get("cvss_vector", "")
-                p_score = hesapla_cvss_probabilities(vector)
+                p_score = etkin_olasilik(row)
                 if p_score is None:
                     logging.warning(f"[{vid}] için geçerli CVSS vektörü bulunamadı!")
                 vuln_data[vid] = {
                     "probability": p_score,
+                    "erisilebilirlik_carpani": erisilebilirlik_carpani(row),
                     "cvss_score": float(row.get("cvss_score", 0.0) or 0.0)
                 }
 

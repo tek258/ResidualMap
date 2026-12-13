@@ -241,6 +241,11 @@ def _dogrulama_ozeti(k, vid):
         "savunma_aciklama": sav.get("aciklama", ""),
         "kurallar": sav.get("kurallar", []),
         "kanit_dosyasi": sonrasi.get("kanit_dosyasi") or "inventory/raw/statik_kanitlar.json",
+        # Saldırı grafiği girdileri (tools/kanit_dogrula.py): giriş rotası ya da tetikleyen yol, çarpan, hedef
+        "giris": kk.get("giris"),
+        "tetikleyen_yol": kk.get("tetikleyen_yol"),
+        "carpan": sk.get("erisilebilirlik_carpani"),
+        "hedef_kaniti": sk.get("hedef_kaniti"),
         "dayanak": k.dayanak.get(vid) or sav.get("dayanak", ""),
     }
 
@@ -274,7 +279,7 @@ def zafiyetler(k):
             "notlar": _temiz_not(r.get("notes", "")),
             "kontrol_kaniti": k.esleme_kaniti.get(vid, ""),
             "dogrulama": _dogrulama_ozeti(k, vid),
-            "nasil": aciklama.nasil(r, k.envanter),
+            "nasil": aciklama.nasil(r, k.envanter, k.statik_kanit.get(vid)),
             "kazanim": aciklama.kazanim(r),
             "neden": aciklama.neden(r, hedefler.get(vid, {}), k.envanter),
             "durdur": aciklama.durdurma(rr),
