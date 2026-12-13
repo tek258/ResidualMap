@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useApi, type Grafik as GrafikVeri, type Mod, type Zafiyet } from "../api";
+import KanitPaneli from "../bilesenler/KanitPaneli";
 import YolBasligi from "../bilesenler/YolBasligi";
 import { useAnaliz, useAnalizAdresi } from "../analiz";
 import { useKalici } from "../kalici";
@@ -99,6 +100,7 @@ export default function Grafik() {
                           </li>
                         ))}
                       </ol>
+                      <KanitPaneli z={z} />
                       <div className="flex gap-6 text-sm text-ikincil">
                         <span>AI risk skoru <strong className="text-metin">{z.ai?.toFixed(1) ?? "—"}</strong> {z.ai_sinif && `(${z.ai_sinif})`}</span>
                         <span>CVSS <strong className="text-metin">{z.cvss?.toFixed(1) ?? "—"}</strong></span><span>{z.cwe}</span>

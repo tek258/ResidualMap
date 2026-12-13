@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useApi, type Durum, type Zafiyet } from "../api";
 import { useAnaliz, useAnalizAdresi } from "../analiz";
 import { useKalici } from "../kalici";
+import KanitPaneli from "../bilesenler/KanitPaneli";
 import ModelPaneli from "../bilesenler/ModelPaneli";
 import { DURUM_ROZET, Durumlu, Haplar, Kart, Metrik, Nokta, Rozet, SayfaBasligi, Sayfalama, Secici, birlestir, sayfala } from "../bilesenler/ortak";
 
@@ -115,6 +116,7 @@ export default function Zafiyetler() {
                     <div><div className="font-semibold">Saldırgan ne elde ediyor?</div><div>{z.kazanim}</div></div>
                     <div><div className="font-semibold">Ne durduruyor?</div><div>{z.durdur}</div></div>
                   </div>
+                  <KanitPaneli z={z} />
                   <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-cizgi-acik pt-3.5 text-sm font-medium">
                     <Link to="/yollar/grafik">{z.yol} saldırı yolunda · grafikte göster →</Link>
                     <Link to="/plan">Önlem planı →</Link>

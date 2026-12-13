@@ -202,3 +202,18 @@ def test_somuru_waf_geri_alinamadiysa_isaretlenir():
     s = somuru.duzenle({**SOMURU_CIKTISI, "ok": False, "son_waf_modu": "?"})
     assert s["waf_geri_alinamadi"] and not s["ok"]
     assert somuru.duzenle({**SOMURU_CIKTISI, "savunmali": None})["fazlar"][0]["id"] == "savunmasiz"
+
+
+def test_zafiyet_dogrulama_kanitlari_eksiksiz():
+    liste = c.get("/api/zafiyetler").json()
+    assert len(liste) == 36
+    for z in liste:
+        assert not z["emin_degil"], f"{z['id']} kaydında belirsizlik bayrağı kalmış"
+        assert z["kanit"] and z["notlar"] and z["kontrol_kaniti"], z["id"]
+        d = z["dogrulama"]
+        assert d and d["konum"] and d["uc_nokta"] and d["kod_aciklama"] and d["kanit_dosyasi"], z["id"]
+    v001 = next(z for z in liste if z["id"] == "V001")
+    assert any("10160" in k for k in v001["dogrulama"]["kurallar"])
+    v022 = next(z for z in liste if z["id"] == "V022")
+    assert "jsonwebtoken" in v022["dogrulama"]["zincir"] and v022["dogrulama"]["erisilebilirlik"]
+

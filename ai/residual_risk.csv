@@ -20,18 +20,18 @@ V018,4.5,waf:engeller,0.9,0.45,test,Evet
 V019,2.5,waf:engeller,0.9,0.25,test,Evet
 V020,3.8,yok,0.0,3.8,gerekce,Evet
 V021,2.3,waf:engeller,0.9,0.23,test,Evet
-V022,9.3,yok,0.0,9.3,varsayim,Hayır (varsayim)
-V023,7.6,yok,0.0,7.6,varsayim,Hayır (varsayim)
-V024,7.8,yok,0.0,7.8,varsayim,Hayır (varsayim)
-V025,7.3,yok,0.0,7.3,varsayim,Hayır (varsayim)
-V026,7.3,yok,0.0,7.3,varsayim,Hayır (varsayim)
+V022,9.3,yok,0.0,9.3,gerekce,Evet
+V023,7.6,yok,0.0,7.6,gerekce,Evet
+V024,7.8,yok,0.0,7.8,gerekce,Evet
+V025,7.3,yok,0.0,7.3,gerekce,Evet
+V026,7.3,yok,0.0,7.3,gerekce,Evet
 V027,7.8,yok,0.0,7.8,gerekce,Evet
 V028,7.3,yok,0.0,7.3,gerekce,Evet
-V029,7.3,yok,0.0,7.3,varsayim,Hayır (varsayim)
-V030,7.8,yok,0.0,7.8,varsayim,Hayır (varsayim)
-V031,7.5,yok,0.0,7.5,varsayim,Hayır (varsayim)
-V032,7.5,yok,0.0,7.5,varsayim,Hayır (varsayim)
+V029,7.3,yok,0.0,7.3,gerekce,Evet
+V030,7.8,yok,0.0,7.8,gerekce,Evet
+V031,7.5,yok,0.0,7.5,gerekce,Evet
+V032,7.5,yok,0.0,7.5,gerekce,Evet
 V033,7.8,yok,0.0,7.8,gerekce,Evet
-V034,7.0,yok,0.0,7.0,varsayim,Hayır (varsayim)
-V035,7.3,yok,0.0,7.3,varsayim,Hayır (varsayim)
-V036,7.8,yok,0.0,7.8,varsayim,Hayır (varsayim)
+V034,7.0,yok,0.0,7.0,gerekce,Evet
+V035,7.3,yok,0.0,7.3,gerekce,Evet
+V036,7.8,yok,0.0,7.8,gerekce,Evet

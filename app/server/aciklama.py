@@ -103,9 +103,18 @@ def nasil(r, envanter):
                 f"gerekiyor; bunu {liste} sağlıyor. Bu yüzden grafikte {liste} üzerinden geliyor.")
     giris = r.get("entry_point", "")
     if giris == "dependency":
-        paket = r.get("entry_evidence", "").split(": ", 1)[-1]
-        metin = (f"Uygulama bu açıklı kütüphane sürümünü kullanıyor ({paket}). Saldırgan bu kodu "
-                 "çalıştıran özelliği dışarıdan tetikleyebiliyor.")
+        ham = r.get("entry_evidence", "").split(": ", 1)[-1]
+        paket, _, ayrinti = ham.partition(";")
+        paket = paket.strip()
+        ayrinti = ayrinti.strip()
+        if "derleme alt bagimliligi" in ayrinti:
+            metin = f"İmajda bu açıklı paket sürümü derleme alt bağımlılığı olarak bulunuyor ({paket}); HTTP çalışma zamanında doğrudan çağrılmıyor."
+        elif "dpkg" in ayrinti or "taban paketi" in ayrinti:
+            metin = f"Konteynerin işletim sistemi taban katmanında bu paket sürümü yüklü ({paket})."
+        elif "cagrilmiyor" in ayrinti:
+            metin = f"İmajın alt bağımlılık ağacında bu sürüm kurulu ({paket}); açıklı fonksiyon doğrudan çağrılmıyor."
+        else:
+            metin = f"Uygulama bu açıklı kütüphane sürümünü içeriyor ({paket}) ve ilgili modül çalışma zamanında yükleniyor."
     else:
         yer = OZELLIK.get(r["vuln_id"]) or r.get("entry_evidence", "")
         metin = f"{GIRIS_ADI.get(giris, giris)} üzerinden: {yer}."

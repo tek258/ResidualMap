@@ -206,6 +206,45 @@ def _kaynak_adi(r):
     return next((ad for dosya, ad in KAYNAK_ADI.items() if dosya in metin), "Diğer")
 
 
+ERISIM_ETIKETI = {
+    "dogrudan_calisma_zamani": "Doğrudan çalışma zamanında aktif",
+    "dolayli_calisma_zamani": "Alt bağımlılıkla çalışma zamanında aktif",
+    "dolayli_kisitli": "Alt bağımlılıkta (açıklı fonksiyon çağrılmıyor)",
+    "kurulum_bagimliligi": "Yalnızca kurulum / derleme bağımlılığı",
+    "isletim_sistemi_paketi": "İşletim sistemi taban paketi (dpkg)",
+}
+
+
+def _temiz_not(not_metni):
+    metin = (not_metni or "").strip()
+    for onek in ("challenges.json:", "zap_baseline.json:", "trivy.json:"):
+        if metin.lower().startswith(onek):
+            metin = metin[len(onek):].strip()
+            break
+    return metin
+
+
+def _dogrulama_ozeti(k, vid):
+    sk = k.statik_kanit.get(vid)
+    if not sk:
+        return None
+    kk = sk.get("kaynak_kodu", {})
+    sav = sk.get("savunma", {})
+    sonrasi = k.sonrasi.get(vid, {})
+    return {
+        "tur": kk.get("tur", ""),
+        "konum": kk.get("konum", ""),
+        "uc_nokta": kk.get("uc_nokta", ""),
+        "zincir": kk.get("zincir"),
+        "erisilebilirlik": ERISIM_ETIKETI.get(kk.get("erisilebilirlik", "")),
+        "kod_aciklama": kk.get("aciklama", ""),
+        "savunma_aciklama": sav.get("aciklama", ""),
+        "kurallar": sav.get("kurallar", []),
+        "kanit_dosyasi": sonrasi.get("kanit_dosyasi") or "inventory/raw/statik_kanitlar.json",
+        "dayanak": k.dayanak.get(vid) or sav.get("dayanak", ""),
+    }
+
+
 @lru_cache(maxsize=8)
 def zafiyetler(k):
     etk = _etkinlikler(k)
@@ -232,6 +271,9 @@ def zafiyetler(k):
             "emin_degil": "[EMIN DEGIL]" in (r.get("notes") or ""),
             "yeni": bool(r.get("hedef_kaynagi")),
             "kanit": r.get("entry_evidence", ""),
+            "notlar": _temiz_not(r.get("notes", "")),
+            "kontrol_kaniti": k.esleme_kaniti.get(vid, ""),
+            "dogrulama": _dogrulama_ozeti(k, vid),
             "nasil": aciklama.nasil(r, k.envanter),
             "kazanim": aciklama.kazanim(r),
             "neden": aciklama.neden(r, hedefler.get(vid, {}), k.envanter),

@@ -23,7 +23,7 @@ Tarayıcıda http://localhost:8000 açılır. Sunucu yalnızca bu bilgisayardan 
 | Genel bakış | Açık / zayıf / kesik yollar, kritik varlıklar, önce yapılacak önlemler, en riskli açık yollar |
 | Saldırı yolları | Liste (filtre, sayfalama, yol ayrıntısı) ve katmanlı grafik (kontroller öncesi / bugün / %30 planı sonrası; zafiyete tıklayınca "nasıl ulaşılıyor, neden bu varlığa gidiyor") |
 | Zafiyetler | AI ve CVSS skorları yan yana, ayrışanlar işaretli; "Model ne düşündü?" paneli |
-| Savunma | `test-waf.sh` sonuçları: saldırı ve kontrol istekleri yan yana. Lab açıksa "Testi çalıştır" betiği gerçekten çalıştırır. Canlı sömürü gösterimi (V001, savunmasız → savunmalı) için API hazır: `/api/savunma/somuru` (`docs/canli-somuru.md`); ekranı henüz yok |
+| Savunma | `test-waf.sh` sonuçları: saldırı ve kontrol istekleri yan yana. Lab açıksa "Testi çalıştır" betiği gerçekten çalıştırır. Canlı sömürü gösterimi: V001 önce WAF gözlem modunda (admin oturumu alınır), sonra engelleme modunda (403) sömürülür (`docs/canli-somuru.md`) |
 | Önlem planı | "Riski %X azalt" hedefine en az eforla ulaşan önlemler ve uygulama sırası |
 | Analizler | Ortam durumu; yeni analiz (hedef → tarama → bulgu seçimi ve grafiğe bağlantı → grafik ve AI skoru); analizleri açma. Açık analiz bütün sonuç sekmelerine yansır |
 
@@ -47,7 +47,7 @@ ekibin dondurulmuş sonuçları değişmez.
 | Ekranda görünen adlar | `app/server/etiketler.py`, zafiyet açıklamaları `app/server/aciklama.py` |
 | Renkler, yazı tipi | `app/web/src/index.css` (tasarım token'ları) |
 | Ortak parçalar | `app/web/src/bilesenler/ortak.tsx` |
-| Ekranlar | `app/web/src/sayfalar/` |
+| Ekranlar | `app/web/src/sayfalar/` (canlı sömürü bölümü: `bilesenler/CanliSomuru.tsx`) |
 
 Ön yüzü değiştirmek için Node 20+ gerekir:
 
