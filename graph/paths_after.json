@@ -20,66 +20,6 @@
     }
   },
   {
-    "source": "node_entry_dependency",
-    "target": "node_target_rce",
-    "target_name": "node_target_rce",
-    "target_criticality": 10.0,
-    "path": [
-      "node_entry_dependency",
-      "V027",
-      "node_target_rce"
-    ],
-    "length": 2,
-    "path_risk": 10.0,
-    "secondary_v2_score": 7.8,
-    "status": "acik",
-    "path_risk_after": 10.0,
-    "kontroller": [],
-    "etkinlik": {
-      "V027": 0.0
-    }
-  },
-  {
-    "source": "node_entry_dependency",
-    "target": "node_target_rce",
-    "target_name": "node_target_rce",
-    "target_criticality": 10.0,
-    "path": [
-      "node_entry_dependency",
-      "V036",
-      "node_target_rce"
-    ],
-    "length": 2,
-    "path_risk": 10.0,
-    "secondary_v2_score": 7.8,
-    "status": "acik",
-    "path_risk_after": 10.0,
-    "kontroller": [],
-    "etkinlik": {
-      "V036": 0.0
-    }
-  },
-  {
-    "source": "node_entry_dependency",
-    "target": "node_target_rce",
-    "target_name": "node_target_rce",
-    "target_criticality": 10.0,
-    "path": [
-      "node_entry_dependency",
-      "V023",
-      "node_target_rce"
-    ],
-    "length": 2,
-    "path_risk": 10.0,
-    "secondary_v2_score": 7.6,
-    "status": "acik",
-    "path_risk_after": 10.0,
-    "kontroller": [],
-    "etkinlik": {
-      "V023": 0.0
-    }
-  },
-  {
     "source": "node_entry_web",
     "target": "node_target_admin",
     "target_name": "node_target_admin",
@@ -106,17 +46,37 @@
     "target_criticality": 10.0,
     "path": [
       "node_entry_dependency",
-      "V031",
+      "V027",
       "node_target_rce"
     ],
     "length": 2,
-    "path_risk": 10.0,
-    "secondary_v2_score": 7.5,
+    "path_risk": 6.0,
+    "secondary_v2_score": 7.8,
     "status": "acik",
-    "path_risk_after": 10.0,
+    "path_risk_after": 6.0,
     "kontroller": [],
     "etkinlik": {
-      "V031": 0.0
+      "V027": 0.0
+    }
+  },
+  {
+    "source": "node_entry_dependency",
+    "target": "node_target_rce",
+    "target_name": "node_target_rce",
+    "target_criticality": 10.0,
+    "path": [
+      "node_entry_dependency",
+      "V023",
+      "node_target_rce"
+    ],
+    "length": 2,
+    "path_risk": 6.0,
+    "secondary_v2_score": 7.6,
+    "status": "acik",
+    "path_risk_after": 6.0,
+    "kontroller": [],
+    "etkinlik": {
+      "V023": 0.0
     }
   },
   {
@@ -130,93 +90,13 @@
       "node_target_admin"
     ],
     "length": 2,
-    "path_risk": 10.0,
+    "path_risk": 6.0,
     "secondary_v2_score": 7.3,
     "status": "acik",
-    "path_risk_after": 10.0,
+    "path_risk_after": 6.0,
     "kontroller": [],
     "etkinlik": {
       "V028": 0.0
-    }
-  },
-  {
-    "source": "node_entry_dependency",
-    "target": "node_target_rce",
-    "target_name": "node_target_rce",
-    "target_criticality": 10.0,
-    "path": [
-      "node_entry_dependency",
-      "V035",
-      "node_target_rce"
-    ],
-    "length": 2,
-    "path_risk": 10.0,
-    "secondary_v2_score": 7.3,
-    "status": "acik",
-    "path_risk_after": 10.0,
-    "kontroller": [],
-    "etkinlik": {
-      "V035": 0.0
-    }
-  },
-  {
-    "source": "node_entry_dependency",
-    "target": "node_target_rce",
-    "target_name": "node_target_rce",
-    "target_criticality": 10.0,
-    "path": [
-      "node_entry_dependency",
-      "V029",
-      "node_target_rce"
-    ],
-    "length": 2,
-    "path_risk": 7.294,
-    "secondary_v2_score": 7.3,
-    "status": "acik",
-    "path_risk_after": 7.294,
-    "kontroller": [],
-    "etkinlik": {
-      "V029": 0.0
-    }
-  },
-  {
-    "source": "node_entry_dependency",
-    "target": "node_target_dos",
-    "target_name": "node_target_dos",
-    "target_criticality": 6.0,
-    "path": [
-      "node_entry_dependency",
-      "V033",
-      "node_target_dos"
-    ],
-    "length": 2,
-    "path_risk": 6.0,
-    "secondary_v2_score": 7.8,
-    "status": "acik",
-    "path_risk_after": 6.0,
-    "kontroller": [],
-    "etkinlik": {
-      "V033": 0.0
-    }
-  },
-  {
-    "source": "node_entry_dependency",
-    "target": "node_target_dos",
-    "target_name": "node_target_dos",
-    "target_criticality": 6.0,
-    "path": [
-      "node_entry_dependency",
-      "V032",
-      "node_target_dos"
-    ],
-    "length": 2,
-    "path_risk": 6.0,
-    "secondary_v2_score": 7.5,
-    "status": "acik",
-    "path_risk_after": 6.0,
-    "kontroller": [],
-    "etkinlik": {
-      "V032": 0.0
     }
   },
   {
@@ -246,26 +126,6 @@
     "target_criticality": 8.0,
     "path": [
       "node_entry_api",
-      "V006",
-      "node_target_account_takeover"
-    ],
-    "length": 2,
-    "path_risk": 5.8352,
-    "secondary_v2_score": 5.8,
-    "status": "acik",
-    "path_risk_after": 5.8352,
-    "kontroller": [],
-    "etkinlik": {
-      "V006": 0.0
-    }
-  },
-  {
-    "source": "node_entry_api",
-    "target": "node_target_account_takeover",
-    "target_name": "node_target_account_takeover",
-    "target_criticality": 8.0,
-    "path": [
-      "node_entry_api",
       "V007",
       "node_target_account_takeover"
     ],
@@ -277,6 +137,26 @@
     "kontroller": [],
     "etkinlik": {
       "V007": 0.0
+    }
+  },
+  {
+    "source": "node_entry_api",
+    "target": "node_target_leak",
+    "target_name": "node_target_leak",
+    "target_criticality": 7.0,
+    "path": [
+      "node_entry_api",
+      "V006",
+      "node_target_leak"
+    ],
+    "length": 2,
+    "path_risk": 5.1058,
+    "secondary_v2_score": 5.8,
+    "status": "acik",
+    "path_risk_after": 5.1058,
+    "kontroller": [],
+    "etkinlik": {
+      "V006": 0.0
     }
   },
   {
@@ -302,12 +182,12 @@
     }
   },
   {
-    "source": "node_entry_web",
+    "source": "node_entry_login",
     "target": "node_target_account_takeover",
     "target_name": "node_target_account_takeover",
     "target_criticality": 8.0,
     "path": [
-      "node_entry_web",
+      "node_entry_login",
       "V011",
       "node_target_account_takeover"
     ],
@@ -323,22 +203,22 @@
   },
   {
     "source": "node_entry_dependency",
-    "target": "node_target_account_takeover",
-    "target_name": "node_target_account_takeover",
-    "target_criticality": 8.0,
+    "target": "node_target_dos",
+    "target_name": "node_target_dos",
+    "target_criticality": 6.0,
     "path": [
       "node_entry_dependency",
-      "V026",
-      "node_target_account_takeover"
+      "V033",
+      "node_target_dos"
     ],
     "length": 2,
-    "path_risk": 4.5712,
-    "secondary_v2_score": 7.3,
+    "path_risk": 3.6,
+    "secondary_v2_score": 7.8,
     "status": "acik",
-    "path_risk_after": 4.5712,
+    "path_risk_after": 3.6,
     "kontroller": [],
     "etkinlik": {
-      "V026": 0.0
+      "V033": 0.0
     }
   },
   {
@@ -410,17 +290,77 @@
     "target_criticality": 10.0,
     "path": [
       "node_entry_dependency",
-      "V024",
+      "V036",
       "node_target_rce"
     ],
     "length": 2,
-    "path_risk": 3.177,
+    "path_risk": 2.5,
     "secondary_v2_score": 7.8,
     "status": "acik",
-    "path_risk_after": 3.177,
+    "path_risk_after": 2.5,
     "kontroller": [],
     "etkinlik": {
-      "V024": 0.0
+      "V036": 0.0
+    }
+  },
+  {
+    "source": "node_entry_dependency",
+    "target": "node_target_rce",
+    "target_name": "node_target_rce",
+    "target_criticality": 10.0,
+    "path": [
+      "node_entry_dependency",
+      "V031",
+      "node_target_rce"
+    ],
+    "length": 2,
+    "path_risk": 2.5,
+    "secondary_v2_score": 7.5,
+    "status": "acik",
+    "path_risk_after": 2.5,
+    "kontroller": [],
+    "etkinlik": {
+      "V031": 0.0
+    }
+  },
+  {
+    "source": "node_entry_dependency",
+    "target": "node_target_rce",
+    "target_name": "node_target_rce",
+    "target_criticality": 10.0,
+    "path": [
+      "node_entry_dependency",
+      "V035",
+      "node_target_rce"
+    ],
+    "length": 2,
+    "path_risk": 2.5,
+    "secondary_v2_score": 7.3,
+    "status": "acik",
+    "path_risk_after": 2.5,
+    "kontroller": [],
+    "etkinlik": {
+      "V035": 0.0
+    }
+  },
+  {
+    "source": "node_entry_dependency",
+    "target": "node_target_leak",
+    "target_name": "node_target_leak",
+    "target_criticality": 7.0,
+    "path": [
+      "node_entry_dependency",
+      "V026",
+      "node_target_leak"
+    ],
+    "length": 2,
+    "path_risk": 2.3996,
+    "secondary_v2_score": 7.3,
+    "status": "acik",
+    "path_risk_after": 2.3996,
+    "kontroller": [],
+    "etkinlik": {
+      "V026": 0.0
     }
   },
   {
@@ -469,12 +409,32 @@
     }
   },
   {
-    "source": "node_entry_web",
+    "source": "node_entry_dependency",
+    "target": "node_target_dos",
+    "target_name": "node_target_dos",
+    "target_criticality": 6.0,
+    "path": [
+      "node_entry_dependency",
+      "V032",
+      "node_target_dos"
+    ],
+    "length": 2,
+    "path_risk": 1.5,
+    "secondary_v2_score": 7.5,
+    "status": "acik",
+    "path_risk_after": 1.5,
+    "kontroller": [],
+    "etkinlik": {
+      "V032": 0.0
+    }
+  },
+  {
+    "source": "node_entry_api",
     "target": "node_target_admin",
     "target_name": "node_target_admin",
     "target_criticality": 10.0,
     "path": [
-      "node_entry_web",
+      "node_entry_api",
       "V008",
       "node_target_admin"
     ],
@@ -488,6 +448,46 @@
     ],
     "etkinlik": {
       "V008": 0.9
+    }
+  },
+  {
+    "source": "node_entry_dependency",
+    "target": "node_target_rce",
+    "target_name": "node_target_rce",
+    "target_criticality": 10.0,
+    "path": [
+      "node_entry_dependency",
+      "V024",
+      "node_target_rce"
+    ],
+    "length": 2,
+    "path_risk": 0.794,
+    "secondary_v2_score": 7.8,
+    "status": "acik",
+    "path_risk_after": 0.794,
+    "kontroller": [],
+    "etkinlik": {
+      "V024": 0.0
+    }
+  },
+  {
+    "source": "node_entry_dependency",
+    "target": "node_target_rce",
+    "target_name": "node_target_rce",
+    "target_criticality": 10.0,
+    "path": [
+      "node_entry_dependency",
+      "V029",
+      "node_target_rce"
+    ],
+    "length": 2,
+    "path_risk": 0.729,
+    "secondary_v2_score": 7.3,
+    "status": "acik",
+    "path_risk_after": 0.729,
+    "kontroller": [],
+    "etkinlik": {
+      "V029": 0.0
     }
   },
   {
@@ -648,32 +648,6 @@
     }
   },
   {
-    "source": "node_entry_search",
-    "target": "node_target_admin",
-    "target_name": "node_target_admin",
-    "target_criticality": 10.0,
-    "path": [
-      "node_entry_search",
-      "V002",
-      "V025",
-      "node_target_admin"
-    ],
-    "length": 3,
-    "path_risk": 10.0,
-    "secondary_v2_score": 7.5,
-    "status": "kesildi",
-    "path_risk_after": 0.4,
-    "kontroller": [
-      "ids",
-      "sanal_yama",
-      "waf"
-    ],
-    "etkinlik": {
-      "V002": 0.96,
-      "V025": 0.0
-    }
-  },
-  {
     "source": "node_entry_web",
     "target": "node_target_account_takeover",
     "target_name": "node_target_account_takeover",
@@ -739,6 +713,32 @@
     ],
     "etkinlik": {
       "V002": 0.96
+    }
+  },
+  {
+    "source": "node_entry_search",
+    "target": "node_target_admin",
+    "target_name": "node_target_admin",
+    "target_criticality": 10.0,
+    "path": [
+      "node_entry_search",
+      "V002",
+      "V025",
+      "node_target_admin"
+    ],
+    "length": 3,
+    "path_risk": 6.0,
+    "secondary_v2_score": 7.5,
+    "status": "kesildi",
+    "path_risk_after": 0.24,
+    "kontroller": [
+      "ids",
+      "sanal_yama",
+      "waf"
+    ],
+    "etkinlik": {
+      "V002": 0.96,
+      "V025": 0.0
     }
   },
   {

@@ -1,0 +1,1271 @@
+{
+  "hedef_imaj": "bkimminich/juice-shop:v20.2.0@sha256:8739101ade29358abb5469ee66ae78e582c97ed0a5543a4ad102e5fa5193526b",
+  "imaj_surumu": "20.2.0",
+  "dogrulama_kipi": "kayitli_json",
+  "toplam_kayit": 36,
+  "dogrulanan_kayit": 36,
+  "savunma_ozeti": {
+    "sanal_yama_sayisi": 8,
+    "istisna_sayisi": 6,
+    "suricata_yerel_kural": 4,
+    "backend_internal_ag": true,
+    "iam_ops_rolu": true
+  },
+  "kayitlar": {
+    "V001": {
+      "vuln_id": "V001",
+      "ad": "SQL Injection - login formu (Login Admin)",
+      "cwe_id": "CWE-89",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "routes/login.ts:17-34",
+        "uc_nokta": "POST /rest/user/login",
+        "aciklama": "Kullanıcı e-posta alanı parametreli sorgu yerine doğrudan ham SQL dizgesine birleştiriliyor (sequelize.query).",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 84,
+        "kod_satiri": "models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')",
+        "giris": {
+          "nokta": "login",
+          "rota": "POST /rest/user/login",
+          "kanit": "server.ts:615",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "routes/login.ts:34 ham SQL sorgusu kimlik doğrulamayı atlatıp ilk kullanıcı olan yöneticinin oturum jetonunu döndürüyor (admin_session).",
+        "cia": "C:H/I:H/A:H"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "ModSecurity id:10160 (defense/modsecurity/REQUEST-900-VIRTUAL-PATCHES-JUICESHOP.conf:224)",
+          "OWASP CRS 942100",
+          "Suricata sid:9000004 (defense/suricata/rules/local.rules:6)",
+          "Nginx defense/nginx/default.conf.template:52-56 (limit_req zone=giris)"
+        ],
+        "aciklama": "ModSecurity SY-7 (id:10160) e-posta alanında tırnak karakterini faz 2'de doğrudan 403 ile reddeder; CRS 942100 ve Suricata sid:9000004 izler.",
+        "esleme_kaniti": "test-waf.log + statik_kanitlar.json: routes/login.ts:34 ham SQL sorgusuna karsi SY-7 (id:10160, VIRTUAL-PATCHES:223) e-posta alaninda tek tirnagi faz 2'de puanlamadan bagimsiz 403 ile engeller (test-waf-esik6.log: esik 6'da da 403). CRS 942100 tek basina tam esikte (azaltir); Suricata sid:9000004 (local.rules:6) alarm uretir"
+      }
+    },
+    "V002": {
+      "vuln_id": "V002",
+      "ad": "UNION SQL Injection - urun arama (Database Schema)",
+      "cwe_id": "CWE-89",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "routes/search.ts:18-23",
+        "uc_nokta": "GET /rest/products/search?q=",
+        "aciklama": "Arama parametresi (req.query.q) parametresiz LIKE sorgusuna doğrudan ekleniyor; aynı veritabanındaki Users tablosuna erişim açık.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 75,
+        "kod_satiri": "models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL)",
+        "giris": {
+          "nokta": "search",
+          "rota": "GET /rest/products/search",
+          "kanit": "server.ts:621",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "routes/search.ts:23 UNION enjeksiyonu Users tablosundaki e-posta ve parola karmalarını okutuyor; oturum açtırmıyor, veri sızdırıyor.",
+        "cia": "C:H/I:N/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "ModSecurity id:10150 (defense/modsecurity/REQUEST-900-VIRTUAL-PATCHES-JUICESHOP.conf:208)",
+          "OWASP CRS 942100",
+          "Suricata sid:9000001 (defense/suricata/rules/local.rules:3)"
+        ],
+        "aciklama": "ModSecurity SY-6 (id:10150) q parametresinde tek tırnak karakterini faz 1'de 403 ile keser; CRS 942100 ve Suricata sid:9000001 izler.",
+        "esleme_kaniti": "test-waf.log + statik_kanitlar.json: routes/search.ts:23 LIKE sorgusuna karsi SY-6 (id:10150, VIRTUAL-PATCHES:207) q parametresinde tek tirnagi faz 1'de 403 ile engeller, cift tirnakli zararsiz arama 200 doner (test-waf-esik6.log: esik 6'da da 403). CRS 942100 tam esikte (azaltir); Suricata sid:9000001 (local.rules:3) alarm uretir"
+      }
+    },
+    "V003": {
+      "vuln_id": "V003",
+      "ad": "Reflected XSS - siparis takip",
+      "cwe_id": "CWE-79",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "routes/trackOrder.ts:16-22 (frontend/src/app/track-result/track-result.component.ts:49)",
+        "uc_nokta": "GET /rest/track-order/:id",
+        "aciklama": "Sipariş numarası hem NoSQL $where ifadesine doğrulanmadan giriyor hem de ön yüzde bypassSecurityTrustHtml ile güvenli işaretleniyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 30,
+        "kod_satiri": "result.data[0] = { orderId: id }",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /rest/track-order/:id",
+          "kanit": "server.ts:636 (track-result.component.ts:49 #/track-result)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "track-result.component.ts:49 bypassSecurityTrustHtml ile yansıyan betik kurbanın tarayıcısında çalışıp oturum jetonunu çaldırabiliyor (stolen_session).",
+        "cia": "C:L/I:L/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "ModSecurity id:10100 (defense/modsecurity/REQUEST-900-VIRTUAL-PATCHES-JUICESHOP.conf:34)",
+          "OWASP CRS 941100",
+          "OWASP CRS 941160",
+          "Suricata sid:9000002 (defense/suricata/rules/local.rules:4)",
+          "Nginx defense/nginx/default.conf.template:28-32 (Content-Security-Policy)"
+        ],
+        "aciklama": "ModSecurity SY-1 (id:10100) pozitif güvenlik modeliyle yalnızca [0-9a-f]{4}-[0-9a-f]{16} biçimli sipariş numaralarına izin verir.",
+        "esleme_kaniti": "test-waf.log + statik_kanitlar.json: routes/trackOrder.ts:16-22 ve track-result.component.ts:49 yoluna karsi SY-1 (id:10100, VIRTUAL-PATCHES:33) pozitif modelle yalnizca ^/rest/track-order/[0-9a-f]{4}-[0-9a-f]{16}$ bicimine izin verir ve faz 1'de CRS'ten once 403 ile keser"
+      }
+    },
+    "V004": {
+      "vuln_id": "V004",
+      "ad": "DOM XSS - arama kutusu",
+      "cwe_id": "CWE-79",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "istemci",
+        "konum": "frontend/src/app/search-result/search-result.component.ts:135-144",
+        "uc_nokta": "GET /#/search?q= (istemci tarafı Angular yönlendirmesi)",
+        "aciklama": "URL parçasındaki (#/search) arama değeri sunucuya gönderilmeden tarayıcıda sanitizer.bypassSecurityTrustHtml ile DOM'a yazılıyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 213,
+        "kod_satiri": "this.searchValue = this.sanitizer.bypassSecurityTrustHtml(queryParam) // vuln-code-snippet vuln-line localXssChallenge xssBonusChallenge",
+        "giris": {
+          "nokta": "search",
+          "rota": "GET /#/search",
+          "kanit": "search-result.component.ts:135-144 (istemci tarafı yönlendirme)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "search-result.component.ts:135-144 URL parçasındaki değer DOM'a betik olarak yazılıyor; kurbanın oturumu çalınabiliyor (stolen_session).",
+        "cia": "C:L/I:L/A:N"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [
+          "Suricata sid:9000002 (defense/suricata/rules/local.rules:4)",
+          "Nginx defense/nginx/default.conf.template:28-32 (CSP script-src sha256 kısıtı etkisini sınırlar)"
+        ],
+        "aciklama": "Yük URL fragment (#) içinde kaldığından WAF HTTP isteğinde göremez; ilgili API araması geçerse Suricata sid:9000002 düzeyinde gözlenebilir.",
+        "esleme_kaniti": "statik_kanitlar.json (search-result.component.ts:135-144): DOM XSS istemci tarafinda URL fragment (#/search) icinde calistigindan yuk sunucuya HTTP istegi olarak gitmez, WAF etkisizdir; ilgili arama trafigi Suricata sid:9000002 (local.rules:4) ile izlenebilir"
+      }
+    },
+    "V005": {
+      "vuln_id": "V005",
+      "ad": "API-only (Stored) XSS",
+      "cwe_id": "CWE-79",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "server.ts:388-389 (frontend/src/app/search-result/search-result.component.ts:111)",
+        "uc_nokta": "PUT /api/Products/:id",
+        "aciklama": "server.ts:389 satırında PUT /api/Products/:id için security.isAuthorized() yorum satırı bırakılmış (kimlik doğrulamasız erişim, PR:N doğrulandı); ürün açıklaması ön yüzde bypassSecurityTrustHtml ile işleniyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 814,
+        "kod_satiri": "// app.put('/api/Products/:id', security.isAuthorized()) // vuln-code-snippet vuln-line changeProductChallenge",
+        "giris": {
+          "nokta": "api",
+          "rota": "PUT /api/Products/:id",
+          "kanit": "server.ts:389 (security.isAuthorized() satırı yorumda)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "server.ts:389 yetkisiz PUT /api/Products/:id ile kalıcı betik ürün açıklamasına yazılıyor; ürünü açan her kullanıcının oturumu çalınabiliyor (stolen_session).",
+        "cia": "C:L/I:L/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "OWASP CRS 941100",
+          "OWASP CRS 941160",
+          "OWASP CRS 941170",
+          "OWASP CRS 941210",
+          "OWASP CRS 941390",
+          "Suricata sid:9000002 (defense/suricata/rules/local.rules:4)"
+        ],
+        "aciklama": "İstisna I-1 (id:10010) PUT metoduna izin verse de JSON gövdesi OWASP CRS 941100/941160/941170/941210/941390 kurallarıyla (25 puan >= 5 eşik) 403 ile engellenir.",
+        "esleme_kaniti": "test-waf.log + statik_kanitlar.json: server.ts:389 yetkisiz PUT /api/Products/:id yolunda I-1 (id:10010) metoda izin verse de JSON govdesi OWASP CRS 941100/941160/941170/941210/941390 kurallariyla (25 puan >= 5 esik) 403 alir; Suricata sid:9000002 izler"
+      }
+    },
+    "V006": {
+      "vuln_id": "V006",
+      "ad": "IDOR - baska kullanicinin sepetini gorme (View Basket)",
+      "cwe_id": "CWE-639",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "routes/basket.ts:18-31",
+        "uc_nokta": "GET /rest/basket/:id",
+        "aciklama": "retrieveBasket() fonksiyonu oturum açmış kullanıcının kendi sepet kimliğini (user.bid) istenen req.params.id ile karşılaştırmadan BasketModel.findOne çalıştırıyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 37,
+        "kod_satiri": "res.json(utils.queryResultToJson(basket))",
+        "giris": {
+          "nokta": "api",
+          "rota": "GET /rest/basket/:id",
+          "kanit": "server.ts:622 (server.ts:375 security.isAuthorized())",
+          "oturum": true
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "routes/basket.ts:18-31 sepet sahipliğini doğrulamadan başka kullanıcıların sepet verisini döndürdüğü için doğrudan hassas veri sızıntısına yol açar; oturum, parola ya da hesap kontrolü vermez.",
+        "cia": "C:H/I:N/A:N"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "İstek standart biçimli yetkili HTTP GET çağrısı olduğundan ağ katmanındaki WAF, IDS ve IAM nesne sahipliğini (user.bid == id) bilemez; açık erişilebilir kalır.",
+        "esleme_kaniti": "statik_kanitlar.json (routes/basket.ts:18-31): GET /rest/basket/:id oturumdaki user.bid degerini parametreyle karsilastirmiyor; gecerli bicimli HTTP GET isteginde nesne sahiplik baglamini WAF, IDS ve IAM ayirt edemez"
+      }
+    },
+    "V007": {
+      "vuln_id": "V007",
+      "ad": "IDOR - baska kullanicinin sepetini degistirme (Manipulate Basket)",
+      "cwe_id": "CWE-639",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "routes/basketItems.ts:21-50",
+        "uc_nokta": "POST /api/BasketItems",
+        "aciklama": "addBasketItem() ham JSON gövdesindeki ilk BasketId değerini oturumla doğruluyor (satır 37), ancak kaydı dizideki son BasketId değeriyle (satır 42) oluşturuyor (yinelenen anahtar uyumsuzluğu).",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 102,
+        "kod_satiri": "res.json({ status: 'success', data: addedBasketItem })",
+        "giris": {
+          "nokta": "api",
+          "rota": "POST /api/BasketItems",
+          "kanit": "server.ts:446 (server.ts:377 security.isAuthorized())",
+          "oturum": true
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "routes/basketItems.ts:37-42 ilk BasketId'yi doğrulayıp sonuncusunu kaydediyor; başka bir kullanıcının hesabına bağlı sepete onun adına yazılıyor (hesap verisi bütünlüğü).",
+        "cia": "C:N/I:H/A:N"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Geçerli JSON yapısındaki iş mantığı kusuru ağ katmanı imzalarıyla ayrıştırılamaz; uygulama kodu düzeltmesi gerektirir.",
+        "esleme_kaniti": "statik_kanitlar.json (routes/basketItems.ts:21-50): POST /api/BasketItems ilk BasketId alanini denetleyip son BasketId alanini kaydediyor; gecerli JSON yapisindaki is mantigi kusuru ag filtreleriyle engellenemez"
+      }
+    },
+    "V008": {
+      "vuln_id": "V008",
+      "ad": "Mass Assignment - admin kaydi (Admin Registration)",
+      "cwe_id": "CWE-915",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "server.ts:498-530",
+        "uc_nokta": "POST /api/Users/",
+        "aciklama": "Finale REST üzerinden açılan kullanıcı oluşturma kancası, istemci gövdesindeki role alanını filtrelemeden Sequelize UserModel kaydına aktarıyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 814,
+        "kod_satiri": "resource.create.send.before((req: Request, res: Response, context: { instance: { id: any }, continue: any }) => { // vuln-code-snippet vuln-",
+        "giris": {
+          "nokta": "api",
+          "rota": "POST /api/Users",
+          "kanit": "server.ts:427-441 (POST için security.isAuthorized() yok; yalnızca GET server.ts:382)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "server.ts:427-441 POST /api/Users gövdesindeki role alanını süzmüyor; role=admin ile yönetici hesabı açılıyor (admin_session).",
+        "cia": "C:H/I:H/A:H"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "ModSecurity id:10110 (defense/modsecurity/REQUEST-900-VIRTUAL-PATCHES-JUICESHOP.conf:65)"
+        ],
+        "aciklama": "ModSecurity SY-2 (id:10110) POST /api/Users isteklerinde ARGS_NAMES içinde role parametresi bulunduğunda faz 2'de 403 döndürür.",
+        "esleme_kaniti": "test-waf.log + statik_kanitlar.json: server.ts:498-530 POST /api/Users kayit akisina karsi SY-2 (id:10110, VIRTUAL-PATCHES:64) ARGS_NAMES icinde role alani gordugunde faz 2'de 403 verir, normal kayit 201 doner"
+      }
+    },
+    "V009": {
+      "vuln_id": "V009",
+      "ad": "Dizin listeleme - /ftp gizli dokuman (Confidential Document)",
+      "cwe_id": "CWE-548",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "yapilandirma",
+        "konum": "server.ts:287-290",
+        "uc_nokta": "GET /ftp ve GET /ftp/:file",
+        "aciklama": "Express uygulaması /ftp yolunu serveIndex('ftp') ve servePublicFiles() ile kimlik doğrulamasız dizin listelemeye açıyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 814,
+        "kod_satiri": "app.use('/ftp/quarantine/:file', serveQuarantineFiles()) // vuln-code-snippet neutral-line directoryListingChallenge",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /ftp",
+          "kanit": "server.ts:288-289",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "server.ts:288-289 /ftp dizini listeleniyor ve gizli belgeler (ör. acquisitions.md) indirilebiliyor.",
+        "cia": "C:H/I:N/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "Nginx defense/nginx/default.conf.template:122-144 (auth_request /oauth2/auth -> Keycloak ops rolü)",
+          "oauth2-proxy --allowed-role=ops (Keycloak realm-lab.json)"
+        ],
+        "aciklama": "Nginx location ~* ^/(?:ftp|metrics)(?:/|$) bloğu (satır 138-144) auth_request /oauth2/auth ile Keycloak + oauth2-proxy'ye bağlandı; yalnızca ops rolü erişebilir.",
+        "esleme_kaniti": "test-iam.log + statik_kanitlar.json: server.ts:288-289 acik /ftp dizinine karsi Nginx default.conf.template:138-144 auth_request /oauth2/auth ile Keycloak + oauth2-proxy (--allowed-role=ops) zorunlu kilar; girissiz 302, rolsuz misafir 403, ops personel 200"
+      }
+    },
+    "V010": {
+      "vuln_id": "V010",
+      "ad": "XXE - dosya okuma (XXE Data Access)",
+      "cwe_id": "CWE-611",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "routes/fileUpload.ts:70-80 (server.ts:328)",
+        "uc_nokta": "POST /file-upload",
+        "aciklama": "server.ts:328 üzerindeki /file-upload yolu kimlik doğrulama katmanı olmadan handleXmlUpload çalıştırıyor; .xml uzantılı dosyalar libxml ile ayrıştırılıyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 141,
+        "kod_satiri": "} catch (err: unknown) {",
+        "giris": {
+          "nokta": "api",
+          "rota": "POST /file-upload",
+          "kanit": "server.ts:328 (security.isAuthorized() yok; defense/test-waf.sh:93 oturumsuz 204)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "routes/fileUpload.ts:70-80 XML dış varlıkları çözülüyor; sunucudaki dosyalar (ör. /etc/passwd) yanıtla okunabiliyor.",
+        "cia": "C:H/I:N/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "ModSecurity id:10130 (defense/modsecurity/REQUEST-900-VIRTUAL-PATCHES-JUICESHOP.conf:140)",
+          "OWASP CRS 934100",
+          "Docker backend ağı internal:true (defense/docker-compose.yml:181)"
+        ],
+        "aciklama": "ModSecurity SY-4 (id:10130) .xml uzantılı dosya yüklemelerini faz 2'de 403 ile reddeder; ayrıca backend ağı internal:true olduğundan dış ağa veri çıkışı kapalıdır.",
+        "esleme_kaniti": "test-waf.log + statik_kanitlar.json: routes/fileUpload.ts:70-80 XML isleyicisine karsi SY-4 (id:10130, VIRTUAL-PATCHES:139) .xml uzantili yuklemeleri faz 2'de 403 ile engeller (PDF kontrolu 204); Docker backend agi internal:true (docker-compose.yml:181) dis veri cikisini kapatir"
+      }
+    },
+    "V011": {
+      "vuln_id": "V011",
+      "ad": "Zayif guvenlik sorusu ile sifre sifirlama (Reset Jim's Password)",
+      "cwe_id": "CWE-640",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "routes/resetPassword.ts:35-47 (routes/resetPassword.ts:58)",
+        "uc_nokta": "POST /rest/user/reset-password",
+        "aciklama": "Parola sıfırlama uç noktası ek doğrulama veya e-posta onayı olmadan yalnızca statik güvenlik sorusu yanıtının HMAC eşleşmesiyle parolayı güncelliyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 87,
+        "kod_satiri": "}",
+        "giris": {
+          "nokta": "login",
+          "rota": "POST /rest/user/reset-password",
+          "kanit": "server.ts:362, 617",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "routes/resetPassword.ts:35-47 tahmin edilebilir güvenlik sorusu cevabıyla başka bir kullanıcının parolası değiştirilip hesabı ele geçiriliyor.",
+        "cia": "C:H/I:H/A:N"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [
+          "Nginx defense/nginx/default.conf.template:52-56 (limit_req yalnızca deneme hızını sınırlar)"
+        ],
+        "aciklama": "Nginx limit_req (satır 52-56, 10 istek/dk) kaba kuvvet tahminini yavaşlatsa da açık kaynak bilgisinden bulunan tek doğru yanıtı ağ kontrolü ayırt edemez.",
+        "esleme_kaniti": "statik_kanitlar.json (routes/resetPassword.ts:35-47) + test-waf.log: POST /rest/user/reset-password statik guvenlik sorusu yanitini kullaniyor; Nginx limit_req (default.conf.template:52-56, sahte XFF ile 429) yalnizca kaba kuvveti sinirlar, tek dogru yaniti durdurmaz"
+      }
+    },
+    "V012": {
+      "vuln_id": "V012",
+      "ad": "CSRF - profil islemi",
+      "cwe_id": "CWE-352",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "routes/updateUserProfile.ts:15-44 (server.ts:686)",
+        "uc_nokta": "POST /profile",
+        "aciklama": "POST /profile uç noktası CSRF belirteci veya Origin kontrolü yapmadan yalnızca req.cookies.token çereziyle kullanıcı adını güncelliyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 50,
+        "kod_satiri": "res.redirect(process.env.BASE_PATH + '/profile')",
+        "giris": {
+          "nokta": "web",
+          "rota": "POST /profile",
+          "kanit": "server.ts:686",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "routes/updateUserProfile.ts:15-44 CSRF koruması yok; başka bir siteden kurbanın oturumuyla profil değişikliği yaptırılıyor.",
+        "cia": "C:N/I:L/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "ModSecurity id:10140 (defense/modsecurity/REQUEST-900-VIRTUAL-PATCHES-JUICESHOP.conf:166)"
+        ],
+        "aciklama": "ModSecurity SY-5 (id:10140) POST /profile isteklerinde yabancı Origin başlığını faz 1'de 403 ile engeller.",
+        "esleme_kaniti": "test-waf.log + statik_kanitlar.json: routes/updateUserProfile.ts:17-44 cerez tabanli POST /profile guncellemesine karsi SY-5 (id:10140, VIRTUAL-PATCHES:165) yabanci Origin basligini faz 1'de 403 ile engeller, yerel Origin 302 doner"
+      }
+    },
+    "V013": {
+      "vuln_id": "V013",
+      "ad": "Acik yonlendirme - eski allowlist (Outdated Allowlist)",
+      "cwe_id": "CWE-601",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "lib/insecurity.ts:121-140 (routes/redirect.ts:15-28)",
+        "uc_nokta": "GET /redirect?to=",
+        "aciklama": "isRedirectAllowed() hedef URL'yi tam eşitlik yerine url.includes(allowedUrl) alt dizge kontrolüyle doğruluyor ve listede kaldırılmış üç kripto adresi bulunuyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 198,
+        "kod_satiri": "// vuln-code-snippet end redirectCryptoCurrencyChallenge redirectChallenge",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /redirect",
+          "kanit": "server.ts:678",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "lib/insecurity.ts:121-140 eski izin listesi dış adrese yönlendirmeye izin veriyor; güvenilir alan adıyla kimlik bilgisi oltalaması mümkün.",
+        "cia": "C:L/I:L/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "ModSecurity id:10120 (defense/modsecurity/REQUEST-900-VIRTUAL-PATCHES-JUICESHOP.conf:98)",
+          "ModSecurity id:10121 (defense/modsecurity/REQUEST-900-VIRTUAL-PATCHES-JUICESHOP.conf:113)"
+        ],
+        "aciklama": "ModSecurity SY-3 (id:10120, id:10121) tek bir to parametresini zorunlu kılar ve yalnızca aktif 5 hedef adrese tam eşleşmeyle izin verir.",
+        "esleme_kaniti": "test-waf.log + statik_kanitlar.json: lib/insecurity.ts:121-140 alt dizge kontrolune karsi SY-3 (id:10120-10121, VIRTUAL-PATCHES:97-127) tek to parametresi ve 5 aktif adrese birebir eslesme zorunlu kilar; eski kripto adresleri 403 alir"
+      }
+    },
+    "V014": {
+      "vuln_id": "V014",
+      "ad": "Acikta kalan kimlik bilgileri (Exposed Credentials)",
+      "cwe_id": "CWE-798",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "istemci",
+        "konum": "frontend/src/app/login/login.component.ts:62-63 (routes/login.ts:65)",
+        "uc_nokta": "GET /main.js (ön yüz derlenmiş paket)",
+        "aciklama": "login.component.ts:62-63 içinde testing@juice-sh.op test hesabının kullanıcı adı ve parolası açık metin sınıf alanı olarak istemci paketine gömülmüş (data/static/users.yml:271-274: email testing, key LetUsTest, role admin; yönetici hesabı olduğu doğrulandı).",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 152,
+        "kod_satiri": "public testingPassword = 'IamUsedForTesting'",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /main.js",
+          "kanit": "server.ts:307 (express.static frontend/dist/frontend)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "login.component.ts:62-63 içindeki testing@juice-sh.op hesabının data/static/users.yml:271-274 içinde admin rolünde olduğu doğrulandı; açık parola yönetici girişi sağlıyor (admin_credentials).",
+        "cia": "C:H/I:N/A:N"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Kimlik bilgisi uygulamanın statik ön yüz JavaScript paketinde yer aldığından WAF veya ağ katmanı kontrolleri dosya içeriğini değiştiremez.",
+        "esleme_kaniti": "statik_kanitlar.json (frontend/src/app/login/login.component.ts:62-63): testing@juice-sh.op yonetici hesabi (data/static/users.yml:271-274 role admin) kimlik bilgileri derlenmis istemci JavaScript paketine gomulu oldugundan sunucu onundeki ag kontrolleri statik dosya icerigini degistiremez"
+      }
+    },
+    "V015": {
+      "vuln_id": "V015",
+      "ad": "Zayif admin parolasi - brute force (Password Strength)",
+      "cwe_id": "CWE-521",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "uygulama",
+        "konum": "models/user.ts:36-75 (routes/login.ts:17-56)",
+        "uc_nokta": "POST /rest/user/login",
+        "aciklama": "Varsayılan yönetici hesabı sözlükte yaygın bulunan zayıf parolayla oluşturuluyor ve uygulama katmanında giriş denemesi sınırı bulunmuyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 141,
+        "kod_satiri": "}, // vuln-code-snippet end weakPasswordChallenge",
+        "giris": {
+          "nokta": "login",
+          "rota": "POST /rest/user/login",
+          "kanit": "server.ts:615",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "models/user.ts:36-75 parola gücü denetlenmiyor; yönetici hesabının zayıf parolası kaba kuvvetle bulunup yönetici oturumu açılıyor (admin_session).",
+        "cia": "C:H/I:H/A:H"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "Nginx defense/nginx/default.conf.template:52-56, 92-93 (limit_req zone=giris rate=10r/m burst=20)"
+        ],
+        "aciklama": "Nginx limit_req_zone ($binary_remote_addr, 10r/m, burst=20 -> HTTP 429) X-Forwarded-For ile atlatılamayacak biçimde deneme hızını sınırlar (azaltır).",
+        "esleme_kaniti": "test-waf.log + statik_kanitlar.json: models/user.ts:36-75 zayif yonetici parolasina karsi Nginx limit_req (default.conf.template:52-56, $binary_remote_addr, 10/dk + 20 pay) 30 hizli denemede 429 dondurur ve XFF ile atlatilamaz; kisa sozluklerde azaltir"
+      }
+    },
+    "V016": {
+      "vuln_id": "V016",
+      "ad": "Ayrintili hata mesaji (Error Handling)",
+      "cwe_id": "CWE-209",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "yapilandirma",
+        "konum": "server.ts:135-701 (server.ts:751)",
+        "uc_nokta": "Tüm hata döndüren yollar (ör. /rest/*, /api/*, /file-upload)",
+        "aciklama": "server.ts:701 satırında geliştirme amaçlı errorhandler() orta katmanı üretim modunda da açık bırakılarak Express sürümü ve dosya/satır yığın izini döndürüyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 814,
+        "kod_satiri": "app.use(errorhandler())",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /* (hata yanıtları)",
+          "kanit": "server.ts:701 (app.use(errorhandler()))",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "server.ts:701 errorhandler() yığın izi ve sürüm bilgisini yanıtta gösteriyor; iç yapı sızıyor.",
+        "cia": "C:L/I:N/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "Nginx defense/nginx/default.conf.template:88-100 (proxy_intercept_errors on -> /__hata)"
+        ],
+        "aciklama": "Nginx proxy_intercept_errors on ve error_page 500 502 503 504 406 410 /__hata (satır 88-100) yığın izini genel JSON mesajıyla maskeler; 401/403 uygulama mesajları korunduğundan etki azaltır.",
+        "esleme_kaniti": "test-waf.log + statik_kanitlar.json: server.ts:701 errorhandler() yigin izine karsi Nginx proxy_intercept_errors on ve error_page 500 502 503 504 406 410 /__hata (default.conf.template:88-100) genel mesaj dondurur; 401/403 uygulama yanitlari korundugu icin azaltir"
+      }
+    },
+    "V017": {
+      "vuln_id": "V017",
+      "ad": "CSP basligi yok",
+      "cwe_id": "CWE-693",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "yapilandirma",
+        "konum": "server.ts:186-188",
+        "uc_nokta": "Tüm HTTP yanıtları (Content-Security-Policy başlığı)",
+        "aciklama": "server.ts:186-188 yalnızca helmet.noSniff() ve helmet.frameguard() etkinleştiriyor; genel yanıtlar için Content-Security-Policy politikası tanımlanmamış (ZAP 10038).",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 814,
+        "kod_satiri": "// app.use(helmet.xssFilter()); // = no protection from persisted XSS via RESTful API",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /* (yanıt başlıkları)",
+          "kanit": "server.ts:186-188 (helmet.xssFilter yorumda, CSP yok)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "server.ts:186-188 CSP yok; enjekte edilen betikler engellenmeden çalışıp oturum çalınmasını kolaylaştırıyor.",
+        "cia": "C:L/I:L/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "Nginx defense/nginx/default.conf.template:28-32 (more_set_headers Content-Security-Policy)"
+        ],
+        "aciklama": "Nginx map $upstream_http_content_security_policy (satır 28-32) sha256 betik özetli sıkı CSP ekler; Angular Material için style-src 'unsafe-inline' kaldığından azaltır olarak sınıflandırıldı.",
+        "esleme_kaniti": "zap_baseline.json + test-waf.log: server.ts:186-188 eksik CSP'ye karsi Nginx default.conf.template:28-32 sha256 betik ozetli CSP ekler (ZAP 10038 kapandi); Angular Material icin style-src unsafe-inline kaldigindan azaltir"
+      }
+    },
+    "V018": {
+      "vuln_id": "V018",
+      "ad": "Cross-Domain Misconfiguration (genis CORS)",
+      "cwe_id": "CWE-264",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "yapilandirma",
+        "konum": "server.ts:182-183",
+        "uc_nokta": "Tüm HTTP yanıtları (CORS başlığı)",
+        "aciklama": "server.ts:182-183 üzerinde kısıtsız app.use(cors()) çağrısı tüm yanıtlara Access-Control-Allow-Origin: * başlığı ekliyor (ZAP 10098).",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 814,
+        "kod_satiri": "app.use(cors())",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /* (CORS başlığı)",
+          "kanit": "server.ts:182-183 (app.use(cors()))",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "server.ts:182-183 cors() her kökene izin veriyor; başka bir site kullanıcının yanıt verisini okuyabiliyor.",
+        "cia": "C:L/I:N/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "Nginx defense/nginx/default.conf.template:38 (more_clear_headers Access-Control-Allow-Origin)"
+        ],
+        "aciklama": "Nginx more_clear_headers 'Access-Control-Allow-Origin' (satır 38) geniş CORS başlığını tüm yanıtlardan temizler; ZAP sonrası taramada 10098 tamamen kapandı.",
+        "esleme_kaniti": "zap_baseline.json + test-waf.log: server.ts:182-183 app.use(cors()) basligina karsi Nginx default.conf.template:38 more_clear_headers Access-Control-Allow-Origin tum yanitlardan basligi siler (ZAP 10098 kapandi)"
+      }
+    },
+    "V019": {
+      "vuln_id": "V019",
+      "ad": "Server basliginda surum bilgisi sizintisi",
+      "cwe_id": "CWE-497",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "yapilandirma",
+        "konum": "defense/nginx/default.conf.template:10-15",
+        "uc_nokta": "Tüm HTTP yanıtları (Server başlığı)",
+        "aciklama": "İlk pasif ZAP taramasında (10036) ters vekil katmanındaki varsayılan Nginx sürüm başlığı (Server: nginx/...) dışarıya görünüyordu.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 188,
+        "kod_satiri": "server_tokens ${SERVER_TOKENS};",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /* (Server başlığı)",
+          "kanit": "defense/nginx/default.conf.template:10 (server_tokens)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "defense/nginx/default.conf.template:10 Server başlığı yazılım ve sürüm bilgisini sızdırıyor.",
+        "cia": "C:L/I:N/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "Nginx defense/nginx/default.conf.template:10-15 (server_tokens off; more_set_headers Server)"
+        ],
+        "aciklama": "docker-compose.yml içinde SERVER_TOKENS=off ve boş SERVER_HEADER ile Nginx satır 10-15'te Server başlığı tamamen kaldırıldı (5 örnek -> 0).",
+        "esleme_kaniti": "zap_baseline.json + statik_kanitlar.json: docker-compose.yml SERVER_TOKENS=off, bos SERVER_HEADER ve Nginx default.conf.template:10-15 ile Server surum basligi tamamen kaldirildi (ZAP 10036: 5 ornekten 0'a indi)"
+      }
+    },
+    "V020": {
+      "vuln_id": "V020",
+      "ad": "Tehlikeli JS fonksiyonlari",
+      "cwe_id": "CWE-749",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "istemci",
+        "konum": "frontend/dist/frontend/main.js",
+        "uc_nokta": "GET /main.js",
+        "aciklama": "Derlenmiş Angular ön yüz paketindeki üçüncü taraf çalışma zamanı yardımcıları ZAP pasif tarayıcısında (eklenti 10110) dinamik JS fonksiyon kalıbı olarak işaretleniyor.",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 1,
+        "kod_satiri": "derlenmis on yuz paketi (1207722 bayt)",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /main.js",
+          "kanit": "server.ts:307 (express.static frontend/dist/frontend)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "main.js içindeki dinamik JS fonksiyon kalıpları istemci tarafı betik enjeksiyonu yüzeyini genişletiyor; oturum çalınmasına zemin hazırlıyor.",
+        "cia": "C:L/I:L/A:N"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [
+          "Nginx defense/nginx/default.conf.template:28-32 (CSP script-src içinde unsafe-eval bulunmaz)"
+        ],
+        "aciklama": "Statik istemci paketi sunucu arkasından aynen sunulduğu için WAF müdahale etmez; ancak Nginx CSP başlığı (satır 28-32, unsafe-eval yok) çalışma zamanında dinamik kod yürütmeyi kısıtlar.",
+        "esleme_kaniti": "statik_kanitlar.json (frontend/dist/frontend/main.js) + zap_baseline.json: ZAP 10110 bulgusu derlenmis istemci JS paketinin icindedir; WAF statik JS kodunu degistirmez (CSP unsafe-eval icermese de kaynak bulgu taramada kalir)"
+      }
+    },
+    "V021": {
+      "vuln_id": "V021",
+      "ad": "COOP/COEP basliklari eksik",
+      "cwe_id": "CWE-693",
+      "cve_id": null,
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "yapilandirma",
+        "konum": "server.ts:186-188",
+        "uc_nokta": "Tüm HTTP yanıtları (COOP / COEP / CORP başlıkları)",
+        "aciklama": "Uygulama yanıtlarında kesitler arası izolasyon başlıkları (Cross-Origin-Opener-Policy ve Cross-Origin-Embedder-Policy) tanımlı değil (ZAP 90004).",
+        "dosya_dogrulandi": true,
+        "toplam_satir": 814,
+        "kod_satiri": "// app.use(helmet.xssFilter()); // = no protection from persisted XSS via RESTful API",
+        "giris": {
+          "nokta": "web",
+          "rota": "GET /* (yanıt başlıkları)",
+          "kanit": "server.ts:186-188 (COOP/COEP/CORP başlıkları yok)",
+          "oturum": false
+        }
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_account_takeover",
+        "gerekce": "server.ts:186-188 COOP/COEP/CORP başlıkları yok; pencereler arası saldırılarla kullanıcı oturumu hedeflenebiliyor.",
+        "cia": "C:L/I:N/A:N"
+      },
+      "savunma": {
+        "dayanak": "test",
+        "kurallar": [
+          "Nginx defense/nginx/default.conf.template:33-35 (COOP same-origin, COEP require-corp, CORP same-origin)"
+        ],
+        "aciklama": "Nginx satır 33-35 üzerinde COOP: same-origin, COEP: require-corp ve CORP: same-origin başlıkları eklendi; ZAP taramasında 90004 tamamen kapandı.",
+        "esleme_kaniti": "zap_baseline.json + test-waf.log: Nginx default.conf.template:33-35 uzerinde COOP same-origin, COEP require-corp ve CORP same-origin basliklari eklendi (ZAP 90004 tamamen kapandi)"
+      }
+    },
+    "V022": {
+      "vuln_id": "V022",
+      "ad": "jsonwebtoken 0.1.0 / 0.4.0 - CVE-2015-9235",
+      "cwe_id": "CWE-20",
+      "cve_id": "CVE-2015-9235",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/jsonwebtoken/package.json@0.4.0, node_modules/express-jwt/node_modules/jsonwebtoken/package.json@0.1.0",
+        "uc_nokta": "lib/insecurity.ts:11, routes/verify.ts:8, routes/authenticatedUsers.ts:7",
+        "zincir": "juice-shop -> jsonwebtoken@0.4.0 ve express-jwt@0.1.3 -> jsonwebtoken@0.1.0",
+        "erisilebilirlik": "dogrudan_calisma_zamani",
+        "aciklama": "Uygulama kimlik doğrulama belirteçlerini doğrudan jsonwebtoken@0.4.0 (ve express-jwt üzerinden 0.1.0) ile üretip doğruluyor; kütüphane çalışma zamanında aktif.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/jsonwebtoken/package.json@0.4.0",
+          "node_modules/express-jwt/node_modules/jsonwebtoken/package.json@0.1.0"
+        ],
+        "tetikleyen_yol": "lib/insecurity.ts:10-11, 52-54: security.isAuthorized() ile korunan bütün /api/* ve /rest/* istekleri (JWT doğrulama) ve POST /rest/user/login (jwt.sign)"
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "jsonwebtoken@0.4.0/0.1.0 algoritma doğrulamasını zorlamıyor (lib/insecurity.ts:52); sahte imzalı jetonla yönetici kimliğine bürünülüyor (forged_identity).",
+        "cia": "C:H/I:H/A:H"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "WAF ve IDS HTTP Authorization başlığındaki JWT'nin kriptografik algoritma/imza doğrulamasını yapamaz; çözüm kütüphane sürüm yükseltmesidir (yama uygulanmadı).",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: jsonwebtoken@0.4.0 ve 0.1.0 dogrudan lib/insecurity.ts:11, routes/verify.ts:8 ve express-jwt icinde calisma zamaninda aktif; WAF JWT kriptografik algoritma dogrulamasini yapamaz ve paket yamasi uygulanmadi"
+      }
+    },
+    "V023": {
+      "vuln_id": "V023",
+      "ad": "lodash 2.4.2 - CVE-2019-10744",
+      "cwe_id": "CWE-1321",
+      "cve_id": "CVE-2019-10744",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/lodash/package.json@4.18.1, node_modules/sanitize-html/node_modules/lodash/package.json@2.4.2",
+        "uc_nokta": "lib/insecurity.ts:13 ve lib/challengeUtils.ts:5 (sanitize-html üzerinden dolaylı)",
+        "zincir": "juice-shop -> sanitize-html@1.4.2 -> lodash@2.4.2 (kök dizinde ayrıca lodash@4.18.1 kurulu)",
+        "erisilebilirlik": "dolayli_calisma_zamani",
+        "aciklama": "Açıklı lodash@2.4.2 sürümü doğrudan uygulama tarafından değil, HTML temizleme için kullanılan eski sanitize-html@1.4.2 paketi içinden yükleniyor.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/lodash/package.json@4.18.1",
+          "node_modules/sanitize-html/node_modules/lodash/package.json@2.4.2"
+        ],
+        "tetikleyen_yol": "lib/insecurity.ts:13, 58 sanitizeHtml(): models/feedback.ts:44 üzerinden POST /api/Feedbacks yorum alanı"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "lodash@2.4.2 prototip kirletme (I:H/A:H) sanitize-html üzerinden Object.prototype'ı değiştiriyor; Node sürecinde kod yürütmeye zemin hazırlıyor.",
+        "cia": "C:N/I:H/A:H"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Bellek içi JavaScript prototip birleştirme işlemleri uygulama sürecinde gerçekleşir; ağ kontrolleri paket içi çağrıyı göremez ve yama uygulanmadı.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: lodash@2.4.2, lib/insecurity.ts:13 uzerinden cagrilan sanitize-html@1.4.2 alt bagimliligi olarak yuklu; bellek ici nesne prototip birlestirmesini ag kontrolleri goremez ve paket yamasi uygulanmadi"
+      }
+    },
+    "V024": {
+      "vuln_id": "V024",
+      "ad": "lodash 2.4.2 - CVE-2021-23337",
+      "cwe_id": "CWE-94",
+      "cve_id": "CVE-2021-23337",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/lodash/package.json@4.18.1, node_modules/sanitize-html/node_modules/lodash/package.json@2.4.2",
+        "uc_nokta": "lib/insecurity.ts:13 (sanitize-html; lodash.template doğrudan çağrılmıyor)",
+        "zincir": "juice-shop -> sanitize-html@1.4.2 -> lodash@2.4.2",
+        "erisilebilirlik": "dolayli_kisitli",
+        "aciklama": "lodash@2.4.2 yalnızca sanitize-html@1.4.2 alt bağımlılığı olarak mevcut; uygulama kaynak kodunda lodash.template çağrısı bulunmuyor.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/lodash/package.json@4.18.1",
+          "node_modules/sanitize-html/node_modules/lodash/package.json@2.4.2"
+        ],
+        "tetikleyen_yol": "Tetikleyen yol yok: sanitize-html@1.4.2 lodash.template'i çağırmıyor; açıklı fonksiyon yalnızca pakette duruyor"
+      },
+      "erisilebilirlik_carpani": 0.25,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "lodash.template komut enjeksiyonu (C:H/I:H/A:H) sunucuda keyfi kod çalıştırıyor; açıklı fonksiyon çağrılmadığı için erişilebilirlik ×0.25.",
+        "cia": "C:H/I:H/A:H"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Paket imajda güncellenmediği için Trivy bulgusu açık kalır; ağ katmanı kontrolleri iç kütüphane şablon motoruna müdahale edemez.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: lodash@2.4.2 yalnizca sanitize-html@1.4.2 altinda mevcut (uygulama kodunda lodash.template cagrisi yok); imajda paket guncellenmedigi ve ag katmani ic sablon motorunu denetleyemedigi icin etkisiz"
+      }
+    },
+    "V025": {
+      "vuln_id": "V025",
+      "ad": "crypto-js 3.3.0 - CVE-2023-46233",
+      "cwe_id": "CWE-328",
+      "cve_id": "CVE-2023-46233",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/crypto-js/package.json@3.3.0",
+        "uc_nokta": "routes/order.ts:42 (PDF sipariş faturası üretimi sırasında pdfkit üzerinden dolaylı)",
+        "zincir": "juice-shop -> pdfkit -> crypto-js@3.3.0",
+        "erisilebilirlik": "dolayli_calisma_zamani",
+        "aciklama": "crypto-js@3.3.0 doğrudan parola saklamada değil, pdfkit alt bağımlılığı olarak kurulu; saldırı grafiğinde V002 ile sızabilecek karmaların zayıf kriptografiyle çözülmesi halkasını temsil eder.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/crypto-js/package.json@3.3.0"
+        ],
+        "tetikleyen_yol": "routes/order.ts:42-43 (pdfkit): POST /rest/basket/:id/checkout (server.ts:623) sipariş PDF'i üretimi"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "crypto-js@3.3.0 zayıf PBKDF2 varsayılanları, V002 ile elde edilen parola karmalarının yönetici parolasına çevrilmesini kolaylaştırıyor (admin_credentials).",
+        "cia": "C:H/I:H/A:N"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Kriptografik algoritma zayıflığı çevrimdışı kırma veya uygulama içi hesaplamayla ilgilidir; WAF/IDS etkisizdir, ancak V002 SY-6 ile kesildiği için V002->V025 zincir yolu kesilmiştir.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: crypto-js@3.3.0, routes/order.ts:42 PDF uretiminde kullanilan pdfkit alt bagimliligi olarak kurulu; algoritma zayifligina ag kontrolleri etki edemez (ancak V002 SY-6 ile kesildigi icin V002->V025 zincir yolu kesildi)"
+      }
+    },
+    "V026": {
+      "vuln_id": "V026",
+      "ad": "crypto-js 3.3.0 - CVE-2026-71851",
+      "cwe_id": "CWE-331",
+      "cve_id": "CVE-2026-71851",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/crypto-js/package.json@3.3.0",
+        "uc_nokta": "routes/order.ts:42 (pdfkit üzerinden dolaylı)",
+        "zincir": "juice-shop -> pdfkit -> crypto-js@3.3.0",
+        "erisilebilirlik": "dolayli_calisma_zamani",
+        "aciklama": "node_modules/crypto-js@3.3.0 paketi pdfkit bağımlılığı olarak imajda yer alıyor; zayıf rastgele sayı üretimi kusuru paket düzeyindedir.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/crypto-js/package.json@3.3.0"
+        ],
+        "tetikleyen_yol": "routes/order.ts:42-43 (pdfkit): POST /rest/basket/:id/checkout (server.ts:623) sipariş PDF'i üretimi"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_leak",
+        "gerekce": "crypto-js@3.3.0 zayıf rastgelelik pdfkit (routes/order.ts:42-43) tarafından kullanılıyor; tahmin edilebilir değerler sipariş belgesi verisini açığa çıkarabiliyor (C:H). Oturum jetonu üretiminde kullanılmadığı için hesap ele geçirme değil.",
+        "cia": "C:H/I:H/A:H"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Uygulama içi kütüphane rastgelelik kaynağına ağ güvenlik duvarı veya IDS etki edemez; paket güncellemesi uygulanmadı.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: node_modules/crypto-js@3.3.0 (pdfkit alt bagimliligi) icindeki rastgele sayi uretimi kusuru uygulama sureci icindedir; ag kontrolleri etkisizdir ve paket guncellemesi uygulanmadi"
+      }
+    },
+    "V027": {
+      "vuln_id": "V027",
+      "ad": "decompress 4.2.1 - CVE-2026-101894",
+      "cwe_id": "CWE-22",
+      "cve_id": "CVE-2026-101894",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/decompress/package.json@4.2.1",
+        "uc_nokta": "lib/utils.ts:10, 110 (downloadToFile yardımcısı üzerinden dolaylı)",
+        "zincir": "juice-shop -> download -> decompress@4.2.1",
+        "erisilebilirlik": "dolayli_calisma_zamani",
+        "aciklama": "decompress@4.2.1 paketi lib/utils.ts içindeki download modülünün alt bağımlılığı olarak kurulu (ZIP şikayet yüklemesi ise unzipper kullanıyor).",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/decompress/package.json@4.2.1"
+        ],
+        "tetikleyen_yol": "HTTP isteğiyle tetiklenmiyor: download -> decompress yalnızca açılışta data/datacreator.ts:346, 390, 418 yapılandırmadaki görsel adreslerini indirirken çalışıyor (lib/utils.ts:108 downloadToFile)"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "decompress@4.2.1 Zip Slip ile arşiv dışına keyfi dosya yazıyor (C:H/I:H); çalıştırılabilir dosyanın üzerine yazılarak kod yürütülebiliyor.",
+        "cia": "C:H/I:H/A:N"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Arşiv çıkarma sırasındaki yol geçişi (path traversal) sıkıştırılmış dosya gövdesi içinde kaldığından WAF/IDS göremez; paket yaması uygulanmadı.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: decompress@4.2.1, lib/utils.ts:110 downloadToFile icindeki download alt bagimliligi olarak kurulu; sikistirilmis arsiv icindeki dizin gecisini WAF ve IDS goremez, yama uygulanmadi"
+      }
+    },
+    "V028": {
+      "vuln_id": "V028",
+      "ad": "proxy-addr 2.0.7 - CVE-2026-90711",
+      "cwe_id": "CWE-290",
+      "cve_id": "CVE-2026-90711",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/proxy-addr/package.json@2.0.7",
+        "uc_nokta": "server.ts:28 (express-ipfilter) ve Express istemci IP çözümlemesi",
+        "zincir": "juice-shop -> express / express-ipfilter -> proxy-addr@2.0.7",
+        "erisilebilirlik": "dolayli_calisma_zamani",
+        "aciklama": "proxy-addr@2.0.7 Express ve express-ipfilter tarafından X-Forwarded-For güven zincirini çözümlemek için çalışma zamanında yükleniyor.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/proxy-addr/package.json@2.0.7"
+        ],
+        "tetikleyen_yol": "server.ts:450: /api/Quantitys/:id IpFilter izin listesi ve Express'in her istekte yaptığı istemci IP çözümlemesi"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "proxy-addr@2.0.7 istemci IP'sinin sahtelenmesine izin veriyor; server.ts:450 IpFilter izin listesiyle korunan ayrıcalıklı /api/Quantitys/:id ucu aşılabiliyor.",
+        "cia": "C:H/I:H/A:N"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Nginx hız sınırı kendi $binary_remote_addr değerini kullansa da uygulama içi proxy-addr paketi güncellenmediği için bağımlılık riski açık kalır.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: proxy-addr@2.0.7 Express ve express-ipfilter (server.ts:28) tarafindan XFF zincirinde kullaniliyor; Nginx arkasinda uygulama seviyesinde kalir ve paket yamasi uygulanmadi"
+      }
+    },
+    "V029": {
+      "vuln_id": "V029",
+      "ad": "tar 6.2.1 - CVE-2026-23950",
+      "cwe_id": "CWE-176",
+      "cve_id": "CVE-2026-23950",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/sqlite3/node_modules/tar/package.json@6.2.1",
+        "uc_nokta": "Çalışma zamanı HTTP yollarından çağrılmaz (sqlite3 yerel derleme/kurulum alt bağımlılığı)",
+        "zincir": "juice-shop -> sqlite3@5.1.7 -> node-gyp / cacache -> tar@6.2.1 (kök dizinde tar@7.5.22)",
+        "erisilebilirlik": "kurulum_bagimliligi",
+        "aciklama": "Açıklı tar@6.2.1 yalnızca node_modules/sqlite3/node_modules/tar altında derleme aracı bağımlılığı olarak bulunuyor; uygulama çalışma zamanında çağrılmıyor.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/sqlite3/node_modules/tar/package.json@6.2.1"
+        ],
+        "tetikleyen_yol": "Tetikleyen yol yok: tar@6.2.1 yalnızca sqlite3 derleme/kurulum alt bağımlılığı"
+      },
+      "erisilebilirlik_carpani": 0.1,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "tar@6.2.1 Unicode normalizasyonu ile arşiv dışına dosya yazdırabiliyor (I:H); yalnızca derleme bağımlılığı olduğu için erişilebilirlik ×0.10.",
+        "cia": "C:L/I:H/A:L"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Konteyner imajında paket temizliği veya sürüm yaması yapılmadığı için Trivy taramasında açık görünür; ağ kontrolleri etkisizdir.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: tar@6.2.1 yalnizca sqlite3@5.1.7 kurulum/derleme alt bagimliliginda (node_modules/sqlite3/node_modules/tar) yer aliyor, HTTP calisma zamaninda cagrilmiyor; imajdan kaldirilmadigi icin acik ve ag kontrolleri etkisiz"
+      }
+    },
+    "V030": {
+      "vuln_id": "V030",
+      "ad": "express-jwt 0.1.3 - CVE-2020-15084",
+      "cwe_id": "CWE-285",
+      "cve_id": "CVE-2020-15084",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/express-jwt/package.json@0.1.3",
+        "uc_nokta": "lib/insecurity.ts:10 (security.isAuthorized() orta katmanı, tüm korumalı REST yolları)",
+        "zincir": "juice-shop -> express-jwt@0.1.3 (doğrudan bağımlılık)",
+        "erisilebilirlik": "dogrudan_calisma_zamani",
+        "aciklama": "Çok eski express-jwt@0.1.3 sürümü lib/insecurity.ts:10 üzerinde doğrudan import edilerek uygulamanın ana JWT yetkilendirme katmanını oluşturuyor.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/express-jwt/package.json@0.1.3"
+        ],
+        "tetikleyen_yol": "lib/insecurity.ts:52 security.isAuthorized(): korunan bütün /api/* ve /rest/* uçları"
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_admin",
+        "gerekce": "express-jwt@0.1.3 yetki denetimini atlatmaya izin veriyor (lib/insecurity.ts:52); yönetici yetkisi gerektiren uçlara erişiliyor (admin_session).",
+        "cia": "C:H/I:H/A:N"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Uygulama içi JWT yetkilendirme orta katmanındaki mantıksal atlatma WAF veya IDS ile kapatılamaz (`/ftp` dışındaki API yolları kendi JWT'sini kullanır); yama uygulanmadı.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: express-jwt@0.1.3 dogrudan lib/insecurity.ts:10 security.isAuthorized() orta katmaninda tum korumali API yollarinda aktif; WAF uygulama ici yetki mantigini devralamaz ve yama uygulanmadi"
+      }
+    },
+    "V031": {
+      "vuln_id": "V031",
+      "ad": "moment 2.0.0 - CVE-2022-24785",
+      "cwe_id": "CWE-22",
+      "cve_id": "CVE-2022-24785",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/moment/package.json@2.30.1, node_modules/express-jwt/node_modules/moment/package.json@2.0.0",
+        "uc_nokta": "lib/insecurity.ts:10 -> express-jwt/jsonwebtoken alt ağacı (yerel ayar yükleme fonksiyonu çağrılmıyor)",
+        "zincir": "juice-shop -> express-jwt@0.1.3 -> jsonwebtoken@0.1.0 -> moment@2.0.0 (kök dizinde moment@2.30.1)",
+        "erisilebilirlik": "dolayli_kisitli",
+        "aciklama": "Açıklı moment@2.0.0 yalnızca eski jsonwebtoken@0.1.0 paketi altında bulunuyor; uygulamanın kendisi kök dizinde moment@2.30.1 sürümünü kullanıyor.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/moment/package.json@2.30.1",
+          "node_modules/express-jwt/node_modules/moment/package.json@2.0.0"
+        ],
+        "tetikleyen_yol": "Tetikleyen yol yok: express-jwt -> jsonwebtoken@0.1.0 alt ağacında moment.locale() çağrılmıyor"
+      },
+      "erisilebilirlik_carpani": 0.25,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "moment@2.0.0 locale yol geçişi (NVD C:N/I:H/A:N) Node'da keyfi bir .js dosyasını yerel ayar diye require ettirebiliyor, bu da kod yüklemek demek; moment.locale() çağrılmadığı için erişilebilirlik ×0.25. V027'den farkı: dosya yazmıyor, var olan dosyayı yüklüyor.",
+        "cia": "C:N/I:H/A:N"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Alt bağımlılık ağacındaki eski paket güncellenmediği için imajda mevcuttur; ağ kontrolleri paket içi çağrılara müdahale edemez.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: moment@2.0.0 yalnizca express-jwt@0.1.3 -> jsonwebtoken@0.1.0 alt agacinda kurulu (uygulama kokunde moment@2.30.1 var ve locale yukleme cagrilmiyor); alt paket guncellenmedigi icin ag kontrolleri etkisiz"
+      }
+    },
+    "V032": {
+      "vuln_id": "V032",
+      "ad": "moment 2.0.0 - CVE-2017-18214",
+      "cwe_id": "CWE-400",
+      "cve_id": "CVE-2017-18214",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/moment/package.json@2.30.1, node_modules/express-jwt/node_modules/moment/package.json@2.0.0",
+        "uc_nokta": "lib/insecurity.ts:10 -> jsonwebtoken@0.1.0 alt ağacı (tarih dizgesi ayrıştırma ReDoS yolu tetiklenmiyor)",
+        "zincir": "juice-shop -> express-jwt@0.1.3 -> jsonwebtoken@0.1.0 -> moment@2.0.0",
+        "erisilebilirlik": "dolayli_kisitli",
+        "aciklama": "moment@2.0.0 ReDoS kusuru yalnızca eski jsonwebtoken@0.1.0 alt paketinde yer alıyor; dışarıdan serbest tarih biçimi girdisi bu alt pakete aktarılmıyor.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/moment/package.json@2.30.1",
+          "node_modules/express-jwt/node_modules/moment/package.json@2.0.0"
+        ],
+        "tetikleyen_yol": "Tetikleyen yol yok: jsonwebtoken@0.1.0 kullanıcı girdisini moment() tarih ayrıştırıcısına iletmiyor"
+      },
+      "erisilebilirlik_carpani": 0.25,
+      "hedef_kaniti": {
+        "hedef": "node_target_dos",
+        "gerekce": "moment@2.0.0 düzenli ifade karmaşıklığı (A:H) uzun tarih dizgesiyle işlemciyi kilitliyor; hizmet kesintisi.",
+        "cia": "C:N/I:N/A:H"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Kütüphane içi düzenli ifade motoru (ReDoS) ağ katmanı tarafından denetlenemez; express-jwt/jsonwebtoken güncellenmediği için açık kalır.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: moment@2.0.0 ReDoS kusuru jsonwebtoken@0.1.0 alt paketindeki duzenli ifade motorundadir; ag katmani kontrolleri paket ici isleyise mudahale edemez ve yama uygulanmadi"
+      }
+    },
+    "V033": {
+      "vuln_id": "V033",
+      "ad": "ws 7.4.6 - CVE-2024-37890",
+      "cwe_id": "CWE-476",
+      "cve_id": "CVE-2024-37890",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/ws/package.json@8.21.0, node_modules/engine.io/node_modules/ws/package.json@7.4.6",
+        "uc_nokta": "lib/startup/registerWebsocketEvents.ts (/socket.io/ WebSocket yükseltme istekleri)",
+        "zincir": "juice-shop -> socket.io -> engine.io@4.1.2 -> ws@7.4.6 (kök dizinde ayrıca ws@8.21.0)",
+        "erisilebilirlik": "dolayli_calisma_zamani",
+        "aciklama": "engine.io@4.1.2 altındaki ws@7.4.6, uygulamanın canlı bildirim WebSocket bağlantılarında (/socket.io/) doğrudan HTTP başlıklarını işliyor.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/ws/package.json@8.21.0",
+          "node_modules/engine.io/node_modules/ws/package.json@7.4.6"
+        ],
+        "tetikleyen_yol": "server.ts:770, lib/startup/registerWebsocketEvents.ts:7: /socket.io/ WebSocket bağlantıları"
+      },
+      "erisilebilirlik_carpani": 0.6,
+      "hedef_kaniti": {
+        "hedef": "node_target_dos",
+        "gerekce": "ws@7.4.6 çok sayıda başlıkla boş işaretçi hatası (A:H) /socket.io/ sunucusunu çökertiyor; hizmet kesintisi.",
+        "cia": "C:N/I:N/A:H"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Nginx/ModSecurity WebSocket yükseltme sonrası çerçeveleri ve başlık sayısı sınırını ws kütüphanesi adına daraltmaz (docs/waf-engelleme-notu.md Bölüm 10); yama uygulanmadı.",
+        "esleme_kaniti": "statik_kanitlar.json + docs/waf-engelleme-notu.md Bolum 10: ws@7.4.6 engine.io@4.1.2 uzerinden /socket.io/ WebSocket katmaninda aktif; ModSecurity WebSocket yukseltme trafigini ve baslik sayisi sinirini denetleyemez, yama uygulanmadi"
+      }
+    },
+    "V034": {
+      "vuln_id": "V034",
+      "ad": "multer 1.4.5-lts.2 - CVE-2025-47944",
+      "cwe_id": "CWE-248",
+      "cve_id": "CVE-2025-47944",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "bagimlilik",
+        "konum": "node_modules/multer/package.json@1.4.5-lts.2",
+        "uc_nokta": "server.ts:11, 328 (POST /file-upload) ve server.ts:329 (POST /profile/image/file)",
+        "zincir": "juice-shop -> multer@1.4.5-lts.2 (doğrudan bağımlılık)",
+        "erisilebilirlik": "dogrudan_calisma_zamani",
+        "aciklama": "multer@1.4.5-lts.2 doğrudan server.ts:11 üzerinde yükleniyor ve dosya ile profil resmi yükleme uç noktalarında multipart/form-data akışlarını ayrıştırıyor.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "node_modules/multer/package.json@1.4.5-lts.2"
+        ],
+        "tetikleyen_yol": "server.ts:328-329: POST /file-upload ve POST /profile/image/file (multer)"
+      },
+      "erisilebilirlik_carpani": 1.0,
+      "hedef_kaniti": {
+        "hedef": "node_target_dos",
+        "gerekce": "multer@1.4.5-lts.2 bozuk çok parçalı istekte yakalanmayan istisna (A:H) süreci sonlandırıyor; hizmet kesintisi.",
+        "cia": "C:N/I:N/A:H"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "SY-4 yalnızca .xml dosya adını engeller; hatalı biçimlendirilmiş multipart akışlarının multer içinde yol açtığı bellek/süreç hatasını WAF engellemez, yama uygulanmadı.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: multer@1.4.5-lts.2 dogrudan server.ts:11, 328-329 (/file-upload ve /profile/image/file) uzerinde aktif; SY-4 yalnizca .xml dosya adini keser, bozuk multipart akis hatasini WAF onleyemez ve yama uygulanmadi"
+      }
+    },
+    "V035": {
+      "vuln_id": "V035",
+      "ad": "libc6 2.41-12+deb13u3 - CVE-2026-5450",
+      "cwe_id": "CWE-122",
+      "cve_id": "CVE-2026-5450",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "isletim_sistemi",
+        "konum": "/var/lib/dpkg/status.d/libc6@2.41-12+deb13u3",
+        "uc_nokta": "Node.js çalışma zamanı (/nodejs/bin/node) sistem C kütüphanesi",
+        "zincir": "Debian 13 (trixie) taban katmanı -> /var/lib/dpkg/status.d/libc6 (2.41-12+deb13u3)",
+        "erisilebilirlik": "isletim_sistemi_paketi",
+        "aciklama": "Distroless Debian 13 taban imajındaki glibc (libc6 2.41-12+deb13u3) paketi; Trivy önem derecesi MEDIUM olup NVD taban skoru (9.8) ile yerel bağlam riski ayrışmaktadır.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "/var/lib/dpkg/status.d/libc6@2.41-12+deb13u3"
+        ],
+        "tetikleyen_yol": "Bütün istekler (Node.js süreci glibc üzerinde çalışıyor); açıklı fonksiyona HTTP girdisiyle ulaşıldığı doğrulanmadı"
+      },
+      "erisilebilirlik_carpani": 0.25,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "glibc yığın taşması (C:H/I:H/A:H) Node sürecinde bellek bozulmasıyla kod yürütmeye yol açabiliyor; HTTP girdisiyle ulaşıldığı doğrulanmadığı için erişilebilirlik ×0.25.",
+        "cia": "C:H/I:H/A:H"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "İşletim sistemi bellek yönetimi katmanındaki yerel C kütüphanesi kusurlarına HTTP ters vekili, WAF veya IDS müdahale edemez; taban imaj güncellemesi uygulanmadı.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: Debian 13 taban imajindaki /var/lib/dpkg/status.d/libc6 (2.41-12+deb13u3) bellek yonetimi kutuphanesine HTTP ters vekili, WAF ve IDS erisemez; taban imaj yamasi uygulanmadi"
+      }
+    },
+    "V036": {
+      "vuln_id": "V036",
+      "ad": "libc6 2.41-12+deb13u3 - CVE-2019-1010022",
+      "cwe_id": "CWE-119",
+      "cve_id": "CVE-2019-1010022",
+      "dogrulandi": true,
+      "kaynak_kodu": {
+        "tur": "isletim_sistemi",
+        "konum": "/var/lib/dpkg/status.d/libc6@2.41-12+deb13u3",
+        "uc_nokta": "Node.js çalışma zamanı (/nodejs/bin/node) sistem C kütüphanesi",
+        "zincir": "Debian 13 (trixie) taban katmanı -> /var/lib/dpkg/status.d/libc6 (2.41-12+deb13u3)",
+        "erisilebilirlik": "isletim_sistemi_paketi",
+        "aciklama": "Debian güvenlik izleyicisinde düşük öncelikli / tartışmalı (LOW) olarak sınıflandırılan eski glibc kaydı (CVE-2019-1010022); konteyner dpkg veritabanında sürüm doğrulandı.",
+        "dosya_dogrulandi": true,
+        "kurulu_konumlar": [
+          "/var/lib/dpkg/status.d/libc6@2.41-12+deb13u3"
+        ],
+        "tetikleyen_yol": "Bütün istekler (Node.js süreci glibc üzerinde çalışıyor); açıklı fonksiyona HTTP girdisiyle ulaşıldığı doğrulanmadı"
+      },
+      "erisilebilirlik_carpani": 0.25,
+      "hedef_kaniti": {
+        "hedef": "node_target_rce",
+        "gerekce": "glibc bellek taşması (C:H/I:H/A:H) Node sürecinde kod yürütmeye yol açabiliyor; HTTP girdisiyle ulaşıldığı doğrulanmadığı için erişilebilirlik ×0.25.",
+        "cia": "C:H/I:H/A:H"
+      },
+      "savunma": {
+        "dayanak": "gerekce",
+        "kurallar": [],
+        "aciklama": "Ağ katmanı kontrolleri işletim sistemi libc6 paketini etkileyemez; taban imaj yaması uygulanmadı.",
+        "esleme_kaniti": "statik_kanitlar.json + trivy.json: Debian 13 taban imajindaki /var/lib/dpkg/status.d/libc6 (2.41-12+deb13u3) yerel C kutuphanesi kaydina ag katmani kontrolleri etki edemez; taban imaj guncellemesi uygulanmadi"
+      }
+    }
+  }
+}

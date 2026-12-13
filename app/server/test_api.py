@@ -22,10 +22,10 @@ def test_ozet_rapordaki_sayilarla_ayni():
     assert (o["zafiyet"], o["yol"], o["varlik"]) == (36, 36, 5)
     assert o["durum"] == {"acik": 19, "zayifladi": 4, "kesildi": 13}
     assert o["zafiyet_riski"]["azalma_yuzde"] == 32          # artık risk 240 → 163
-    assert o["yol_riski"] == pytest.approx(154.8, abs=0.05)
+    assert o["yol_riski"] == pytest.approx(101.4, abs=0.05)   # erişilebilirlik çarpanlı yol riski
     assert o["kesilenler_testle"] is True
     # Bütün önlemler alınınca: tamamen açık zafiyet kalmaz, 24'ü yalnızca zayıflar (plan aşaması, 0.63 < 0.9)
-    assert o["en_fazla"] == {"onlem": 15, "yol_riski": 64.3, "acik": 0, "zayifladi": 24, "kesildi": 12,
+    assert o["en_fazla"] == {"onlem": 15, "yol_riski": 44.6, "acik": 0, "zayifladi": 24, "kesildi": 12,
                              "tam_kapanmayan": 24}
 
 
@@ -40,11 +40,11 @@ def test_grafik_repodaki_grafikle_ayni():
 
 def test_plan_hedefleri():
     p = c.get("/api/plan").json()
-    assert p["taban_yol_riski"] == pytest.approx(154.85, abs=0.01)
+    assert p["taban_yol_riski"] == pytest.approx(101.44, abs=0.01)
     yuzde30 = p["planlar"][2]
-    assert yuzde30["hedef"] == 30 and len(yuzde30["adimlar"]) == 6
-    assert yuzde30["yol_riski"] == pytest.approx(108.01, abs=0.01)
-    assert p["en_fazla_yuzde"] == 58
+    assert yuzde30["hedef"] == 30 and len(yuzde30["adimlar"]) == 7
+    assert yuzde30["yol_riski"] == pytest.approx(70.20, abs=0.01)
+    assert p["en_fazla_yuzde"] == 56
     for plan in p["planlar"]:                             # her plan hedefini gerçekten tutturuyor
         if plan["ulasilabilir"] and plan["hedef"]:
             assert plan["yol_riski"] <= p["taban_yol_riski"] * (1 - plan["hedef"] / 100) + 1e-6
@@ -70,6 +70,83 @@ def test_zafiyet_aciklamalari_dolu():
     for z in c.get("/api/zafiyetler").json():
         assert z["nasil"] and z["kazanim"] and z["durdur"], z["id"]
         assert z["neden"], f"{z['id']} hiçbir varlığa bağlanmamış"
+
+
+# --- Saldırı grafiği girdilerinin kod kanıtı (tools/kanit_dogrula.py, inventory/raw/statik_kanitlar.json) ---
+
+def _envanter():
+    import csv
+    kok = Path(__file__).resolve().parents[2]
+    with open(kok / "inventory" / "inventory_v1.0.csv", encoding="utf-8") as f:
+        return {r["vuln_id"]: r for r in csv.DictReader(f)}
+
+
+def _kanit():
+    import json
+    kok = Path(__file__).resolve().parents[2]
+    return json.loads((kok / "inventory" / "raw" / "statik_kanitlar.json").read_text(encoding="utf-8"))["kayitlar"]
+
+
+def test_giris_noktalari_rota_kuralina_uyuyor():
+    import importlib.util
+    kok = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location("kanit_dogrula", kok / "tools" / "kanit_dogrula.py")
+    kd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(kd)
+    inv, kanit = _envanter(), _kanit()
+    for vid, k in kanit.items():
+        g = k["kaynak_kodu"].get("giris")
+        if g:
+            assert g["nokta"] == kd.giris_kurali(g["rota"]), vid
+            if inv[vid]["requires_capability"] == "none":
+                assert inv[vid]["entry_point"] == g["nokta"], vid
+            assert (inv[vid]["auth_required"] == "evet") == g["oturum"], vid
+        else:
+            assert k["kaynak_kodu"]["tetikleyen_yol"], vid
+    # Belgedeki düzeltmeler
+    assert inv["V011"]["entry_point"] == "login" and inv["V008"]["entry_point"] == "api"
+    assert inv["V010"]["auth_required"] == "hayir"
+
+
+def test_hedefler_kayit_bazli_kanittan_geliyor():
+    import json
+    kok = Path(__file__).resolve().parents[2]
+    inv, kanit = _envanter(), _kanit()
+    kenarlar = json.loads((kok / "graph" / "edges.json").read_text(encoding="utf-8"))
+    leads = {e["source"]: e for e in kenarlar if e["relation"] == "Leads To"}
+    assert set(leads) == set(inv)                         # 36 kaydın hepsi grafikte
+    for vid, k in kanit.items():
+        hk = k["hedef_kaniti"]
+        assert leads[vid]["target"] == hk["hedef"] == inv[vid]["hedef"], vid
+        assert leads[vid]["hedef_gerekcesi"] == hk["gerekce"] and hk["cia"], vid
+        assert not inv[vid].get("hedef_kaynagi")          # dondurulmuş kayıtlar "yeni" görünmez
+    assert inv["V014"]["grants_capability"] == "admin_credentials" and leads["V014"]["target"] == "node_target_admin"
+    assert "users.yml:271-274" in kanit["V014"]["hedef_kaniti"]["gerekce"]
+    assert leads["V006"]["target"] == "node_target_leak"
+    z = {x["id"]: x for x in c.get("/api/zafiyetler").json()}
+    assert not z["V006"]["yeni"] and "Ekibin kuralı" not in z["V006"]["neden"][0]["metin"]
+
+
+def test_erisilebilirlik_carpani_yol_olasiligina_uygulaniyor():
+    import json
+    import math
+    kok = Path(__file__).resolve().parents[2]
+    beklenen = {"V029": 0.1, "V024": 0.25, "V031": 0.25, "V032": 0.25, "V035": 0.25, "V036": 0.25,
+                "V023": 0.6, "V025": 0.6, "V026": 0.6, "V027": 0.6, "V028": 0.6, "V033": 0.6,
+                "V001": 1.0, "V022": 1.0, "V030": 1.0, "V034": 1.0}
+    kanit = _kanit()
+    for vid, carpan in beklenen.items():
+        assert kanit[vid]["erisilebilirlik_carpani"] == carpan, vid
+    spec = __import__("importlib.util").util.spec_from_file_location("fp", kok / "graph" / "find_paths.py")
+    fp = __import__("importlib.util").util.module_from_spec(spec)
+    spec.loader.exec_module(fp)
+    inv = _envanter()
+    for p in json.loads((kok / "graph" / "paths.json").read_text(encoding="utf-8")):
+        zaf = [n for n in p["path"] if n.startswith("V")]
+        r = math.prod(fp.etkin_olasilik(inv[v]) for v in zaf) * p["target_criticality"]
+        assert p["path_risk"] == pytest.approx(r, abs=1e-3), p["path"]
+    v029 = [p for p in json.loads((kok / "graph" / "paths.json").read_text(encoding="utf-8")) if "V029" in p["path"]][0]
+    assert v029["path_risk"] < 1.0                        # 7.29 x 0.10: en riskli yolların tepesinde değil
 
 
 def test_bilinmeyen_api_404():
@@ -100,6 +177,8 @@ def test_ornek_veriyle_analiz_akisi():
         o = c.get(f"/api/ozet?analiz={rid}").json()
         assert (o["zafiyet"], o["yol"]) == (36, 36)
         assert o["durum"] == {"acik": 19, "zayifladi": 4, "kesildi": 13}
+        # Kanıtlı hedef sütunları ve erişilebilirlik çarpanı çalıştırmaya da taşınıyor
+        assert o["yol_riski"] == pytest.approx(101.4, abs=0.05)
     finally:
         shutil.rmtree(runs.run_dir(rid), ignore_errors=True)
 
@@ -202,3 +281,18 @@ def test_somuru_waf_geri_alinamadiysa_isaretlenir():
     s = somuru.duzenle({**SOMURU_CIKTISI, "ok": False, "son_waf_modu": "?"})
     assert s["waf_geri_alinamadi"] and not s["ok"]
     assert somuru.duzenle({**SOMURU_CIKTISI, "savunmali": None})["fazlar"][0]["id"] == "savunmasiz"
+
+
+def test_zafiyet_dogrulama_kanitlari_eksiksiz():
+    liste = c.get("/api/zafiyetler").json()
+    assert len(liste) == 36
+    for z in liste:
+        assert not z["emin_degil"], f"{z['id']} kaydında belirsizlik bayrağı kalmış"
+        assert z["kanit"] and z["notlar"] and z["kontrol_kaniti"], z["id"]
+        d = z["dogrulama"]
+        assert d and d["konum"] and d["uc_nokta"] and d["kod_aciklama"] and d["kanit_dosyasi"], z["id"]
+    v001 = next(z for z in liste if z["id"] == "V001")
+    assert any("10160" in k for k in v001["dogrulama"]["kurallar"])
+    v022 = next(z for z in liste if z["id"] == "V022")
+    assert "jsonwebtoken" in v022["dogrulama"]["zincir"] and v022["dogrulama"]["erisilebilirlik"]
+

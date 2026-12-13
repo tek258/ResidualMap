@@ -2,7 +2,7 @@
  "guven": "gerekce",
  "taban": {
   "zafiyet_riski": 163.32999999999998,
-  "yol_riski": 154.84796399999996,
+  "yol_riski": 101.438964,
   "yol_durum": {
    "kesildi": 13,
    "acik": 19,
@@ -17,7 +17,7 @@
      "butce": 0,
      "onlemler": [],
      "efor_saat": 0,
-     "yol_riski": 154.84796399999996,
+     "yol_riski": 101.438964,
      "zafiyet_riski": 163.32999999999998,
      "yol_durum": {
       "kesildi": 13,
@@ -31,7 +31,7 @@
       "K02"
      ],
      "efor_saat": 1.0,
-     "yol_riski": 148.54796399999998,
+     "yol_riski": 95.138964,
      "zafiyet_riski": 158.605,
      "yol_durum": {
       "kesildi": 13,
@@ -46,7 +46,7 @@
       "K05"
      ],
      "efor_saat": 2.0,
-     "yol_riski": 147.10803599999997,
+     "yol_riski": 93.699036,
      "zafiyet_riski": 156.61419999999998,
      "yol_durum": {
       "kesildi": 13,
@@ -57,12 +57,12 @@
     {
      "butce": 3,
      "onlemler": [
-      "Y04",
-      "K02"
+      "K02",
+      "K04"
      ],
      "efor_saat": 3.0,
-     "yol_riski": 142.24796399999997,
-     "zafiyet_riski": 153.691,
+     "yol_riski": 89.87678063999999,
+     "zafiyet_riski": 152.4184,
      "yol_durum": {
       "kesildi": 13,
       "acik": 17,
@@ -72,28 +72,29 @@
     {
      "butce": 4,
      "onlemler": [
-      "Y10",
-      "K02"
+      "K02",
+      "K04",
+      "K05"
      ],
      "efor_saat": 4.0,
-     "yol_riski": 135.94796399999998,
-     "zafiyet_riski": 149.09199999999998,
+     "yol_riski": 88.43685264,
+     "zafiyet_riski": 150.42759999999998,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 16,
-      "zayifladi": 7
+      "acik": 17,
+      "zayifladi": 6
      }
     },
     {
      "butce": 5,
      "onlemler": [
-      "Y10",
+      "Y04",
       "K02",
-      "K05"
+      "K04"
      ],
      "efor_saat": 5.0,
-     "yol_riski": 134.50803599999998,
-     "zafiyet_riski": 147.1012,
+     "yol_riski": 86.09678063999999,
+     "zafiyet_riski": 147.5044,
      "yol_durum": {
       "kesildi": 13,
       "acik": 16,
@@ -104,12 +105,30 @@
      "butce": 6,
      "onlemler": [
       "Y04",
-      "Y10",
-      "K02"
+      "K02",
+      "K04",
+      "K05"
      ],
      "efor_saat": 6.0,
-     "yol_riski": 129.647964,
-     "zafiyet_riski": 144.178,
+     "yol_riski": 84.65685264,
+     "zafiyet_riski": 145.5136,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 16,
+      "zayifladi": 7
+     }
+    },
+    {
+     "butce": 7,
+     "onlemler": [
+      "Y04",
+      "Y09",
+      "K02",
+      "K04"
+     ],
+     "efor_saat": 7.0,
+     "yol_riski": 82.31678064,
+     "zafiyet_riski": 143.0944,
      "yol_durum": {
       "kesildi": 13,
       "acik": 15,
@@ -117,67 +136,70 @@
      }
     },
     {
-     "butce": 7,
-     "onlemler": [
-      "Y07",
-      "Y10",
-      "K02"
-     ],
-     "efor_saat": 7.0,
-     "yol_riski": 125.86796399999999,
-     "zafiyet_riski": 139.642,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 14,
-      "zayifladi": 9
-     }
-    },
-    {
      "butce": 8,
      "onlemler": [
       "Y04",
-      "Y10",
+      "Y09",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 8.0,
-     "yol_riski": 124.38578064,
-     "zafiyet_riski": 137.9914,
+     "yol_riski": 80.87685264000001,
+     "zafiyet_riski": 141.1036,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 14,
-      "zayifladi": 9
+      "acik": 15,
+      "zayifladi": 8
      }
     },
     {
      "butce": 9,
      "onlemler": [
       "Y04",
-      "Y07",
-      "Y10",
-      "K02"
+      "K01",
+      "K02",
+      "K04"
      ],
      "efor_saat": 9.0,
-     "yol_riski": 119.56796399999998,
-     "zafiyet_riski": 134.728,
+     "yol_riski": 79.20395064,
+     "zafiyet_riski": 140.1964,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 13,
-      "zayifladi": 10
+      "acik": 14,
+      "zayifladi": 9
      }
     },
     {
      "butce": 10,
      "onlemler": [
       "Y04",
-      "Y07",
-      "Y10",
+      "K01",
       "K02",
+      "K04",
       "K05"
      ],
      "efor_saat": 10.0,
-     "yol_riski": 118.12803599999997,
-     "zafiyet_riski": 132.7372,
+     "yol_riski": 77.76402264000001,
+     "zafiyet_riski": 138.2056,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 14,
+      "zayifladi": 9
+     }
+    },
+    {
+     "butce": 11,
+     "onlemler": [
+      "Y04",
+      "Y09",
+      "K01",
+      "K02",
+      "K04"
+     ],
+     "efor_saat": 11.0,
+     "yol_riski": 75.42395064,
+     "zafiyet_riski": 135.7864,
      "yol_durum": {
       "kesildi": 13,
       "acik": 13,
@@ -185,59 +207,41 @@
      }
     },
     {
-     "butce": 11,
-     "onlemler": [
-      "Y04",
-      "Y07",
-      "Y10",
-      "K02",
-      "K04"
-     ],
-     "efor_saat": 11.0,
-     "yol_riski": 114.30578063999998,
-     "zafiyet_riski": 128.5414,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 12,
-      "zayifladi": 11
-     }
-    },
-    {
      "butce": 12,
      "onlemler": [
       "Y04",
-      "Y07",
-      "Y10",
+      "Y09",
+      "K01",
       "K02",
       "K04",
       "K05"
      ],
      "efor_saat": 12.0,
-     "yol_riski": 112.86585263999997,
-     "zafiyet_riski": 126.5506,
+     "yol_riski": 73.98402264,
+     "zafiyet_riski": 133.7956,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 12,
-      "zayifladi": 11
+      "acik": 13,
+      "zayifladi": 10
      }
     },
     {
      "butce": 13,
      "onlemler": [
+      "Y03",
       "Y04",
-      "Y06",
-      "Y07",
-      "Y10",
+      "Y09",
+      "K01",
       "K02",
       "K04"
      ],
      "efor_saat": 13.0,
-     "yol_riski": 109.71056064,
-     "zafiyet_riski": 123.94239999999999,
+     "yol_riski": 73.76100263999999,
+     "zafiyet_riski": 126.5884,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 11,
-      "zayifladi": 12
+      "acik": 12,
+      "zayifladi": 11
      }
     },
     {
@@ -245,14 +249,54 @@
      "onlemler": [
       "Y04",
       "Y05",
-      "Y07",
-      "Y10",
+      "Y09",
+      "K01",
       "K02",
       "K04"
      ],
      "efor_saat": 14.0,
-     "yol_riski": 108.00578064,
-     "zafiyet_riski": 123.94239999999999,
+     "yol_riski": 71.64395064,
+     "zafiyet_riski": 131.1874,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 12,
+      "zayifladi": 11
+     }
+    },
+    {
+     "butce": 15,
+     "onlemler": [
+      "Y04",
+      "Y05",
+      "Y09",
+      "K01",
+      "K02",
+      "K04",
+      "K05"
+     ],
+     "efor_saat": 15.0,
+     "yol_riski": 70.20402264,
+     "zafiyet_riski": 129.1966,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 12,
+      "zayifladi": 11
+     }
+    },
+    {
+     "butce": 16,
+     "onlemler": [
+      "Y02",
+      "Y04",
+      "Y09",
+      "K01",
+      "K02",
+      "K04",
+      "K05"
+     ],
+     "efor_saat": 16.0,
+     "yol_riski": 69.70380264,
+     "zafiyet_riski": 124.0936,
      "yol_durum": {
       "kesildi": 13,
       "acik": 11,
@@ -260,63 +304,23 @@
      }
     },
     {
-     "butce": 15,
-     "onlemler": [
-      "Y04",
-      "Y06",
-      "Y07",
-      "Y09",
-      "Y10",
-      "K02",
-      "K04"
-     ],
-     "efor_saat": 15.0,
-     "yol_riski": 105.93056064,
-     "zafiyet_riski": 119.5324,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 10,
-      "zayifladi": 13
-     }
-    },
-    {
-     "butce": 16,
+     "butce": 17,
      "onlemler": [
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
+      "Y09",
       "Y10",
-      "K02",
-      "K04"
-     ],
-     "efor_saat": 16.0,
-     "yol_riski": 103.41056063999999,
-     "zafiyet_riski": 119.3434,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 10,
-      "zayifladi": 13
-     }
-    },
-    {
-     "butce": 17,
-     "onlemler": [
-      "Y02",
-      "Y04",
-      "Y06",
-      "Y07",
-      "Y10",
+      "K01",
       "K02",
       "K04"
      ],
      "efor_saat": 17.0,
-     "yol_riski": 101.40905063999998,
-     "zafiyet_riski": 114.2404,
+     "yol_riski": 68.49395064,
+     "zafiyet_riski": 121.67439999999999,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 9,
-      "zayifladi": 14
+      "acik": 10,
+      "zayifladi": 13
      }
     },
     {
@@ -324,20 +328,20 @@
      "onlemler": [
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
       "Y09",
       "Y10",
+      "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 18.0,
-     "yol_riski": 99.63056063999998,
-     "zafiyet_riski": 114.93339999999999,
+     "yol_riski": 67.05402264,
+     "zafiyet_riski": 119.6836,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 9,
-      "zayifladi": 14
+      "acik": 10,
+      "zayifladi": 13
      }
     },
     {
@@ -345,41 +349,42 @@
      "onlemler": [
       "Y02",
       "Y04",
-      "Y06",
-      "Y07",
+      "Y05",
       "Y09",
-      "Y10",
+      "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 19.0,
-     "yol_riski": 97.62905063999997,
-     "zafiyet_riski": 109.8304,
+     "yol_riski": 65.92380264,
+     "zafiyet_riski": 119.4946,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 8,
-      "zayifladi": 15
+      "acik": 10,
+      "zayifladi": 13
      }
     },
     {
      "butce": 20,
      "onlemler": [
-      "Y02",
+      "Y03",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
+      "Y09",
       "Y10",
+      "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 20.0,
-     "yol_riski": 95.10905063999998,
-     "zafiyet_riski": 109.6414,
+     "yol_riski": 65.39107464,
+     "zafiyet_riski": 110.4856,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 8,
-      "zayifladi": 15
+      "acik": 9,
+      "zayifladi": 14
      }
     },
     {
@@ -388,16 +393,15 @@
       "Y02",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
+      "Y09",
       "Y10",
+      "K01",
       "K02",
-      "K04",
-      "K05"
+      "K04"
      ],
      "efor_saat": 21.0,
-     "yol_riski": 93.66912263999997,
-     "zafiyet_riski": 107.6506,
+     "yol_riski": 64.21373064,
+     "zafiyet_riski": 111.9724,
      "yol_durum": {
       "kesildi": 13,
       "acik": 8,
@@ -410,170 +414,138 @@
       "Y02",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
       "Y09",
       "Y10",
+      "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 22.0,
-     "yol_riski": 91.32905063999998,
-     "zafiyet_riski": 105.2314,
+     "yol_riski": 62.77380263999999,
+     "zafiyet_riski": 109.9816,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 7,
-      "zayifladi": 16
+      "acik": 8,
+      "zayifladi": 15
      }
     },
     {
      "butce": 23,
      "onlemler": [
-      "Y02",
+      "Y01",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
       "Y09",
-      "Y10",
+      "K01",
       "K02",
       "K04",
       "K05"
      ],
      "efor_saat": 23.0,
-     "yol_riski": 89.88912263999997,
-     "zafiyet_riski": 103.2406,
+     "yol_riski": 61.80360263999999,
+     "zafiyet_riski": 118.4236,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 7,
-      "zayifladi": 16
+      "zayifladi": 13,
+      "acik": 10
      }
     },
     {
      "butce": 24,
      "onlemler": [
       "Y02",
+      "Y03",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
-      "Y10",
-      "K01",
-      "K02",
-      "K04"
-     ],
-     "efor_saat": 24.0,
-     "yol_riski": 87.75669863999998,
-     "zafiyet_riski": 102.3334,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 6,
-      "zayifladi": 17
-     }
-    },
-    {
-     "butce": 25,
-     "onlemler": [
-      "Y02",
-      "Y04",
-      "Y05",
-      "Y06",
-      "Y07",
+      "Y09",
       "Y10",
       "K01",
       "K02",
       "K04",
       "K05"
      ],
-     "efor_saat": 25.0,
-     "yol_riski": 86.31677063999997,
-     "zafiyet_riski": 100.3426,
+     "efor_saat": 24.0,
+     "yol_riski": 61.11085463999999,
+     "zafiyet_riski": 100.78359999999999,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 6,
-      "zayifladi": 17
+      "acik": 7,
+      "zayifladi": 16
      }
     },
     {
-     "butce": 26,
+     "butce": 25,
      "onlemler": [
-      "Y02",
+      "Y01",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
       "Y09",
       "Y10",
       "K01",
       "K02",
       "K04"
      ],
-     "efor_saat": 26.0,
-     "yol_riski": 83.97669864,
-     "zafiyet_riski": 97.9234,
+     "efor_saat": 25.0,
+     "yol_riski": 60.09353063999999,
+     "zafiyet_riski": 110.9014,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 5,
-      "zayifladi": 18
+      "zayifladi": 15,
+      "acik": 8
+     }
+    },
+    {
+     "butce": 26,
+     "onlemler": [
+      "Y01",
+      "Y04",
+      "Y05",
+      "Y09",
+      "Y10",
+      "K01",
+      "K02",
+      "K04",
+      "K05"
+     ],
+     "efor_saat": 26.0,
+     "yol_riski": 58.65360263999998,
+     "zafiyet_riski": 108.9106,
+     "yol_durum": {
+      "kesildi": 13,
+      "zayifladi": 15,
+      "acik": 8
      }
     },
     {
      "butce": 27,
      "onlemler": [
+      "Y01",
       "Y02",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
       "Y09",
-      "Y10",
       "K01",
       "K02",
       "K04",
       "K05"
      ],
      "efor_saat": 27.0,
-     "yol_riski": 82.53677063999999,
-     "zafiyet_riski": 95.9326,
+     "yol_riski": 57.52338263999999,
+     "zafiyet_riski": 108.7216,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 5,
-      "zayifladi": 18
+      "zayifladi": 15,
+      "acik": 8
      }
     },
     {
      "butce": 28,
      "onlemler": [
-      "Y02",
+      "Y01",
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
-      "Y09",
-      "Y10",
-      "K01",
-      "K02",
-      "K04"
-     ],
-     "efor_saat": 28.0,
-     "yol_riski": 80.84484264,
-     "zafiyet_riski": 88.7254,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 4,
-      "zayifladi": 19
-     }
-    },
-    {
-     "butce": 29,
-     "onlemler": [
-      "Y02",
-      "Y03",
-      "Y04",
-      "Y05",
-      "Y06",
-      "Y07",
       "Y09",
       "Y10",
       "K01",
@@ -581,24 +553,44 @@
       "K04",
       "K05"
      ],
-     "efor_saat": 29.0,
-     "yol_riski": 79.40491463999999,
-     "zafiyet_riski": 86.7346,
+     "efor_saat": 28.0,
+     "yol_riski": 56.99065463999998,
+     "zafiyet_riski": 99.7126,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 4,
-      "zayifladi": 19
+      "zayifladi": 16,
+      "acik": 7
+     }
+    },
+    {
+     "butce": 29,
+     "onlemler": [
+      "Y01",
+      "Y02",
+      "Y04",
+      "Y05",
+      "Y09",
+      "Y10",
+      "K01",
+      "K02",
+      "K04"
+     ],
+     "efor_saat": 29.0,
+     "yol_riski": 55.81331063999999,
+     "zafiyet_riski": 101.1994,
+     "yol_durum": {
+      "kesildi": 13,
+      "zayifladi": 17,
+      "acik": 6
      }
     },
     {
      "butce": 30,
      "onlemler": [
+      "Y01",
       "Y02",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
-      "Y08",
       "Y09",
       "Y10",
       "K01",
@@ -607,24 +599,22 @@
       "K05"
      ],
      "efor_saat": 30.0,
-     "yol_riski": 78.75677064,
-     "zafiyet_riski": 91.0186,
+     "yol_riski": 54.37338263999998,
+     "zafiyet_riski": 99.2086,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 4,
-      "zayifladi": 19
+      "zayifladi": 17,
+      "acik": 6
      }
     },
     {
      "butce": 31,
      "onlemler": [
+      "Y01",
       "Y02",
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
-      "Y08",
       "Y09",
       "Y10",
       "K01",
@@ -632,24 +622,22 @@
       "K04"
      ],
      "efor_saat": 31.0,
-     "yol_riski": 77.06484264,
-     "zafiyet_riski": 83.8114,
+     "yol_riski": 54.15036263999999,
+     "zafiyet_riski": 92.0014,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 3,
-      "zayifladi": 20
+      "zayifladi": 18,
+      "acik": 5
      }
     },
     {
      "butce": 32,
      "onlemler": [
+      "Y01",
       "Y02",
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
-      "Y08",
       "Y09",
       "Y10",
       "K01",
@@ -658,24 +646,22 @@
       "K05"
      ],
      "efor_saat": 32.0,
-     "yol_riski": 75.62491464,
-     "zafiyet_riski": 81.8206,
+     "yol_riski": 52.710434639999995,
+     "zafiyet_riski": 90.0106,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 3,
-      "zayifladi": 20
+      "zayifladi": 18,
+      "acik": 5
      }
     },
     {
      "butce": 33,
      "onlemler": [
+      "Y01",
       "Y02",
-      "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
-      "Y08",
       "Y09",
       "Y10",
       "K01",
@@ -683,13 +669,13 @@
       "K04",
       "K05"
      ],
-     "efor_saat": 32.0,
-     "yol_riski": 75.62491464,
-     "zafiyet_riski": 81.8206,
+     "efor_saat": 33.0,
+     "yol_riski": 51.85338263999998,
+     "zafiyet_riski": 89.7586,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 3,
-      "zayifladi": 20
+      "zayifladi": 19,
+      "acik": 4
      }
     },
     {
@@ -697,9 +683,9 @@
      "onlemler": [
       "Y01",
       "Y02",
+      "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y09",
       "Y10",
@@ -708,8 +694,8 @@
       "K04"
      ],
      "efor_saat": 34.0,
-     "yol_riski": 75.57627864,
-     "zafiyet_riski": 87.1504,
+     "yol_riski": 51.63036263999999,
+     "zafiyet_riski": 82.5514,
      "yol_durum": {
       "kesildi": 13,
       "zayifladi": 20,
@@ -721,9 +707,9 @@
      "onlemler": [
       "Y01",
       "Y02",
+      "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y09",
       "Y10",
@@ -733,8 +719,8 @@
       "K05"
      ],
      "efor_saat": 35.0,
-     "yol_riski": 74.13635063999999,
-     "zafiyet_riski": 85.1596,
+     "yol_riski": 50.19043463999999,
+     "zafiyet_riski": 80.5606,
      "yol_durum": {
       "kesildi": 13,
       "zayifladi": 20,
@@ -746,24 +732,24 @@
      "onlemler": [
       "Y01",
       "Y02",
-      "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
+      "Y08",
       "Y09",
       "Y10",
       "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 36.0,
-     "yol_riski": 72.44442264,
-     "zafiyet_riski": 77.9524,
+     "yol_riski": 49.58538263999998,
+     "zafiyet_riski": 84.8446,
      "yol_durum": {
       "kesildi": 13,
-      "zayifladi": 21,
-      "acik": 2
+      "zayifladi": 20,
+      "acik": 3
      }
     },
     {
@@ -774,18 +760,17 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
+      "Y08",
       "Y09",
       "Y10",
       "K01",
       "K02",
-      "K04",
-      "K05"
+      "K04"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 71.00449463999999,
-     "zafiyet_riski": 75.9616,
+     "yol_riski": 49.362362639999986,
+     "zafiyet_riski": 77.6374,
      "yol_durum": {
       "kesildi": 13,
       "zayifladi": 21,
@@ -797,9 +782,9 @@
      "onlemler": [
       "Y01",
       "Y02",
+      "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
@@ -810,8 +795,8 @@
       "K05"
      ],
      "efor_saat": 38.0,
-     "yol_riski": 70.35635063999999,
-     "zafiyet_riski": 80.2456,
+     "yol_riski": 47.92243463999999,
+     "zafiyet_riski": 75.6466,
      "yol_durum": {
       "kesildi": 13,
       "zayifladi": 21,
@@ -826,22 +811,22 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
       "Y10",
       "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
-     "efor_saat": 39.0,
-     "yol_riski": 68.66442264,
-     "zafiyet_riski": 73.0384,
+     "efor_saat": 38.0,
+     "yol_riski": 47.92243463999999,
+     "zafiyet_riski": 75.6466,
      "yol_durum": {
       "kesildi": 13,
-      "zayifladi": 22,
-      "acik": 1
+      "zayifladi": 21,
+      "acik": 2
      }
     },
     {
@@ -863,7 +848,7 @@
       "K05"
      ],
      "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
+     "yol_riski": 47.463164639999995,
      "zafiyet_riski": 71.0476,
      "yol_durum": {
       "kesildi": 13,
@@ -890,7 +875,7 @@
       "K05"
      ],
      "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
+     "yol_riski": 47.463164639999995,
      "zafiyet_riski": 71.0476,
      "yol_durum": {
       "kesildi": 13,
@@ -917,7 +902,7 @@
       "K05"
      ],
      "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
+     "yol_riski": 47.463164639999995,
      "zafiyet_riski": 71.0476,
      "yol_durum": {
       "kesildi": 13,
@@ -933,23 +918,22 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
-      "Y08",
       "Y09",
       "Y10",
       "K01",
       "K02",
+      "K03",
       "K04",
       "K05"
      ],
-     "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
-     "zafiyet_riski": 71.0476,
+     "efor_saat": 43.0,
+     "yol_riski": 47.31057863999999,
+     "zafiyet_riski": 75.6466,
      "yol_durum": {
       "kesildi": 13,
-      "zayifladi": 22,
-      "acik": 1
+      "zayifladi": 21,
+      "acik": 2
      }
     },
     {
@@ -957,26 +941,25 @@
      "onlemler": [
       "Y01",
       "Y02",
-      "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
       "Y10",
       "K01",
       "K02",
+      "K03",
       "K04",
       "K05"
      ],
-     "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
-     "zafiyet_riski": 71.0476,
+     "efor_saat": 44.0,
+     "yol_riski": 46.70552663999999,
+     "zafiyet_riski": 79.9306,
      "yol_durum": {
       "kesildi": 13,
-      "zayifladi": 22,
-      "acik": 1
+      "zayifladi": 21,
+      "acik": 2
      }
     },
     {
@@ -987,19 +970,18 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
       "Y10",
       "K01",
       "K02",
-      "K04",
-      "K05"
+      "K03",
+      "K04"
      ],
-     "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
-     "zafiyet_riski": 71.0476,
+     "efor_saat": 45.0,
+     "yol_riski": 46.48250663999998,
+     "zafiyet_riski": 72.7234,
      "yol_durum": {
       "kesildi": 13,
       "zayifladi": 22,
@@ -1014,19 +996,19 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
       "Y10",
       "K01",
       "K02",
+      "K03",
       "K04",
       "K05"
      ],
-     "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
-     "zafiyet_riski": 71.0476,
+     "efor_saat": 46.0,
+     "yol_riski": 45.04257863999999,
+     "zafiyet_riski": 70.7326,
      "yol_durum": {
       "kesildi": 13,
       "zayifladi": 22,
@@ -1041,7 +1023,6 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
@@ -1049,14 +1030,16 @@
       "K01",
       "K02",
       "K03",
-      "K04"
+      "K04",
+      "K05"
      ],
-     "efor_saat": 47.0,
-     "yol_riski": 65.78456664000001,
-     "zafiyet_riski": 68.1244,
+     "efor_saat": 46.0,
+     "yol_riski": 45.04257863999999,
+     "zafiyet_riski": 70.7326,
      "yol_durum": {
       "kesildi": 13,
-      "zayifladi": 23
+      "zayifladi": 22,
+      "acik": 1
      }
     },
     {
@@ -1079,7 +1062,7 @@
       "K05"
      ],
      "efor_saat": 48.0,
-     "yol_riski": 64.34463864,
+     "yol_riski": 44.58330863999999,
      "zafiyet_riski": 66.1336,
      "yol_durum": {
       "kesildi": 13,
@@ -1092,7 +1075,7 @@
      "butce": 0,
      "onlemler": [],
      "efor_saat": 0.0,
-     "yol_riski": 154.84796399999996,
+     "yol_riski": 101.438964,
      "zafiyet_riski": 163.32999999999998,
      "yol_durum": {
       "kesildi": 13,
@@ -1106,7 +1089,7 @@
       "K02"
      ],
      "efor_saat": 1.0,
-     "yol_riski": 148.54796399999998,
+     "yol_riski": 95.138964,
      "zafiyet_riski": 158.605,
      "yol_durum": {
       "kesildi": 13,
@@ -1121,7 +1104,7 @@
       "K05"
      ],
      "efor_saat": 2.0,
-     "yol_riski": 147.10803599999997,
+     "yol_riski": 93.699036,
      "zafiyet_riski": 156.61419999999998,
      "yol_durum": {
       "kesildi": 13,
@@ -1133,11 +1116,11 @@
      "butce": 3,
      "onlemler": [
       "K02",
-      "Y04"
+      "K04"
      ],
      "efor_saat": 3.0,
-     "yol_riski": 142.24796399999997,
-     "zafiyet_riski": 153.691,
+     "yol_riski": 89.87678063999999,
+     "zafiyet_riski": 152.4184,
      "yol_durum": {
       "kesildi": 13,
       "acik": 17,
@@ -1148,27 +1131,28 @@
      "butce": 4,
      "onlemler": [
       "K02",
-      "Y10"
+      "K04",
+      "K05"
      ],
      "efor_saat": 4.0,
-     "yol_riski": 135.94796399999998,
-     "zafiyet_riski": 149.09199999999998,
+     "yol_riski": 88.43685264,
+     "zafiyet_riski": 150.42759999999998,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 16,
-      "zayifladi": 7
+      "acik": 17,
+      "zayifladi": 6
      }
     },
     {
      "butce": 5,
      "onlemler": [
       "K02",
-      "Y10",
-      "K05"
+      "K04",
+      "Y04"
      ],
      "efor_saat": 5.0,
-     "yol_riski": 134.50803599999998,
-     "zafiyet_riski": 147.1012,
+     "yol_riski": 86.09678063999999,
+     "zafiyet_riski": 147.5044,
      "yol_durum": {
       "kesildi": 13,
       "acik": 16,
@@ -1179,12 +1163,30 @@
      "butce": 6,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y04"
+      "K04",
+      "Y04",
+      "K05"
      ],
      "efor_saat": 6.0,
-     "yol_riski": 129.647964,
-     "zafiyet_riski": 144.178,
+     "yol_riski": 84.65685264,
+     "zafiyet_riski": 145.5136,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 16,
+      "zayifladi": 7
+     }
+    },
+    {
+     "butce": 7,
+     "onlemler": [
+      "K02",
+      "K04",
+      "Y04",
+      "Y09"
+     ],
+     "efor_saat": 7.0,
+     "yol_riski": 82.31678064,
+     "zafiyet_riski": 143.0944,
      "yol_durum": {
       "kesildi": 13,
       "acik": 15,
@@ -1192,67 +1194,72 @@
      }
     },
     {
-     "butce": 7,
-     "onlemler": [
-      "K02",
-      "Y10",
-      "Y07"
-     ],
-     "efor_saat": 7.0,
-     "yol_riski": 125.86796399999999,
-     "zafiyet_riski": 139.642,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 14,
-      "zayifladi": 9
-     }
-    },
-    {
      "butce": 8,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
+      "K04",
+      "Y04",
+      "Y09",
       "K05"
      ],
      "efor_saat": 8.0,
-     "yol_riski": 124.42803599999998,
-     "zafiyet_riski": 137.6512,
+     "yol_riski": 80.87685264000001,
+     "zafiyet_riski": 141.1036,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 14,
-      "zayifladi": 9
+      "acik": 15,
+      "zayifladi": 8
      }
     },
     {
      "butce": 9,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04"
+      "K04",
+      "Y04",
+      "Y09",
+      "K05"
      ],
-     "efor_saat": 9.0,
-     "yol_riski": 119.56796399999998,
-     "zafiyet_riski": 134.728,
+     "efor_saat": 8.0,
+     "yol_riski": 80.87685264000001,
+     "zafiyet_riski": 141.1036,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 13,
-      "zayifladi": 10
+      "acik": 15,
+      "zayifladi": 8
      }
     },
     {
      "butce": 10,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
+      "K04",
       "Y04",
-      "K05"
+      "Y09",
+      "K05",
+      "Y03"
      ],
      "efor_saat": 10.0,
-     "yol_riski": 118.12803599999997,
-     "zafiyet_riski": 132.7372,
+     "yol_riski": 79.21390464,
+     "zafiyet_riski": 131.9056,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 14,
+      "zayifladi": 9
+     }
+    },
+    {
+     "butce": 11,
+     "onlemler": [
+      "K02",
+      "K04",
+      "Y04",
+      "Y09",
+      "K01"
+     ],
+     "efor_saat": 11.0,
+     "yol_riski": 75.42395064,
+     "zafiyet_riski": 135.7864,
      "yol_durum": {
       "kesildi": 13,
       "acik": 13,
@@ -1260,75 +1267,118 @@
      }
     },
     {
-     "butce": 11,
-     "onlemler": [
-      "K02",
-      "Y10",
-      "Y07",
-      "Y04",
-      "K04"
-     ],
-     "efor_saat": 11.0,
-     "yol_riski": 114.30578063999998,
-     "zafiyet_riski": 128.5414,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 12,
-      "zayifladi": 11
-     }
-    },
-    {
      "butce": 12,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
+      "Y04",
+      "Y09",
+      "K01",
       "K05"
      ],
      "efor_saat": 12.0,
-     "yol_riski": 112.86585263999997,
-     "zafiyet_riski": 126.5506,
+     "yol_riski": 73.98402264,
+     "zafiyet_riski": 133.7956,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 12,
-      "zayifladi": 11
+      "acik": 13,
+      "zayifladi": 10
      }
     },
     {
      "butce": 13,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06"
+      "Y04",
+      "Y09",
+      "K01",
+      "K05"
      ],
-     "efor_saat": 13.0,
-     "yol_riski": 109.71056064,
-     "zafiyet_riski": 123.94239999999999,
+     "efor_saat": 12.0,
+     "yol_riski": 73.98402264,
+     "zafiyet_riski": 133.7956,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 11,
-      "zayifladi": 12
+      "acik": 13,
+      "zayifladi": 10
      }
     },
     {
      "butce": 14,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "K05"
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
+      "Y03"
      ],
      "efor_saat": 14.0,
-     "yol_riski": 108.27063263999999,
-     "zafiyet_riski": 121.9516,
+     "yol_riski": 72.32107463999999,
+     "zafiyet_riski": 124.5976,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 12,
+      "zayifladi": 11
+     }
+    },
+    {
+     "butce": 15,
+     "onlemler": [
+      "K02",
+      "K04",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
+      "Y05"
+     ],
+     "efor_saat": 15.0,
+     "yol_riski": 70.20402264,
+     "zafiyet_riski": 129.1966,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 12,
+      "zayifladi": 11
+     }
+    },
+    {
+     "butce": 16,
+     "onlemler": [
+      "K02",
+      "K04",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
+      "Y05"
+     ],
+     "efor_saat": 15.0,
+     "yol_riski": 70.20402264,
+     "zafiyet_riski": 129.1966,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 12,
+      "zayifladi": 11
+     }
+    },
+    {
+     "butce": 17,
+     "onlemler": [
+      "K02",
+      "K04",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
+      "Y05",
+      "Y03"
+     ],
+     "efor_saat": 17.0,
+     "yol_riski": 68.54107463999999,
+     "zafiyet_riski": 119.9986,
      "yol_durum": {
       "kesildi": 13,
       "acik": 11,
@@ -1336,103 +1386,84 @@
      }
     },
     {
-     "butce": 15,
-     "onlemler": [
-      "K02",
-      "Y10",
-      "Y07",
-      "Y04",
-      "K04",
-      "Y06",
-      "Y09"
-     ],
-     "efor_saat": 15.0,
-     "yol_riski": 105.93056064,
-     "zafiyet_riski": 119.5324,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 10,
-      "zayifladi": 13
-     }
-    },
-    {
-     "butce": 16,
-     "onlemler": [
-      "K02",
-      "Y10",
-      "Y07",
-      "Y04",
-      "K04",
-      "Y06",
-      "Y05"
-     ],
-     "efor_saat": 16.0,
-     "yol_riski": 103.41056063999999,
-     "zafiyet_riski": 119.3434,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 10,
-      "zayifladi": 13
-     }
-    },
-    {
-     "butce": 17,
-     "onlemler": [
-      "K02",
-      "Y10",
-      "Y07",
-      "Y04",
-      "K04",
-      "Y06",
-      "Y05",
-      "K05"
-     ],
-     "efor_saat": 17.0,
-     "yol_riski": 101.97063263999998,
-     "zafiyet_riski": 117.3526,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 10,
-      "zayifladi": 13
-     }
-    },
-    {
      "butce": 18,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
       "Y05",
-      "Y09"
+      "Y10"
      ],
      "efor_saat": 18.0,
-     "yol_riski": 99.63056063999998,
-     "zafiyet_riski": 114.93339999999999,
+     "yol_riski": 67.05402264,
+     "zafiyet_riski": 119.6836,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 9,
-      "zayifladi": 14
+      "acik": 10,
+      "zayifladi": 13
      }
     },
     {
      "butce": 19,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
+      "Y04",
       "Y09",
-      "K05"
+      "K01",
+      "K05",
+      "Y05",
+      "Y02"
      ],
      "efor_saat": 19.0,
-     "yol_riski": 98.19063263999998,
-     "zafiyet_riski": 112.9426,
+     "yol_riski": 65.92380264,
+     "zafiyet_riski": 119.4946,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 10,
+      "zayifladi": 13
+     }
+    },
+    {
+     "butce": 20,
+     "onlemler": [
+      "K02",
+      "K04",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
+      "Y05",
+      "Y02"
+     ],
+     "efor_saat": 19.0,
+     "yol_riski": 65.92380264,
+     "zafiyet_riski": 119.4946,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 10,
+      "zayifladi": 13
+     }
+    },
+    {
+     "butce": 21,
+     "onlemler": [
+      "K02",
+      "K04",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
+      "Y05",
+      "Y02",
+      "Y03"
+     ],
+     "efor_saat": 21.0,
+     "yol_riski": 64.26085464,
+     "zafiyet_riski": 110.2966,
      "yol_durum": {
       "kesildi": 13,
       "acik": 9,
@@ -1440,87 +1471,66 @@
      }
     },
     {
-     "butce": 20,
-     "onlemler": [
-      "K02",
-      "Y10",
-      "Y07",
-      "Y04",
-      "K04",
-      "Y06",
-      "Y05",
-      "Y02"
-     ],
-     "efor_saat": 20.0,
-     "yol_riski": 95.10905063999998,
-     "zafiyet_riski": 109.6414,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 8,
-      "zayifladi": 15
-     }
-    },
-    {
-     "butce": 21,
-     "onlemler": [
-      "K02",
-      "Y10",
-      "Y07",
-      "Y04",
-      "K04",
-      "Y06",
-      "Y05",
-      "Y02",
-      "K05"
-     ],
-     "efor_saat": 21.0,
-     "yol_riski": 93.66912263999997,
-     "zafiyet_riski": 107.6506,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 8,
-      "zayifladi": 15
-     }
-    },
-    {
      "butce": 22,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
       "Y05",
       "Y02",
-      "Y09"
+      "Y10"
      ],
      "efor_saat": 22.0,
-     "yol_riski": 91.32905063999998,
-     "zafiyet_riski": 105.2314,
+     "yol_riski": 62.77380263999999,
+     "zafiyet_riski": 109.9816,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 7,
-      "zayifladi": 16
+      "acik": 8,
+      "zayifladi": 15
      }
     },
     {
      "butce": 23,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
       "Y05",
       "Y02",
-      "Y09",
-      "K05"
+      "Y10"
      ],
-     "efor_saat": 23.0,
-     "yol_riski": 89.88912263999997,
-     "zafiyet_riski": 103.2406,
+     "efor_saat": 22.0,
+     "yol_riski": 62.77380263999999,
+     "zafiyet_riski": 109.9816,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 8,
+      "zayifladi": 15
+     }
+    },
+    {
+     "butce": 24,
+     "onlemler": [
+      "K02",
+      "K04",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
+      "Y05",
+      "Y02",
+      "Y10",
+      "Y03"
+     ],
+     "efor_saat": 24.0,
+     "yol_riski": 61.11085463999999,
+     "zafiyet_riski": 100.78359999999999,
      "yol_durum": {
       "kesildi": 13,
       "acik": 7,
@@ -1528,46 +1538,22 @@
      }
     },
     {
-     "butce": 24,
-     "onlemler": [
-      "K02",
-      "Y10",
-      "Y07",
-      "Y04",
-      "K04",
-      "Y06",
-      "Y05",
-      "Y02",
-      "Y09",
-      "Y03"
-     ],
-     "efor_saat": 24.0,
-     "yol_riski": 88.19719463999998,
-     "zafiyet_riski": 96.0334,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 6,
-      "zayifladi": 17
-     }
-    },
-    {
      "butce": 25,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
       "Y05",
       "Y02",
-      "Y09",
-      "Y03",
-      "K05"
+      "Y10",
+      "Y07"
      ],
      "efor_saat": 25.0,
-     "yol_riski": 86.75726663999997,
-     "zafiyet_riski": 94.0426,
+     "yol_riski": 60.25380263999999,
+     "zafiyet_riski": 100.5316,
      "yol_durum": {
       "kesildi": 13,
       "acik": 6,
@@ -1578,376 +1564,358 @@
      "butce": 26,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
       "Y05",
       "Y02",
-      "Y09",
-      "K01"
+      "Y10",
+      "Y07"
      ],
-     "efor_saat": 26.0,
-     "yol_riski": 83.97669864,
-     "zafiyet_riski": 97.9234,
+     "efor_saat": 25.0,
+     "yol_riski": 60.25380263999999,
+     "zafiyet_riski": 100.5316,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 5,
-      "zayifladi": 18
+      "acik": 6,
+      "zayifladi": 17
      }
     },
     {
      "butce": 27,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "K05"
+      "K05",
+      "Y05",
+      "Y02",
+      "Y01"
      ],
      "efor_saat": 27.0,
-     "yol_riski": 82.53677063999999,
-     "zafiyet_riski": 95.9326,
+     "yol_riski": 57.52338263999999,
+     "zafiyet_riski": 108.7216,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 5,
-      "zayifladi": 18
+      "zayifladi": 15,
+      "acik": 8
      }
     },
     {
      "butce": 28,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03"
+      "K05",
+      "Y05",
+      "Y02",
+      "Y01"
      ],
-     "efor_saat": 28.0,
-     "yol_riski": 80.84484264,
-     "zafiyet_riski": 88.7254,
+     "efor_saat": 27.0,
+     "yol_riski": 57.52338263999999,
+     "zafiyet_riski": 108.7216,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 4,
-      "zayifladi": 19
+      "zayifladi": 15,
+      "acik": 8
      }
     },
     {
      "butce": 29,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
-      "K05"
+      "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y03"
      ],
      "efor_saat": 29.0,
-     "yol_riski": 79.40491463999999,
-     "zafiyet_riski": 86.7346,
+     "yol_riski": 55.86043464,
+     "zafiyet_riski": 99.5236,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 4,
-      "zayifladi": 19
+      "zayifladi": 16,
+      "acik": 7
      }
     },
     {
      "butce": 30,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
-      "K05"
+      "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10"
      ],
-     "efor_saat": 29.0,
-     "yol_riski": 79.40491463999999,
-     "zafiyet_riski": 86.7346,
+     "efor_saat": 30.0,
+     "yol_riski": 54.37338263999998,
+     "zafiyet_riski": 99.2086,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 4,
-      "zayifladi": 19
+      "zayifladi": 17,
+      "acik": 6
      }
     },
     {
      "butce": 31,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
-      "K05"
+      "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10"
      ],
-     "efor_saat": 29.0,
-     "yol_riski": 79.40491463999999,
-     "zafiyet_riski": 86.7346,
+     "efor_saat": 30.0,
+     "yol_riski": 54.37338263999998,
+     "zafiyet_riski": 99.2086,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 4,
-      "zayifladi": 19
+      "zayifladi": 17,
+      "acik": 6
      }
     },
     {
      "butce": 32,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y03"
      ],
      "efor_saat": 32.0,
-     "yol_riski": 75.62491464,
-     "zafiyet_riski": 81.8206,
+     "yol_riski": 52.710434639999995,
+     "zafiyet_riski": 90.0106,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 3,
-      "zayifladi": 20
+      "zayifladi": 18,
+      "acik": 5
      }
     },
     {
      "butce": 33,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07"
      ],
-     "efor_saat": 32.0,
-     "yol_riski": 75.62491464,
-     "zafiyet_riski": 81.8206,
+     "efor_saat": 33.0,
+     "yol_riski": 51.85338263999998,
+     "zafiyet_riski": 89.7586,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 3,
-      "zayifladi": 20
+      "zayifladi": 19,
+      "acik": 4
      }
     },
     {
      "butce": 34,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07"
      ],
-     "efor_saat": 32.0,
-     "yol_riski": 75.62491464,
-     "zafiyet_riski": 81.8206,
+     "efor_saat": 33.0,
+     "yol_riski": 51.85338263999998,
+     "zafiyet_riski": 89.7586,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 3,
-      "zayifladi": 20
+      "zayifladi": 19,
+      "acik": 4
      }
     },
     {
      "butce": 35,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03"
      ],
-     "efor_saat": 32.0,
-     "yol_riski": 75.62491464,
-     "zafiyet_riski": 81.8206,
+     "efor_saat": 35.0,
+     "yol_riski": 50.19043463999999,
+     "zafiyet_riski": 80.5606,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 3,
-      "zayifladi": 20
+      "zayifladi": 20,
+      "acik": 3
      }
     },
     {
      "butce": 36,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03"
      ],
-     "efor_saat": 32.0,
-     "yol_riski": 75.62491464,
-     "zafiyet_riski": 81.8206,
+     "efor_saat": 35.0,
+     "yol_riski": 50.19043463999999,
+     "zafiyet_riski": 80.5606,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 3,
-      "zayifladi": 20
+      "zayifladi": 20,
+      "acik": 3
      }
     },
     {
      "butce": 37,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03",
+      "Y06"
      ],
-     "efor_saat": 32.0,
-     "yol_riski": 75.62491464,
-     "zafiyet_riski": 81.8206,
+     "efor_saat": 37.0,
+     "yol_riski": 49.731164639999996,
+     "zafiyet_riski": 75.9616,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 3,
-      "zayifladi": 20
+      "zayifladi": 21,
+      "acik": 2
      }
     },
     {
      "butce": 38,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03",
       "Y08"
      ],
-     "efor_saat": 32.0,
-     "yol_riski": 75.62491464,
-     "zafiyet_riski": 81.8206,
+     "efor_saat": 38.0,
+     "yol_riski": 47.92243463999999,
+     "zafiyet_riski": 75.6466,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 3,
-      "zayifladi": 20
+      "zayifladi": 21,
+      "acik": 2
      }
     },
     {
      "butce": 39,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03",
       "Y08"
      ],
-     "efor_saat": 32.0,
-     "yol_riski": 75.62491464,
-     "zafiyet_riski": 81.8206,
+     "efor_saat": 38.0,
+     "yol_riski": 47.92243463999999,
+     "zafiyet_riski": 75.6466,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 3,
-      "zayifladi": 20
+      "zayifladi": 21,
+      "acik": 2
      }
     },
     {
      "butce": 40,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03",
       "Y08",
-      "Y01"
+      "Y06"
      ],
      "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
+     "yol_riski": 47.463164639999995,
      "zafiyet_riski": 71.0476,
      "yol_durum": {
       "kesildi": 13,
@@ -1959,22 +1927,22 @@
      "butce": 41,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03",
       "Y08",
-      "Y01"
+      "Y06"
      ],
      "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
+     "yol_riski": 47.463164639999995,
      "zafiyet_riski": 71.0476,
      "yol_durum": {
       "kesildi": 13,
@@ -1986,22 +1954,22 @@
      "butce": 42,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03",
       "Y08",
-      "Y01"
+      "Y06"
      ],
      "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
+     "yol_riski": 47.463164639999995,
      "zafiyet_riski": 71.0476,
      "yol_durum": {
       "kesildi": 13,
@@ -2013,22 +1981,22 @@
      "butce": 43,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03",
       "Y08",
-      "Y01"
+      "Y06"
      ],
      "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
+     "yol_riski": 47.463164639999995,
      "zafiyet_riski": 71.0476,
      "yol_durum": {
       "kesildi": 13,
@@ -2040,22 +2008,22 @@
      "butce": 44,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03",
       "Y08",
-      "Y01"
+      "Y06"
      ],
      "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
+     "yol_riski": 47.463164639999995,
      "zafiyet_riski": 71.0476,
      "yol_durum": {
       "kesildi": 13,
@@ -2067,22 +2035,22 @@
      "butce": 45,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03",
       "Y08",
-      "Y01"
+      "Y06"
      ],
      "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
+     "yol_riski": 47.463164639999995,
      "zafiyet_riski": 71.0476,
      "yol_durum": {
       "kesildi": 13,
@@ -2094,23 +2062,23 @@
      "butce": 46,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03",
       "Y08",
-      "Y01"
+      "K03"
      ],
-     "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
-     "zafiyet_riski": 71.0476,
+     "efor_saat": 46.0,
+     "yol_riski": 45.04257863999999,
+     "zafiyet_riski": 70.7326,
      "yol_durum": {
       "kesildi": 13,
       "zayifladi": 22,
@@ -2121,23 +2089,23 @@
      "butce": 47,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y01",
+      "Y10",
+      "Y07",
+      "Y03",
       "Y08",
-      "Y01"
+      "K03"
      ],
-     "efor_saat": 40.0,
-     "yol_riski": 67.22449463999999,
-     "zafiyet_riski": 71.0476,
+     "efor_saat": 46.0,
+     "yol_riski": 45.04257863999999,
+     "zafiyet_riski": 70.7326,
      "yol_durum": {
       "kesildi": 13,
       "zayifladi": 22,
@@ -2148,23 +2116,23 @@
      "butce": 48,
      "onlemler": [
       "K02",
-      "Y10",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08",
+      "Y05",
+      "Y02",
       "Y01",
-      "K03"
+      "Y10",
+      "Y07",
+      "Y03",
+      "Y08",
+      "K03",
+      "Y06"
      ],
      "efor_saat": 48.0,
-     "yol_riski": 64.34463864,
+     "yol_riski": 44.58330863999999,
      "zafiyet_riski": 66.1336,
      "yol_durum": {
       "kesildi": 13,
@@ -2179,7 +2147,7 @@
      "butce": 0,
      "onlemler": [],
      "efor_saat": 0,
-     "yol_riski": 154.84796399999996,
+     "yol_riski": 101.438964,
      "zafiyet_riski": 163.32999999999998,
      "yol_durum": {
       "kesildi": 13,
@@ -2193,7 +2161,7 @@
       "K02"
      ],
      "efor_saat": 1.0,
-     "yol_riski": 148.54796399999998,
+     "yol_riski": 95.138964,
      "zafiyet_riski": 158.605,
      "yol_durum": {
       "kesildi": 13,
@@ -2208,7 +2176,7 @@
       "K05"
      ],
      "efor_saat": 2.0,
-     "yol_riski": 147.10803599999997,
+     "yol_riski": 93.699036,
      "zafiyet_riski": 156.61419999999998,
      "yol_durum": {
       "kesildi": 13,
@@ -2219,12 +2187,12 @@
     {
      "butce": 3,
      "onlemler": [
-      "Y04",
-      "K02"
+      "K02",
+      "K04"
      ],
      "efor_saat": 3.0,
-     "yol_riski": 142.24796399999997,
-     "zafiyet_riski": 153.691,
+     "yol_riski": 89.87678063999999,
+     "zafiyet_riski": 152.4184,
      "yol_durum": {
       "kesildi": 13,
       "acik": 17,
@@ -2234,16 +2202,17 @@
     {
      "butce": 4,
      "onlemler": [
-      "Y07",
-      "K02"
+      "K02",
+      "K04",
+      "K05"
      ],
      "efor_saat": 4.0,
-     "yol_riski": 138.467964,
-     "zafiyet_riski": 149.155,
+     "yol_riski": 88.43685264,
+     "zafiyet_riski": 150.42759999999998,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 16,
-      "zayifladi": 7
+      "acik": 17,
+      "zayifladi": 6
      }
     },
     {
@@ -2254,7 +2223,7 @@
       "K04"
      ],
      "efor_saat": 5.0,
-     "yol_riski": 136.98578064,
+     "yol_riski": 86.09678063999999,
      "zafiyet_riski": 147.5044,
      "yol_durum": {
       "kesildi": 13,
@@ -2266,29 +2235,30 @@
      "butce": 6,
      "onlemler": [
       "Y04",
-      "Y07",
-      "K02"
+      "K02",
+      "K04",
+      "K05"
      ],
      "efor_saat": 6.0,
-     "yol_riski": 132.16796399999998,
-     "zafiyet_riski": 144.24099999999999,
+     "yol_riski": 84.65685264,
+     "zafiyet_riski": 145.5136,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 15,
-      "zayifladi": 8
+      "acik": 16,
+      "zayifladi": 7
      }
     },
     {
      "butce": 7,
      "onlemler": [
       "Y04",
-      "Y07",
+      "Y09",
       "K02",
-      "K05"
+      "K04"
      ],
      "efor_saat": 7.0,
-     "yol_riski": 130.72803599999997,
-     "zafiyet_riski": 142.2502,
+     "yol_riski": 82.31678064,
+     "zafiyet_riski": 143.0944,
      "yol_durum": {
       "kesildi": 13,
       "acik": 15,
@@ -2299,31 +2269,31 @@
      "butce": 8,
      "onlemler": [
       "Y04",
-      "Y07",
+      "Y09",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 8.0,
-     "yol_riski": 126.90578063999997,
-     "zafiyet_riski": 138.0544,
+     "yol_riski": 80.87685264000001,
+     "zafiyet_riski": 141.1036,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 14,
-      "zayifladi": 9
+      "acik": 15,
+      "zayifladi": 8
      }
     },
     {
      "butce": 9,
      "onlemler": [
       "Y04",
-      "Y07",
+      "K01",
       "K02",
-      "K04",
-      "K05"
+      "K04"
      ],
      "efor_saat": 9.0,
-     "yol_riski": 125.46585263999997,
-     "zafiyet_riski": 136.0636,
+     "yol_riski": 79.20395064,
+     "zafiyet_riski": 140.1964,
      "yol_durum": {
       "kesildi": 13,
       "acik": 14,
@@ -2334,32 +2304,32 @@
      "butce": 10,
      "onlemler": [
       "Y04",
-      "Y06",
-      "Y07",
+      "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 10.0,
-     "yol_riski": 122.31056063999999,
-     "zafiyet_riski": 133.4554,
+     "yol_riski": 77.76402264000001,
+     "zafiyet_riski": 138.2056,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 13,
-      "zayifladi": 10
+      "acik": 14,
+      "zayifladi": 9
      }
     },
     {
      "butce": 11,
      "onlemler": [
       "Y04",
-      "Y05",
-      "Y07",
+      "Y09",
+      "K01",
       "K02",
       "K04"
      ],
      "efor_saat": 11.0,
-     "yol_riski": 120.60578063999999,
-     "zafiyet_riski": 133.4554,
+     "yol_riski": 75.42395064,
+     "zafiyet_riski": 135.7864,
      "yol_durum": {
       "kesildi": 13,
       "acik": 13,
@@ -2370,34 +2340,34 @@
      "butce": 12,
      "onlemler": [
       "Y04",
-      "Y06",
-      "Y07",
       "Y09",
+      "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 12.0,
-     "yol_riski": 118.53056063999999,
-     "zafiyet_riski": 129.0454,
+     "yol_riski": 73.98402264,
+     "zafiyet_riski": 133.7956,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 12,
-      "zayifladi": 11
+      "acik": 13,
+      "zayifladi": 10
      }
     },
     {
      "butce": 13,
      "onlemler": [
+      "Y03",
       "Y04",
-      "Y05",
-      "Y06",
-      "Y07",
+      "Y09",
+      "K01",
       "K02",
       "K04"
      ],
      "efor_saat": 13.0,
-     "yol_riski": 116.01056063999998,
-     "zafiyet_riski": 128.8564,
+     "yol_riski": 73.76100263999999,
+     "zafiyet_riski": 126.5884,
      "yol_durum": {
       "kesildi": 13,
       "acik": 12,
@@ -2407,20 +2377,20 @@
     {
      "butce": 14,
      "onlemler": [
-      "Y02",
       "Y04",
-      "Y06",
-      "Y07",
+      "Y05",
+      "Y09",
+      "K01",
       "K02",
       "K04"
      ],
      "efor_saat": 14.0,
-     "yol_riski": 114.00905063999998,
-     "zafiyet_riski": 123.7534,
+     "yol_riski": 71.64395064,
+     "zafiyet_riski": 131.1874,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 11,
-      "zayifladi": 12
+      "acik": 12,
+      "zayifladi": 11
      }
     },
     {
@@ -2428,19 +2398,19 @@
      "onlemler": [
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
       "Y09",
+      "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 15.0,
-     "yol_riski": 112.23056063999998,
-     "zafiyet_riski": 124.4464,
+     "yol_riski": 70.20402264,
+     "zafiyet_riski": 129.1966,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 11,
-      "zayifladi": 12
+      "acik": 12,
+      "zayifladi": 11
      }
     },
     {
@@ -2448,39 +2418,40 @@
      "onlemler": [
       "Y02",
       "Y04",
-      "Y06",
-      "Y07",
       "Y09",
+      "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 16.0,
-     "yol_riski": 110.22905063999998,
-     "zafiyet_riski": 119.3434,
+     "yol_riski": 69.70380264,
+     "zafiyet_riski": 124.0936,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 10,
-      "zayifladi": 13
+      "acik": 11,
+      "zayifladi": 12
      }
     },
     {
      "butce": 17,
      "onlemler": [
-      "Y02",
+      "Y03",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
+      "Y09",
+      "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 17.0,
-     "yol_riski": 107.70905063999999,
-     "zafiyet_riski": 119.1544,
+     "yol_riski": 68.54107463999999,
+     "zafiyet_riski": 119.9986,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 10,
-      "zayifladi": 13
+      "acik": 11,
+      "zayifladi": 12
      }
     },
     {
@@ -2489,15 +2460,14 @@
       "Y02",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
+      "Y09",
+      "K01",
       "K02",
-      "K04",
-      "K05"
+      "K04"
      ],
      "efor_saat": 18.0,
-     "yol_riski": 106.26912263999998,
-     "zafiyet_riski": 117.1636,
+     "yol_riski": 67.36373064,
+     "zafiyet_riski": 121.4854,
      "yol_durum": {
       "kesildi": 13,
       "acik": 10,
@@ -2510,37 +2480,36 @@
       "Y02",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
       "Y09",
+      "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 19.0,
-     "yol_riski": 103.92905063999999,
-     "zafiyet_riski": 114.7444,
+     "yol_riski": 65.92380264,
+     "zafiyet_riski": 119.4946,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 9,
-      "zayifladi": 14
+      "acik": 10,
+      "zayifladi": 13
      }
     },
     {
      "butce": 20,
      "onlemler": [
       "Y02",
+      "Y03",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
       "Y09",
+      "K01",
       "K02",
-      "K04",
-      "K05"
+      "K04"
      ],
      "efor_saat": 20.0,
-     "yol_riski": 102.48912263999998,
-     "zafiyet_riski": 112.75359999999999,
+     "yol_riski": 65.70078263999999,
+     "zafiyet_riski": 112.2874,
      "yol_durum": {
       "kesildi": 13,
       "acik": 9,
@@ -2551,21 +2520,22 @@
      "butce": 21,
      "onlemler": [
       "Y02",
+      "Y03",
       "Y04",
       "Y05",
-      "Y06",
-      "Y07",
+      "Y09",
       "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 21.0,
-     "yol_riski": 100.35669863999999,
-     "zafiyet_riski": 111.8464,
+     "yol_riski": 64.26085464,
+     "zafiyet_riski": 110.2966,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 8,
-      "zayifladi": 15
+      "acik": 9,
+      "zayifladi": 14
      }
     },
     {
@@ -2574,16 +2544,16 @@
       "Y02",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
+      "Y09",
       "K01",
       "K02",
       "K04",
       "K05"
      ],
      "efor_saat": 22.0,
-     "yol_riski": 98.91677063999998,
-     "zafiyet_riski": 109.8556,
+     "yol_riski": 63.403802639999995,
+     "zafiyet_riski": 110.0446,
      "yol_durum": {
       "kesildi": 13,
       "acik": 8,
@@ -2594,9 +2564,9 @@
      "butce": 23,
      "onlemler": [
       "Y02",
+      "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y09",
       "K01",
@@ -2604,8 +2574,8 @@
       "K04"
      ],
      "efor_saat": 23.0,
-     "yol_riski": 96.57669863999999,
-     "zafiyet_riski": 107.43639999999999,
+     "yol_riski": 63.18078263999999,
+     "zafiyet_riski": 102.8374,
      "yol_durum": {
       "kesildi": 13,
       "acik": 7,
@@ -2616,9 +2586,9 @@
      "butce": 24,
      "onlemler": [
       "Y02",
+      "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y09",
       "K01",
@@ -2627,8 +2597,8 @@
       "K05"
      ],
      "efor_saat": 24.0,
-     "yol_riski": 95.13677063999998,
-     "zafiyet_riski": 105.4456,
+     "yol_riski": 61.740854639999995,
+     "zafiyet_riski": 100.8466,
      "yol_durum": {
       "kesildi": 13,
       "acik": 7,
@@ -2639,23 +2609,23 @@
      "butce": 25,
      "onlemler": [
       "Y02",
-      "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
+      "Y08",
       "Y09",
       "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
      "efor_saat": 25.0,
-     "yol_riski": 93.44484263999999,
-     "zafiyet_riski": 98.2384,
+     "yol_riski": 61.135802639999994,
+     "zafiyet_riski": 105.1306,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 6,
-      "zayifladi": 17
+      "acik": 7,
+      "zayifladi": 16
      }
     },
     {
@@ -2665,17 +2635,16 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
+      "Y08",
       "Y09",
       "K01",
       "K02",
-      "K04",
-      "K05"
+      "K04"
      ],
      "efor_saat": 26.0,
-     "yol_riski": 92.00491463999998,
-     "zafiyet_riski": 96.2476,
+     "yol_riski": 60.91278263999999,
+     "zafiyet_riski": 97.9234,
      "yol_durum": {
       "kesildi": 13,
       "acik": 6,
@@ -2686,9 +2655,9 @@
      "butce": 27,
      "onlemler": [
       "Y02",
+      "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
@@ -2698,8 +2667,8 @@
       "K05"
      ],
      "efor_saat": 27.0,
-     "yol_riski": 91.35677063999998,
-     "zafiyet_riski": 100.5316,
+     "yol_riski": 59.472854639999994,
+     "zafiyet_riski": 95.9326,
      "yol_durum": {
       "kesildi": 13,
       "acik": 6,
@@ -2713,21 +2682,21 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
       "K01",
       "K02",
-      "K04"
+      "K04",
+      "K05"
      ],
-     "efor_saat": 28.0,
-     "yol_riski": 89.66484263999999,
-     "zafiyet_riski": 93.3244,
+     "efor_saat": 27.0,
+     "yol_riski": 59.472854639999994,
+     "zafiyet_riski": 95.9326,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 5,
-      "zayifladi": 18
+      "acik": 6,
+      "zayifladi": 17
      }
     },
     {
@@ -2747,7 +2716,7 @@
       "K05"
      ],
      "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
+     "yol_riski": 59.01358464,
      "zafiyet_riski": 91.3336,
      "yol_durum": {
       "kesildi": 13,
@@ -2772,7 +2741,7 @@
       "K05"
      ],
      "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
+     "yol_riski": 59.01358464,
      "zafiyet_riski": 91.3336,
      "yol_durum": {
       "kesildi": 13,
@@ -2797,7 +2766,7 @@
       "K05"
      ],
      "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
+     "yol_riski": 59.01358464,
      "zafiyet_riski": 91.3336,
      "yol_durum": {
       "kesildi": 13,
@@ -2812,47 +2781,45 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
-      "Y08",
       "Y09",
       "K01",
       "K02",
+      "K03",
       "K04",
       "K05"
      ],
-     "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
-     "zafiyet_riski": 91.3336,
+     "efor_saat": 32.0,
+     "yol_riski": 58.86099863999999,
+     "zafiyet_riski": 95.9326,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 5,
-      "zayifladi": 18
+      "acik": 6,
+      "zayifladi": 17
      }
     },
     {
      "butce": 33,
      "onlemler": [
       "Y02",
-      "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
       "K01",
       "K02",
+      "K03",
       "K04",
       "K05"
      ],
-     "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
-     "zafiyet_riski": 91.3336,
+     "efor_saat": 33.0,
+     "yol_riski": 58.25594663999999,
+     "zafiyet_riski": 100.2166,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 5,
-      "zayifladi": 18
+      "acik": 6,
+      "zayifladi": 17
      }
     },
     {
@@ -2862,18 +2829,17 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
       "K01",
       "K02",
-      "K04",
-      "K05"
+      "K03",
+      "K04"
      ],
-     "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
-     "zafiyet_riski": 91.3336,
+     "efor_saat": 34.0,
+     "yol_riski": 58.03292664,
+     "zafiyet_riski": 93.0094,
      "yol_durum": {
       "kesildi": 13,
       "acik": 5,
@@ -2887,18 +2853,18 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
       "K01",
       "K02",
+      "K03",
       "K04",
       "K05"
      ],
-     "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
-     "zafiyet_riski": 91.3336,
+     "efor_saat": 35.0,
+     "yol_riski": 56.59299863999999,
+     "zafiyet_riski": 91.0186,
      "yol_durum": {
       "kesildi": 13,
       "acik": 5,
@@ -2912,22 +2878,22 @@
       "Y03",
       "Y04",
       "Y05",
-      "Y06",
       "Y07",
       "Y08",
       "Y09",
       "K01",
       "K02",
       "K03",
-      "K04"
+      "K04",
+      "K05"
      ],
-     "efor_saat": 36.0,
-     "yol_riski": 86.78498663999999,
-     "zafiyet_riski": 88.4104,
+     "efor_saat": 35.0,
+     "yol_riski": 56.59299863999999,
+     "zafiyet_riski": 91.0186,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 4,
-      "zayifladi": 19
+      "acik": 5,
+      "zayifladi": 18
      }
     },
     {
@@ -2948,7 +2914,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -2974,7 +2940,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -3000,7 +2966,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -3026,7 +2992,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -3052,7 +3018,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -3078,7 +3044,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -3104,7 +3070,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -3130,7 +3096,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -3156,7 +3122,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -3182,7 +3148,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -3208,7 +3174,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -3234,7 +3200,7 @@
       "K05"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -3248,7 +3214,7 @@
      "butce": 0,
      "onlemler": [],
      "efor_saat": 0.0,
-     "yol_riski": 154.84796399999996,
+     "yol_riski": 101.438964,
      "zafiyet_riski": 163.32999999999998,
      "yol_durum": {
       "kesildi": 13,
@@ -3262,7 +3228,7 @@
       "K02"
      ],
      "efor_saat": 1.0,
-     "yol_riski": 148.54796399999998,
+     "yol_riski": 95.138964,
      "zafiyet_riski": 158.605,
      "yol_durum": {
       "kesildi": 13,
@@ -3277,7 +3243,7 @@
       "K05"
      ],
      "efor_saat": 2.0,
-     "yol_riski": 147.10803599999997,
+     "yol_riski": 93.699036,
      "zafiyet_riski": 156.61419999999998,
      "yol_durum": {
       "kesildi": 13,
@@ -3289,11 +3255,11 @@
      "butce": 3,
      "onlemler": [
       "K02",
-      "Y04"
+      "K04"
      ],
      "efor_saat": 3.0,
-     "yol_riski": 142.24796399999997,
-     "zafiyet_riski": 153.691,
+     "yol_riski": 89.87678063999999,
+     "zafiyet_riski": 152.4184,
      "yol_durum": {
       "kesildi": 13,
       "acik": 17,
@@ -3304,27 +3270,28 @@
      "butce": 4,
      "onlemler": [
       "K02",
-      "Y07"
+      "K04",
+      "K05"
      ],
      "efor_saat": 4.0,
-     "yol_riski": 138.467964,
-     "zafiyet_riski": 149.155,
+     "yol_riski": 88.43685264,
+     "zafiyet_riski": 150.42759999999998,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 16,
-      "zayifladi": 7
+      "acik": 17,
+      "zayifladi": 6
      }
     },
     {
      "butce": 5,
      "onlemler": [
       "K02",
-      "Y07",
-      "K05"
+      "K04",
+      "Y04"
      ],
      "efor_saat": 5.0,
-     "yol_riski": 137.028036,
-     "zafiyet_riski": 147.1642,
+     "yol_riski": 86.09678063999999,
+     "zafiyet_riski": 147.5044,
      "yol_durum": {
       "kesildi": 13,
       "acik": 16,
@@ -3335,29 +3302,30 @@
      "butce": 6,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04"
+      "K04",
+      "Y04",
+      "K05"
      ],
      "efor_saat": 6.0,
-     "yol_riski": 132.16796399999998,
-     "zafiyet_riski": 144.24099999999999,
+     "yol_riski": 84.65685264,
+     "zafiyet_riski": 145.5136,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 15,
-      "zayifladi": 8
+      "acik": 16,
+      "zayifladi": 7
      }
     },
     {
      "butce": 7,
      "onlemler": [
       "K02",
-      "Y07",
+      "K04",
       "Y04",
-      "K05"
+      "Y09"
      ],
      "efor_saat": 7.0,
-     "yol_riski": 130.72803599999997,
-     "zafiyet_riski": 142.2502,
+     "yol_riski": 82.31678064,
+     "zafiyet_riski": 143.0944,
      "yol_durum": {
       "kesildi": 13,
       "acik": 15,
@@ -3368,31 +3336,51 @@
      "butce": 8,
      "onlemler": [
       "K02",
-      "Y07",
+      "K04",
       "Y04",
-      "K04"
+      "Y09",
+      "K05"
      ],
      "efor_saat": 8.0,
-     "yol_riski": 126.90578063999997,
-     "zafiyet_riski": 138.0544,
+     "yol_riski": 80.87685264000001,
+     "zafiyet_riski": 141.1036,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 14,
-      "zayifladi": 9
+      "acik": 15,
+      "zayifladi": 8
      }
     },
     {
      "butce": 9,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
+      "Y04",
+      "Y09",
       "K05"
      ],
-     "efor_saat": 9.0,
-     "yol_riski": 125.46585263999997,
-     "zafiyet_riski": 136.0636,
+     "efor_saat": 8.0,
+     "yol_riski": 80.87685264000001,
+     "zafiyet_riski": 141.1036,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 15,
+      "zayifladi": 8
+     }
+    },
+    {
+     "butce": 10,
+     "onlemler": [
+      "K02",
+      "K04",
+      "Y04",
+      "Y09",
+      "K05",
+      "Y03"
+     ],
+     "efor_saat": 10.0,
+     "yol_riski": 79.21390464,
+     "zafiyet_riski": 131.9056,
      "yol_durum": {
       "kesildi": 13,
       "acik": 14,
@@ -3400,36 +3388,17 @@
      }
     },
     {
-     "butce": 10,
-     "onlemler": [
-      "K02",
-      "Y07",
-      "Y04",
-      "K04",
-      "Y06"
-     ],
-     "efor_saat": 10.0,
-     "yol_riski": 122.31056063999999,
-     "zafiyet_riski": 133.4554,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 13,
-      "zayifladi": 10
-     }
-    },
-    {
      "butce": 11,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "K05"
+      "Y04",
+      "Y09",
+      "K01"
      ],
      "efor_saat": 11.0,
-     "yol_riski": 120.87063263999998,
-     "zafiyet_riski": 131.4646,
+     "yol_riski": 75.42395064,
+     "zafiyet_riski": 135.7864,
      "yol_durum": {
       "kesildi": 13,
       "acik": 13,
@@ -3440,54 +3409,54 @@
      "butce": 12,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y09"
+      "Y04",
+      "Y09",
+      "K01",
+      "K05"
      ],
      "efor_saat": 12.0,
-     "yol_riski": 118.53056063999999,
-     "zafiyet_riski": 129.0454,
+     "yol_riski": 73.98402264,
+     "zafiyet_riski": 133.7956,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 12,
-      "zayifladi": 11
+      "acik": 13,
+      "zayifladi": 10
      }
     },
     {
      "butce": 13,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05"
+      "Y04",
+      "Y09",
+      "K01",
+      "K05"
      ],
-     "efor_saat": 13.0,
-     "yol_riski": 116.01056063999998,
-     "zafiyet_riski": 128.8564,
+     "efor_saat": 12.0,
+     "yol_riski": 73.98402264,
+     "zafiyet_riski": 133.7956,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 12,
-      "zayifladi": 11
+      "acik": 13,
+      "zayifladi": 10
      }
     },
     {
      "butce": 14,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "K05"
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
+      "Y03"
      ],
      "efor_saat": 14.0,
-     "yol_riski": 114.57063263999997,
-     "zafiyet_riski": 126.8656,
+     "yol_riski": 72.32107463999999,
+     "zafiyet_riski": 124.5976,
      "yol_durum": {
       "kesildi": 13,
       "acik": 12,
@@ -3498,37 +3467,57 @@
      "butce": 15,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y09"
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
+      "Y05"
      ],
      "efor_saat": 15.0,
-     "yol_riski": 112.23056063999998,
-     "zafiyet_riski": 124.4464,
+     "yol_riski": 70.20402264,
+     "zafiyet_riski": 129.1966,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 11,
-      "zayifladi": 12
+      "acik": 12,
+      "zayifladi": 11
      }
     },
     {
      "butce": 16,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
+      "Y04",
       "Y09",
-      "K05"
+      "K01",
+      "K05",
+      "Y05"
      ],
-     "efor_saat": 16.0,
-     "yol_riski": 110.79063263999997,
-     "zafiyet_riski": 122.4556,
+     "efor_saat": 15.0,
+     "yol_riski": 70.20402264,
+     "zafiyet_riski": 129.1966,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 12,
+      "zayifladi": 11
+     }
+    },
+    {
+     "butce": 17,
+     "onlemler": [
+      "K02",
+      "K04",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
+      "Y05",
+      "Y03"
+     ],
+     "efor_saat": 17.0,
+     "yol_riski": 68.54107463999999,
+     "zafiyet_riski": 119.9986,
      "yol_durum": {
       "kesildi": 13,
       "acik": 11,
@@ -3536,40 +3525,20 @@
      }
     },
     {
-     "butce": 17,
-     "onlemler": [
-      "K02",
-      "Y07",
-      "Y04",
-      "K04",
-      "Y06",
-      "Y05",
-      "Y02"
-     ],
-     "efor_saat": 17.0,
-     "yol_riski": 107.70905063999999,
-     "zafiyet_riski": 119.1544,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 10,
-      "zayifladi": 13
-     }
-    },
-    {
      "butce": 18,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
       "Y05",
-      "Y02",
-      "K05"
+      "Y07"
      ],
      "efor_saat": 18.0,
-     "yol_riski": 106.26912263999998,
-     "zafiyet_riski": 117.1636,
+     "yol_riski": 67.68402264000001,
+     "zafiyet_riski": 119.7466,
      "yol_durum": {
       "kesildi": 13,
       "acik": 10,
@@ -3580,39 +3549,60 @@
      "butce": 19,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
       "Y05",
-      "Y02",
-      "Y09"
+      "Y02"
      ],
      "efor_saat": 19.0,
-     "yol_riski": 103.92905063999999,
-     "zafiyet_riski": 114.7444,
+     "yol_riski": 65.92380264,
+     "zafiyet_riski": 119.4946,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 9,
-      "zayifladi": 14
+      "acik": 10,
+      "zayifladi": 13
      }
     },
     {
      "butce": 20,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
+      "Y05",
+      "Y02"
+     ],
+     "efor_saat": 19.0,
+     "yol_riski": 65.92380264,
+     "zafiyet_riski": 119.4946,
+     "yol_durum": {
+      "kesildi": 13,
+      "acik": 10,
+      "zayifladi": 13
+     }
+    },
+    {
+     "butce": 21,
+     "onlemler": [
+      "K02",
+      "K04",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
       "Y05",
       "Y02",
-      "Y09",
-      "K05"
+      "Y03"
      ],
-     "efor_saat": 20.0,
-     "yol_riski": 102.48912263999998,
-     "zafiyet_riski": 112.75359999999999,
+     "efor_saat": 21.0,
+     "yol_riski": 64.26085464,
+     "zafiyet_riski": 110.2966,
      "yol_durum": {
       "kesildi": 13,
       "acik": 9,
@@ -3620,44 +3610,21 @@
      }
     },
     {
-     "butce": 21,
-     "onlemler": [
-      "K02",
-      "Y07",
-      "Y04",
-      "K04",
-      "Y06",
-      "Y05",
-      "Y02",
-      "Y09",
-      "Y03"
-     ],
-     "efor_saat": 21.0,
-     "yol_riski": 100.79719463999999,
-     "zafiyet_riski": 105.5464,
-     "yol_durum": {
-      "kesildi": 13,
-      "acik": 8,
-      "zayifladi": 15
-     }
-    },
-    {
      "butce": 22,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
       "Y05",
       "Y02",
-      "Y09",
-      "Y03",
-      "K05"
+      "Y07"
      ],
      "efor_saat": 22.0,
-     "yol_riski": 99.35726663999998,
-     "zafiyet_riski": 103.5556,
+     "yol_riski": 63.403802639999995,
+     "zafiyet_riski": 110.0446,
      "yol_durum": {
       "kesildi": 13,
       "acik": 8,
@@ -3668,41 +3635,41 @@
      "butce": 23,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
+      "Y04",
+      "Y09",
+      "K01",
+      "K05",
       "Y05",
       "Y02",
-      "Y09",
-      "K01"
+      "Y07"
      ],
-     "efor_saat": 23.0,
-     "yol_riski": 96.57669863999999,
-     "zafiyet_riski": 107.43639999999999,
+     "efor_saat": 22.0,
+     "yol_riski": 63.403802639999995,
+     "zafiyet_riski": 110.0446,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 7,
-      "zayifladi": 16
+      "acik": 8,
+      "zayifladi": 15
      }
     },
     {
      "butce": 24,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "K05"
+      "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03"
      ],
      "efor_saat": 24.0,
-     "yol_riski": 95.13677063999998,
-     "zafiyet_riski": 105.4456,
+     "yol_riski": 61.740854639999995,
+     "zafiyet_riski": 100.8466,
      "yol_durum": {
       "kesildi": 13,
       "acik": 7,
@@ -3713,42 +3680,42 @@
      "butce": 25,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
+      "K05",
+      "Y05",
+      "Y02",
+      "Y07",
       "Y03"
      ],
-     "efor_saat": 25.0,
-     "yol_riski": 93.44484263999999,
-     "zafiyet_riski": 98.2384,
+     "efor_saat": 24.0,
+     "yol_riski": 61.740854639999995,
+     "zafiyet_riski": 100.8466,
      "yol_durum": {
       "kesildi": 13,
-      "acik": 6,
-      "zayifladi": 17
+      "acik": 7,
+      "zayifladi": 16
      }
     },
     {
      "butce": 26,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
+      "K05",
+      "Y05",
+      "Y02",
+      "Y07",
       "Y03",
-      "K05"
+      "Y06"
      ],
      "efor_saat": 26.0,
-     "yol_riski": 92.00491463999998,
+     "yol_riski": 61.28158464,
      "zafiyet_riski": 96.2476,
      "yol_durum": {
       "kesildi": 13,
@@ -3760,20 +3727,20 @@
      "butce": 27,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
+      "K05",
+      "Y05",
+      "Y02",
+      "Y07",
       "Y03",
-      "K05"
+      "Y08"
      ],
-     "efor_saat": 26.0,
-     "yol_riski": 92.00491463999998,
-     "zafiyet_riski": 96.2476,
+     "efor_saat": 27.0,
+     "yol_riski": 59.472854639999994,
+     "zafiyet_riski": 95.9326,
      "yol_durum": {
       "kesildi": 13,
       "acik": 6,
@@ -3784,20 +3751,20 @@
      "butce": 28,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
+      "K05",
+      "Y05",
+      "Y02",
+      "Y07",
       "Y03",
-      "K05"
+      "Y08"
      ],
-     "efor_saat": 26.0,
-     "yol_riski": 92.00491463999998,
-     "zafiyet_riski": 96.2476,
+     "efor_saat": 27.0,
+     "yol_riski": 59.472854639999994,
+     "zafiyet_riski": 95.9326,
      "yol_durum": {
       "kesildi": 13,
       "acik": 6,
@@ -3808,20 +3775,20 @@
      "butce": 29,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
+      "Y08",
+      "Y06"
      ],
      "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
+     "yol_riski": 59.01358464,
      "zafiyet_riski": 91.3336,
      "yol_durum": {
       "kesildi": 13,
@@ -3833,20 +3800,20 @@
      "butce": 30,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
+      "Y08",
+      "Y06"
      ],
      "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
+     "yol_riski": 59.01358464,
      "zafiyet_riski": 91.3336,
      "yol_durum": {
       "kesildi": 13,
@@ -3858,20 +3825,20 @@
      "butce": 31,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
+      "Y08",
+      "Y06"
      ],
      "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
+     "yol_riski": 59.01358464,
      "zafiyet_riski": 91.3336,
      "yol_durum": {
       "kesildi": 13,
@@ -3883,20 +3850,20 @@
      "butce": 32,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
+      "Y08",
+      "Y06"
      ],
      "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
+     "yol_riski": 59.01358464,
      "zafiyet_riski": 91.3336,
      "yol_durum": {
       "kesildi": 13,
@@ -3908,20 +3875,20 @@
      "butce": 33,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
+      "Y08",
+      "Y06"
      ],
      "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
+     "yol_riski": 59.01358464,
      "zafiyet_riski": 91.3336,
      "yol_durum": {
       "kesildi": 13,
@@ -3933,20 +3900,20 @@
      "butce": 34,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
+      "Y08",
+      "Y06"
      ],
      "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
+     "yol_riski": 59.01358464,
      "zafiyet_riski": 91.3336,
      "yol_durum": {
       "kesildi": 13,
@@ -3958,21 +3925,21 @@
      "butce": 35,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
+      "Y08",
+      "K03"
      ],
-     "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
-     "zafiyet_riski": 91.3336,
+     "efor_saat": 35.0,
+     "yol_riski": 56.59299863999999,
+     "zafiyet_riski": 91.0186,
      "yol_durum": {
       "kesildi": 13,
       "acik": 5,
@@ -3983,21 +3950,21 @@
      "butce": 36,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
-      "Y08"
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
+      "Y08",
+      "K03"
      ],
-     "efor_saat": 29.0,
-     "yol_riski": 88.22491463999998,
-     "zafiyet_riski": 91.3336,
+     "efor_saat": 35.0,
+     "yol_riski": 56.59299863999999,
+     "zafiyet_riski": 91.0186,
      "yol_durum": {
       "kesildi": 13,
       "acik": 5,
@@ -4008,21 +3975,21 @@
      "butce": 37,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -4034,21 +4001,21 @@
      "butce": 38,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -4060,21 +4027,21 @@
      "butce": 39,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -4086,21 +4053,21 @@
      "butce": 40,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -4112,21 +4079,21 @@
      "butce": 41,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -4138,21 +4105,21 @@
      "butce": 42,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -4164,21 +4131,21 @@
      "butce": 43,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -4190,21 +4157,21 @@
      "butce": 44,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -4216,21 +4183,21 @@
      "butce": 45,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -4242,21 +4209,21 @@
      "butce": 46,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -4268,21 +4235,21 @@
      "butce": 47,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,
@@ -4294,21 +4261,21 @@
      "butce": 48,
      "onlemler": [
       "K02",
-      "Y07",
-      "Y04",
       "K04",
-      "Y06",
-      "Y05",
-      "Y02",
+      "Y04",
       "Y09",
       "K01",
-      "Y03",
       "K05",
+      "Y05",
+      "Y02",
+      "Y07",
+      "Y03",
       "Y08",
-      "K03"
+      "K03",
+      "Y06"
      ],
      "efor_saat": 37.0,
-     "yol_riski": 85.34505863999998,
+     "yol_riski": 56.133728639999994,
      "zafiyet_riski": 86.4196,
      "yol_durum": {
       "kesildi": 13,

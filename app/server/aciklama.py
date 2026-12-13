@@ -24,7 +24,7 @@ OZELLIK = {
     "V011": "parolamı unuttum özelliği (güvenlik sorusu)",
     "V012": "profil adı güncelleme isteği (başka siteden tetiklenebiliyor)",
     "V013": "eski izin listesine sahip yönlendirme bağlantısı",
-    "V014": "ön yüz koduna gömülü test hesabı",
+    "V014": "ön yüz koduna gömülü, yönetici rolündeki test hesabı",
     "V015": "yönetici giriş formu (zayıf parola, deneme yanılma)",
     "V016": "uygulamanın hata sayfaları",
     "V017": "bütün sayfalar (CSP başlığı yok)",
@@ -93,8 +93,38 @@ def _kucuk(metin):
     return metin[:1].lower() + metin[1:] if metin else metin
 
 
-def nasil(r, envanter):
-    """Saldırgan bu zafiyete nasıl ulaşıyor?"""
+CARPAN_ACIKLAMASI = {
+    1.0: "doğrudan çalışma zamanında",
+    0.6: "alt bağımlılık üzerinden dolaylı",
+    0.25: "açıklı fonksiyon çağrılmıyor ya da işletim sistemi paketi",
+    0.1: "yalnızca derleme bağımlılığı",
+}
+
+
+def _rota_ve_carpan(metin, kanit):
+    """Statik kanıt varsa giriş rotasını ya da bağımlılığın erişilebilirlik çarpanını ekler."""
+    if not kanit:
+        return metin
+    kk = kanit.get("kaynak_kodu", {})
+    g = kk.get("giris")
+    if g:
+        return f"{metin} Rota: {g['rota']} — {g['kanit']}."
+    c = kanit.get("erisilebilirlik_carpani")
+    if c is not None and kk.get("tetikleyen_yol"):
+        ne = CARPAN_ACIKLAMASI.get(c, "")
+        yol = kk["tetikleyen_yol"]
+        yol = yol if yol.startswith("Tetikleyen yol yok") else f"Tetikleyen yol: {yol}"
+        return (f"{metin} {yol}. Yol olasılığı ×{c:.2f}"
+                + (f" ({ne})." if ne else "."))
+    return metin
+
+
+def nasil(r, envanter, kanit=None):
+    """Saldırgan bu zafiyete nasıl ulaşıyor? kanit: statik_kanitlar.json kaydı (varsa)."""
+    return _rota_ve_carpan(_nasil(r, envanter), kanit)
+
+
+def _nasil(r, envanter):
     gerek = r.get("requires_capability") or "none"
     if gerek != "none":
         kaynak = [v for v, s in envanter.items() if s.get("grants_capability") == gerek]
@@ -103,9 +133,20 @@ def nasil(r, envanter):
                 f"gerekiyor; bunu {liste} sağlıyor. Bu yüzden grafikte {liste} üzerinden geliyor.")
     giris = r.get("entry_point", "")
     if giris == "dependency":
-        paket = r.get("entry_evidence", "").split(": ", 1)[-1]
-        metin = (f"Uygulama bu açıklı kütüphane sürümünü kullanıyor ({paket}). Saldırgan bu kodu "
-                 "çalıştıran özelliği dışarıdan tetikleyebiliyor.")
+        ham = r.get("entry_evidence", "").split(": ", 1)[-1]
+        paket, _, ayrinti = ham.partition(";")
+        paket = paket.strip()
+        ayrinti = ayrinti.strip()
+        if "derleme alt bagimliligi" in ayrinti:
+            # Çalışma zamanında hiçbir istekle çağrılmıyor; oturum cümlesi anlamsız
+            return (f"İmajda bu açıklı paket sürümü yalnızca derleme alt bağımlılığı olarak bulunuyor ({paket}); "
+                    "çalışma zamanında hiçbir istekle çağrılmıyor.")
+        elif "dpkg" in ayrinti or "taban paketi" in ayrinti:
+            metin = f"Konteynerin işletim sistemi taban katmanında bu paket sürümü yüklü ({paket})."
+        elif "cagrilmiyor" in ayrinti:
+            metin = f"İmajın alt bağımlılık ağacında bu sürüm kurulu ({paket}); açıklı fonksiyon doğrudan çağrılmıyor."
+        else:
+            metin = f"Uygulama bu açıklı kütüphane sürümünü içeriyor ({paket}) ve ilgili modül çalışma zamanında yükleniyor."
     else:
         yer = OZELLIK.get(r["vuln_id"]) or r.get("entry_evidence", "")
         metin = f"{GIRIS_ADI.get(giris, giris)} üzerinden: {yer}."
@@ -131,6 +172,9 @@ def neden(r, hedefler, envanter):
             s = envanter[sonraki]
             metin = (f"Zincirle: {r['vuln_id']} ile elde edilen {YETKINLIK.get(gr, gr)}, {sonraki} ile birleşince "
                      f"{YETKINLIK.get(s.get('grants_capability'), '')} elde ediliyor. Bu da {_kucuk(ad)} demek.")
+        elif r.get("hedef") == hedef and r.get("hedef_gerekcesi") and not r.get("hedef_kaynagi"):
+            # Dondurulmuş envanter: hedef CWE kümesinden değil, kayıt bazlı kod/CIA kanıtından
+            metin = r["hedef_gerekcesi"]
         elif gr in KAZANIM_HEDEFI:
             metin = (f"Kazandırdığı şey ({YETKINLIK[gr]}) doğrudan {_kucuk(ad)} anlamına geliyor. "
                      "Ekip kuralında kazanım, zafiyet türünden önce gelir.")

@@ -81,7 +81,7 @@ class Model:
         self.risk_before = {v: float(r["risk_before"]) for v, r in res.items()}
         self.mevcut = {v: float(r["etkinlik"]) for v, r in res.items()}
         self.adlar = {r["vuln_id"]: r["name"] for r in _csv(INV)}
-        olasilik = {r["vuln_id"]: fp.hesapla_cvss_probabilities(r["cvss_vector"]) for r in _csv(INV)}
+        olasilik = {r["vuln_id"]: fp.etkin_olasilik(r) for r in _csv(INV)}
         self.yollar = []
         for p in json.loads(PATHS.read_text(encoding="utf-8")):
             zaf = [n for n in p["path"] if n.startswith("V")]

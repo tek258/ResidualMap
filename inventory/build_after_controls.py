@@ -109,16 +109,36 @@ def kaynak_turu(notes):
     return "bilinmiyor"
 
 
+def statik_kanitlar():
+    p = KOK / "inventory" / "raw" / "statik_kanitlar.json"
+    if not p.is_file():
+        return {}
+    return _json(p).get("kayitlar", {})
+
+
+ERISIM_NOTU = {
+    "dogrudan_calisma_zamani": "doğrudan çalışma zamanında aktif",
+    "dolayli_calisma_zamani": "alt bağımlılık üzerinden çalışma zamanında aktif",
+    "dolayli_kisitli": "alt bağımlılıkta mevcut, açıklı fonksiyon doğrudan çağrılmıyor",
+    "kurulum_bagimliligi": "yalnızca kurulum/derleme alt bağımlılığında, HTTP çalışma zamanında çağrılmıyor",
+    "isletim_sistemi_paketi": "konteyner taban işletim sistemi paketinde (dpkg) doğrulandı",
+}
+
+
 def main():
     envanter = list(csv.DictReader(INV.open(encoding="utf-8")))
     esleme = {r["vuln_id"]: r for r in csv.DictReader(ESLEME.open(encoding="utf-8"))}
     waf, iam_ok = waf_sonuclari(), iam_sonuclari()
     zap, cve = zap_eklentileri(), trivy_cveleri()
+    statik = statik_kanitlar()
+    statik_yol = _rel(KOK / "inventory" / "raw" / "statik_kanitlar.json")
 
     satirlar = []
     for inv in envanter:
         vid = inv["vuln_id"]
         e = esleme.get(vid, {})
+        sk = statik.get(vid, {})
+        kk = sk.get("kaynak_kodu", {})
         etkin = [f"{k}:{e[k].strip()}" for k in KONTROLLER if e.get(k, "").strip() not in ETKISIZ]
         kontrol = ", ".join(etkin) or "-"
         durum, dayanak, kanit, notu = None, e.get("dayanak", ""), "", ""
@@ -145,7 +165,7 @@ def main():
             dayanak, kanit = "test", _rel(HAM / "zap_baseline.json")
             if ZAP_EKLENTI[vid] in zap:
                 durum = "erisilebilir"
-                notu = f"Kontroller sonrası ZAP taramasında eklenti {ZAP_EKLENTI[vid]} hâlâ var."
+                notu = f"Kontroller sonrası ZAP taramasında eklenti {ZAP_EKLENTI[vid]} hâlâ var ({kk.get('konum', 'istemci kodu')})."
             else:
                 durum = en_guclu(etkin) or "engellendi"
                 notu = (f"Kontroller sonrası ZAP taramasında eklenti {ZAP_EKLENTI[vid]} yok (önce vardı)."
@@ -155,11 +175,24 @@ def main():
             dayanak, kanit = "test", _rel(HAM / "trivy.json")
             if inv["cve_id"] in cve:
                 durum = "erisilebilir"
+                erisim = ERISIM_NOTU.get(kk.get("erisilebilirlik", ""), "bağımlılık zinciri doğrulandı")
+                zincir = kk.get("zincir", inv["component"])
                 notu = (f"{inv['cve_id']} kontroller sonrası Trivy taramasında hâlâ var; yama uygulanmadı. "
-                        "Paketin uygulamada erişilebilir kod yolu doğrulanmadı.")
+                        f"Statik erişilebilirlik ({statik_yol}): {zincir} ({erisim}).")
             else:
                 durum = "test_edilmedi"
                 notu = f"{inv['cve_id']} kontroller sonrası Trivy taramasında yok; nedeni incelenmeli."
+        elif sk.get("dogrulandi"):
+            kanit = statik_yol
+            konum = kk.get("konum", "")
+            if any(x.endswith(":tespit eder") or x.endswith(":tespit_eder") for x in etkin):
+                durum = "tespit_edildi"
+                notu = (f"Statik kod ve kural denetimi ({konum}): yük istemci tarafında kalır, "
+                        f"ilgili trafik {kontrol} ile izlenebilir ({dayanak}).")
+            else:
+                durum = "erisilebilir"
+                notu = (f"Statik kod ve savunma yapılandırması denetimi ({konum}): "
+                        f"iş mantığı / istemci kodu kusuru ağ katmanı kontrollerinin kapsamı dışında ({dayanak}).")
 
         if durum is None:
             durum, kanit = "test_edilmedi", ""

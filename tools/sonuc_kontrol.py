@@ -54,6 +54,10 @@ DOSYALAR = [
     ("ai/onlem_secimi.json", "ai/onlem_secimi.py", "python ai/onlem_secimi.py", "Bütçeye göre en iyi bileşim"),
     ("docs/onlem-secimi.md", "ai/onlem_secimi.py", "python ai/onlem_secimi.py", "Önlem seçimi özeti"),
     ("report/img/onlem-butce.png", "ai/onlem_secimi.py", "python ai/onlem_secimi.py", "Rapor grafiği"),
+    ("inventory/raw/statik_kanitlar.json", "tools/kanit_dogrula.py", "python tools/kanit_dogrula.py",
+     "Statik kod, bağımlılık erişilebilirliği ve kural doğrulaması"),
+    ("docs/kanit-dogrulama.md", "tools/kanit_dogrula.py", "python tools/kanit_dogrula.py",
+     "Statik doğrulama ve izlenebilirlik raporu"),
 ]
 METIN = {".csv", ".json", ".md", ".html", ".py", ".txt"}
 
@@ -167,7 +171,10 @@ def kayit_sayisi(yol):
     if p.suffix == ".csv":
         return str(len(csv_oku(yol)))
     if p.suffix == ".json":
-        return str(len(json_oku(yol)))
+        veri = json_oku(yol)
+        if isinstance(veri, dict) and "kayitlar" in veri:
+            return str(len(veri["kayitlar"]))
+        return str(len(veri))
     return "-"
 
 
