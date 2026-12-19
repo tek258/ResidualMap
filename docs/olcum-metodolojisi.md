@@ -150,7 +150,7 @@ Sonuç bir paragraf ve küçük bir tabloyla rapora girer. Sıralama az değişi
 | 5 | Yol riski K3'ün mevcut yöntemiyle; "kesildi" eşiği toplam etkinlik ≥ 0.9 | Onaylandı (K1, 18.11.2026) |
 | 6 | Yol olasılığına statik kanıttaki erişilebilirlik çarpanı uygulanır (1.00 / 0.60 / 0.25 / 0.10); giriş noktası rota kuralından, hedef kayıt bazlı kanıttan gelir | K1, 13.12.2026 |
 
-**Seçilen `risk_before` skoru (S4-K4 sonrası doldurulacak):** <!-- v2 / v1 / baseline ve gerekçe -->
+**Seçilen `risk_before` skoru (S4-K4 sonrası):** **Model v2 (`ai/results_v2_llm.csv`)**. Gerekçe (`docs/model-v2-degerlendirme.md`): uzman etiketleriyle sınıf uyumunda **24/33** ile baseline'ı (`19/33`) ve v1'i (`19/32`) geçen tek model; CVSS'i birebir kopyalama oranı `31/32`'den `5/33`'e düştü ve kanıt türlerini (uygulama, bağımlılık, pasif başlık) doğru bantlara ayırıyor.
 
 ## 9. Sınırlılıklar (rapora girecek)
 
