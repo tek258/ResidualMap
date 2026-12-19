@@ -11,6 +11,7 @@ services:
       - "3000"
     networks: [backend]
 
+
   waf:
     # CRS 4.30.0'a sabit; istisnalar kural ID'lerine bagli
     image: owasp/modsecurity-crs:4.30.0-nginx-202610180210
