@@ -153,7 +153,7 @@ export default function Analizler() {
                     <span className="text-right font-medium">
                       {a.acilabilir
                         ? <span className="flex justify-end gap-3">
-                            <a href={`/api/analizler/${a.id}/rapor`}>Rapor</a>
+                            {a.id !== REFERANS && <a href={`/api/analizler/${a.id}/rapor`}>Rapor</a>}
                             {a.id !== analiz && <button type="button" className="text-vurgu" onClick={() => { sec(a.id); git("/"); }}>Aç</button>}
                           </span>
                         : <button type="button" className="text-vurgu" onClick={() => { taslakSec(a.id); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Devam et</button>}
@@ -266,34 +266,10 @@ function BulguAdimi({ d, sonraki, tazele, calistir, mesgul }: AdimOrtak & { sonr
           {is_ && <IsIzleyici is_={is_} />}
           <div className="flex flex-col">
             {(hepsi ? b.yeniler : b.yeniler.slice(0, 6)).map((y) => (
-              <div key={y.id} className="grid grid-cols-[52px_minmax(0,1fr)_minmax(220px,320px)] items-center gap-3 border-t border-cizgi py-2 text-[13px]">
+              <div key={y.id} className="grid grid-cols-[52px_minmax(0,1fr)_150px] gap-3 border-t border-cizgi py-2 text-[13px]">
                 <span className="font-semibold">{y.id}</span>
-                <span className="min-w-0">
-                  <span className="block truncate">{y.ad}</span>
-                  <span className="block truncate text-ikincil" title={y.gerekce}>{y.gerekce || "Hedef seçilmedi (elle veya AI ile bağlanabilir)"}</span>
-                </span>
-                <div className="flex flex-wrap items-center justify-end gap-1.5">
-                  <select aria-label={`${y.id} hedefi`} value={y.hedef_id ?? ""} disabled={mesgul || is_?.durum === "calisiyor"}
-                    onChange={(e) => calistir(async () => {
-                      await gonder(`/api/analizler/${d.id}/baglanti`, { vuln_id: y.id, hedef: e.target.value, entry_point: y.entry_point || undefined }, "PUT");
-                      bag.yenile(); tazele();
-                    })}
-                    className={birlestir("max-w-[180px] rounded-lg border border-cizgi-koyu bg-yuzey px-2 py-1 text-xs", !y.hedef_id && "text-zayif-metin")}>
-                    <option value="">belirsiz (yola girmez)</option>
-                    {Object.entries(b.secenekler?.hedefler ?? {}).map(([k, ad]) => <option key={k} value={k}>{ad}</option>)}
-                  </select>
-                  {b.secenekler?.girisler && (
-                    <select aria-label={`${y.id} giriş noktası`} value={y.entry_point ?? ""} disabled={mesgul || is_?.durum === "calisiyor"}
-                      onChange={(e) => calistir(async () => {
-                        await gonder(`/api/analizler/${d.id}/baglanti`, { vuln_id: y.id, hedef: y.hedef_id ?? "", entry_point: e.target.value }, "PUT");
-                        bag.yenile(); tazele();
-                      })}
-                      className="rounded-lg border border-cizgi-koyu bg-yuzey px-2 py-1 text-xs text-ikincil">
-                      {b.secenekler.girisler.map((g) => <option key={g} value={g}>{g}</option>)}
-                    </select>
-                  )}
-                  {y.kaynak && <span className="text-[11px] text-ikincil">{y.kaynak}</span>}
-                </div>
+                <span className="min-w-0"><span className="block truncate">{y.ad}</span><span className="block truncate text-ikincil" title={y.gerekce}>{y.gerekce}</span></span>
+                <span className={y.hedef ? "" : "text-zayif-metin"}>{y.hedef ?? "belirsiz"}<span className="block text-ikincil">{y.kaynak ?? ""}</span></span>
               </div>
             ))}
             {b.yeniler.length > 6 && <button type="button" className="mt-1 self-start text-sm font-medium text-vurgu" onClick={() => setHepsi(!hepsi)}>{hepsi ? "Daha az göster" : `Hepsini göster (${b.yeniler.length})`}</button>}

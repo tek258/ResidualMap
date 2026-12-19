@@ -247,13 +247,7 @@ def _dogrulama_ozeti(k, vid):
         "carpan": sk.get("erisilebilirlik_carpani"),
         "hedef_kaniti": sk.get("hedef_kaniti"),
         "dayanak": k.dayanak.get(vid) or sav.get("dayanak", ""),
-        "savunma_testi": _savunma_testi(vid),
     }
-
-
-def _savunma_testi(vid):
-    from . import savunma
-    return savunma.zafiyet_testleri().get(vid)
 
 
 @lru_cache(maxsize=8)
