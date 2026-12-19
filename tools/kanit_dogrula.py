@@ -844,7 +844,8 @@ def kanit_uret(cevrimdisi: bool = False) -> dict:
     return paket
 
 
-def md_yaz(paket: dict) -> None:
+def md_metni(paket: dict) -> str:
+    """Paketin rapor Markdown'ını döndürür (dosyaya yazmaz)."""
     ERISIM_ETIKET = {
         "dogrudan_calisma_zamani": "Doğrudan çalışma zamanı (`import`/`require`)",
         "dolayli_calisma_zamani": "Dolaylı çalışma zamanı (alt paket)",
@@ -921,15 +922,74 @@ def md_yaz(paket: dict) -> None:
         satirlar.append(f"| **{vid}** | {giris} | {HEDEF_AD.get(hk['hedef'], hk['hedef'])} | `{hk['cia']}` | "
                         f"×{k['erisilebilirlik_carpani']:.2f} | {hk['gerekce']} |")
     satirlar.append("")
-    CIKTI_MD.write_text("\n".join(satirlar), encoding="utf-8")
+    return "\n".join(satirlar)
+
+
+def md_yaz(paket: dict) -> None:
+    CIKTI_MD.write_text(md_metni(paket), encoding="utf-8")
+
+
+def karsilastir(paket: dict, cevrimdisi: bool = False) -> list[str]:
+    """Taze üretilen paketi envanterden committed statik_kanitlar.json ile karşılaştırır.
+
+    Fark varsa Türkçe hata mesajı listesi döndürür; her şey tutarlıysa boş liste.
+    cevrimdisi=True iken dogrulama_kipi farkı beklenir (paket kayitli_json,
+    committed dosya canli_imaj olabilir) ve bu fark hata sayılmaz.
+    """
+    if not CIKTI_JSON.exists():
+        return [f"Committed dosya yok: {CIKTI_JSON.relative_to(KOK).as_posix()}"]
+    try:
+        eski = json.loads(CIKTI_JSON.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as e:
+        return [f"Committed okunamadı ({CIKTI_JSON.relative_to(KOK).as_posix()}): {e}"]
+
+    hatalar = []
+    for alan in ("hedef_imaj", "imaj_surumu", "toplam_kayit", "dogrulanan_kayit"):
+        if paket.get(alan) != eski.get(alan):
+            hatalar.append(f"{alan}: taze={paket.get(alan)!r}, committed={eski.get(alan)!r}")
+
+    if paket.get("dogrulama_kipi") != eski.get("dogrulama_kipi") and not cevrimdisi:
+        # cevrimdisi modda dogrulama_kipi farkı beklenir; hata sayılmaz.
+        hatalar.append(
+            f"dogrulama_kipi: taze={paket.get('dogrulama_kipi')!r}, committed={eski.get('dogrulama_kipi')!r}")
+
+    if not cevrimdisi:
+        taze_kayitlar = paket.get("kayitlar", {})
+        eski_kayitlar = eski.get("kayitlar", {})
+        for vid in sorted(set(taze_kayitlar) | set(eski_kayitlar)):
+            if taze_kayitlar.get(vid) != eski_kayitlar.get(vid):
+                hatalar.append(f"kayıt {vid}: taze ve committed arasında fark var")
+
+    if cevrimdisi and CIKTI_MD.exists():
+        taze_md = md_metni(paket)
+        dosya_md = CIKTI_MD.read_text(encoding="utf-8")
+        # dogrulama_kipi içeren satırlar ayıklanarak karşılaştırılır (kip farkı beklenir).
+        taze_satirlar = [s for s in taze_md.splitlines() if "dogrulama_kipi" not in s]
+        dosya_satirlar = [s for s in dosya_md.splitlines() if "dogrulama_kipi" not in s]
+        if taze_satirlar != dosya_satirlar:
+            hatalar.append(
+                f"{CIKTI_MD.relative_to(KOK).as_posix()} içeriği taze üretilen raporla aynı değil")
+
+    return hatalar
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cevrimdisi", action="store_true", help="Docker çalıştırmadan kayıtlı imaj verisini doğrula")
+    ap.add_argument("--sadece-kontrol", action="store_true",
+                    help="Çıktıları yazmadan taze paketi committed statik_kanitlar.json ile karşılaştır")
     args = ap.parse_args()
 
     paket = kanit_uret(cevrimdisi=args.cevrimdisi)
+    if args.sadece_kontrol:
+        hatalar = karsilastir(paket, cevrimdisi=args.cevrimdisi)
+        if hatalar:
+            for h in hatalar:
+                print(f"[HATA] {h}", file=sys.stderr)
+            sys.exit(1)
+        print(f"Doğrulandı (salt-okunur, {paket['dogrulama_kipi']}): "
+              f"{paket['dogrulanan_kayit']}/{paket['toplam_kayit']} kayıt")
+        return
     CIKTI_JSON.write_text(json.dumps(paket, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     md_yaz(paket)
     print(f"Doğrulandı ({paket['dogrulama_kipi']}): {paket['dogrulanan_kayit']}/{paket['toplam_kayit']} kayıt")

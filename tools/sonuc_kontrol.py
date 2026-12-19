@@ -145,6 +145,23 @@ def tutarlilik_kontrolleri():
     notlar.append(f"Toplam artık risk: {once:.2f} -> {sonra:.2f} (%{(once - sonra) / once * 100:.2f})")
 
 
+def kanit_kontrolleri():
+    """Statik kanıt zinciri: tools/kanit_dogrula.py sıfırdan paket üretip
+    inventory/raw/statik_kanitlar.json ile karşılaştırmalı."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("kanit_dogrula", KOK / "tools" / "kanit_dogrula.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    try:
+        paket = mod.kanit_uret(cevrimdisi=True)
+    except SystemExit:
+        kontrol(False, "statik kanıt: kanit_uret başarısız oldu (yukarıdaki [HATA] satırlarına bakın)")
+        return
+    for fark in mod.karsilastir(paket, cevrimdisi=True):
+        kontrol(False, f"statik kanıt: {fark}")
+    notlar.append(f"Statik kanıtlar: {paket['dogrulanan_kayit']}/{paket['toplam_kayit']} doğrulandı")
+
+
 def onlem_kontrolleri():
     """Önlem motoru, uygulanmış kontrolleri sıfırdan ekleyince residual_risk.csv'yi üretmeli;
     onlem_secimi.json'daki taban mevcut sonuçlarla aynı olmalı."""
@@ -240,6 +257,7 @@ def main():
         zafiyet_kontrolleri()
         tutarlilik_kontrolleri()
         onlem_kontrolleri()
+        kanit_kontrolleri()
 
     for n in notlar:
         print(n)
