@@ -11,7 +11,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="604" />
+    <option name="cachedIndexableFilesCount" value="602" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -44,61 +44,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.6736090579295593" />
-      <entry key="MS500" value="4.30800890501685" />
-      <entry key="S2" value="7.0263231052445985" />
-      <entry key="S5" value="8.115656923522828" />
-      <entry key="S10" value="9.048939301060694" />
-      <entry key="S30" value="15.501253651587442" />
-      <entry key="S60" value="27.106694645970855" />
-      <entry key="M2" value="51.50987216216414" />
-      <entry key="M5" value="108.34926114216616" />
-      <entry key="M10" value="159.15269254389932" />
-      <entry key="M15" value="185.6314565458853" />
-      <entry key="M30" value="227.69389491921586" />
-      <entry key="H1" value="308.06971364486157" />
-      <entry key="H2" value="548.105624332703" />
-      <entry key="H4" value="1185.9051967751464" />
-      <entry key="D1" value="4652.038764291216" />
-      <entry key="W1" value="6618.0932550421485" />
+      <entry key="MS100" value="1.342331776445949" />
+      <entry key="MS500" value="2.861733806119969" />
+      <entry key="S2" value="5.340474126374622" />
+      <entry key="S5" value="8.999965562893468" />
+      <entry key="S10" value="11.550965254725423" />
+      <entry key="S30" value="23.257862518552805" />
+      <entry key="S60" value="50.15586680986798" />
+      <entry key="M2" value="100.89065581325248" />
+      <entry key="M5" value="203.41415830532353" />
+      <entry key="M10" value="292.1721104731097" />
+      <entry key="M15" value="339.07027595193534" />
+      <entry key="M30" value="407.9221518089608" />
+      <entry key="H1" value="502.98336196034876" />
+      <entry key="H2" value="748.3159100756914" />
+      <entry key="H4" value="1386.4708350676704" />
+      <entry key="D1" value="4860.149470801031" />
+      <entry key="W1" value="6835.692890148023" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="2.189912520171191E-266" />
-      <entry key="S2" value="3.8468627499621235E-67" />
-      <entry key="S5" value="2.7167062172835043E-27" />
-      <entry key="S10" value="5.2122031975773E-14" />
-      <entry key="S30" value="3.7354286559731885E-5" />
-      <entry key="S60" value="0.006111815324413182" />
-      <entry key="M2" value="0.07817810003071939" />
-      <entry key="M5" value="0.3607730209320765" />
-      <entry key="M10" value="0.6008850787086952" />
-      <entry key="M15" value="0.7200115439886796" />
-      <entry key="M30" value="1.132427352576456" />
-      <entry key="H1" value="2.7562758168741244" />
-      <entry key="H2" value="6.282935380970678" />
-      <entry key="H4" value="13.305118989236306" />
-      <entry key="D1" value="56.54233436865426" />
-      <entry key="W1" value="83.88992714753617" />
+      <entry key="MS100" value="2.3404132160735265E-242" />
+      <entry key="MS500" value="5.486611829675173E-49" />
+      <entry key="S2" value="1.355189296311621E-12" />
+      <entry key="S5" value="2.6962978400463932E-5" />
+      <entry key="S10" value="0.007335968348725746" />
+      <entry key="S30" value="0.31276954701293624" />
+      <entry key="S60" value="0.8518062990228746" />
+      <entry key="M2" value="1.5237696075776526" />
+      <entry key="M5" value="2.4161206196264295" />
+      <entry key="M10" value="3.00352610408695" />
+      <entry key="M15" value="3.280457643795945" />
+      <entry key="M30" value="3.8568771119015963" />
+      <entry key="H1" value="5.521063032192418" />
+      <entry key="H2" value="9.059877540590259" />
+      <entry key="H4" value="16.08855999820702" />
+      <entry key="D1" value="59.398365333503335" />
+      <entry key="W1" value="86.85960016714805" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.5738958129254472" />
-      <entry key="MS500" value="4.199925024043674" />
-      <entry key="S2" value="6.976420405958197" />
-      <entry key="S5" value="8.092698158268217" />
-      <entry key="S10" value="9.03637795490572" />
-      <entry key="S30" value="15.494780241902166" />
-      <entry key="S60" value="27.107646293558588" />
-      <entry key="M2" value="51.5830626797901" />
-      <entry key="M5" value="108.70529770006863" />
-      <entry key="M10" value="159.7499599678183" />
-      <entry key="M15" value="186.34862168289104" />
-      <entry key="M30" value="228.8244301127698" />
-      <entry key="H1" value="310.8243459653535" />
-      <entry key="H2" value="554.3868981484225" />
-      <entry key="H4" value="1199.2086291335024" />
-      <entry key="D1" value="4708.579885901485" />
-      <entry key="W1" value="6701.982919536814" />
+      <entry key="MS100" value="1.2905269049900494" />
+      <entry key="MS500" value="2.8352154349858556" />
+      <entry key="S2" value="5.323490438506824" />
+      <entry key="S5" value="8.98526265785626" />
+      <entry key="S10" value="11.547634246562037" />
+      <entry key="S30" value="23.55718695005542" />
+      <entry key="S60" value="50.99083869869302" />
+      <entry key="M2" value="102.39774677243452" />
+      <entry key="M5" value="205.81769748621488" />
+      <entry key="M10" value="295.16695824918986" />
+      <entry key="M15" value="342.3441273074786" />
+      <entry key="M30" value="411.7750237952049" />
+      <entry key="H1" value="508.5016756051654" />
+      <entry key="H2" value="757.3735645117223" />
+      <entry key="H4" value="1402.557425721907" />
+      <entry key="D1" value="4919.54657475304" />
+      <entry key="W1" value="6922.552220369672" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -113,39 +113,41 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;Docker.defense.juice-shop: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.defense.nginx: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.defense: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;Python.add_trivy_to_cwe.executor&quot;: &quot;Run&quot;,
-    &quot;Python.fetch_scores.executor&quot;: &quot;Run&quot;,
-    &quot;Python.generate_edges.executor&quot;: &quot;Run&quot;,
-    &quot;Python.ollama_deneme.executor&quot;: &quot;Run&quot;,
-    &quot;Python.v1_hata_analizi.executor&quot;: &quot;Run&quot;,
-    &quot;Python.v1_tutarlilik.executor&quot;: &quot;Run&quot;,
-    &quot;Python.visualize_graph.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHELLCHECK.PATH&quot;: &quot;I do mind&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Arda/PycharmProjects/ResidualMap/tools&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Docker.defense.juice-shop: Compose Deployment.executor": "Run",
+    "Docker.defense.nginx: Compose Deployment.executor": "Run",
+    "Docker.defense: Compose Deployment.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.add_trivy_to_cwe.executor": "Run",
+    "Python.fetch_scores.executor": "Run",
+    "Python.generate_edges.executor": "Run",
+    "Python.ollama_deneme.executor": "Run",
+    "Python.v1_hata_analizi.executor": "Run",
+    "Python.v1_tutarlilik.executor": "Run",
+    "Python.visualize_graph.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHELLCHECK.PATH": "I do mind",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "docs/dokuman-fix",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/Arda/PycharmProjects/ResidualMap/tools",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Arda\PycharmProjects\ResidualMap\tools" />
@@ -339,6 +341,7 @@
       <workItem from="1797187469448" duration="1635000" />
       <workItem from="1797189954083" duration="923000" />
       <workItem from="1797683772409" duration="3293000" />
+      <workItem from="1797694438781" duration="345000" />
     </task>
     <servers />
   </component>
