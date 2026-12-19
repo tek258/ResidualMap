@@ -48,7 +48,7 @@ def main():
     with RESIDUAL.open(encoding="utf-8") as f:
         residual = {r["vuln_id"]: r for r in csv.DictReader(f)}
     with INV.open(encoding="utf-8") as f:
-        olasilik = {r["vuln_id"]: fp.hesapla_cvss_probabilities(r["cvss_vector"]) for r in csv.DictReader(f)}
+        olasilik = {r["vuln_id"]: fp.etkin_olasilik(r) for r in csv.DictReader(f)}
 
     sonuc = []
     for p in paths:

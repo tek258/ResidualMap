@@ -1,7 +1,8 @@
 """Bir analizin verisi: referans analiz (ekibin dondurulmuş sonuçları) ya da runs/<id>/ altındaki bir
 çalıştırma. Ekranlar hangisinin açık olduğunu bilmez; hepsi bu sınıfın alanlarını okur.
 
-Referans:   inventory/inventory_v1.0.csv, ai/results_v2_llm.csv, ai/residual_risk.csv,
+Referans:   inventory/inventory_v1.0.csv, inventory/control_mapping.csv, inventory/after_controls.csv,
+            inventory/raw/statik_kanitlar.json, ai/results_v2_llm.csv, ai/residual_risk.csv,
             graph/paths.json, ekibin önlem motoru (ai/onlem_secimi.py → Model)
 Çalıştırma: runs/<id>/inventory.csv, ai_skorlari.csv, graph/paths.json ve aynı motorun çalıştırmaya
             uyarlanmış hali (app/pipeline/calisma_modeli.kur)
@@ -16,6 +17,8 @@ from pathlib import Path
 from config import AI_DIR, FROZEN_INVENTORY, GRAPH_DIR
 
 REFERANS = "referans"
+INV_DIR = FROZEN_INVENTORY.parent
+STATIK_KANIT_YOLU = INV_DIR / "raw" / "statik_kanitlar.json"
 
 
 def _csv(yol):
@@ -25,22 +28,29 @@ def _csv(yol):
         return list(csv.DictReader(f))
 
 
+def _statik_kanit_oku():
+    if not STATIK_KANIT_YOLU.exists():
+        return {}
+    try:
+        return json.loads(STATIK_KANIT_YOLU.read_text(encoding="utf-8")).get("kayitlar", {})
+    except ValueError:
+        return {}
+
+
 @lru_cache(maxsize=1)
 def _motor():
     from pipeline import calisma_modeli
     return calisma_modeli.motor_modulu()
 
 
-@lru_cache(maxsize=1)
-def _artik_risk():
-    return {r["vuln_id"]: r for r in _csv(AI_DIR / "residual_risk.csv")}
-
-
 class Kaynak:
     def __init__(self, analiz_id):
         self.id = analiz_id
         self.mod = _motor()
-        rr = _artik_risk()
+        rr = {r["vuln_id"]: r for r in _csv(AI_DIR / "residual_risk.csv")}
+        esleme = {r["vuln_id"]: r for r in _csv(INV_DIR / "control_mapping.csv")}
+        sonrasi = {r["vuln_id"]: r for r in _csv(INV_DIR / "after_controls.csv")}
+        statik = _statik_kanit_oku()
         if analiz_id == REFERANS:
             self.klasor = None
             self.envanter = {r["vuln_id"]: r for r in _csv(FROZEN_INVENTORY)}
@@ -58,8 +68,11 @@ class Kaynak:
             self.ham_yollar = json.loads((self.klasor / "graph" / "paths.json").read_text(encoding="utf-8"))
             self.kontrol = dict(self.m.kontroller)
             self.yol_onlemleri = self.m.yol_onlemleri
-        # Kontrol dayanağı (test / gerekçe) ekibin eşlemesinden; eşlemesi olmayan yeni kayıtlarda yok
+        # Kontrol dayanağı ve doğrulama kanıtları: referans envanterle eşleşen kayıtlarda kullanılır
         self.dayanak = {v: rr[v]["dayanak"] for v in self.kontrol if v in rr}
+        self.esleme_kaniti = {v: esleme[v].get("kanit", "") for v in self.envanter if v in esleme}
+        self.sonrasi = {v: sonrasi[v] for v in self.envanter if v in sonrasi}
+        self.statik_kanit = {v: statik[v] for v in self.envanter if v in statik}
         self.etkinlik = self.m.mevcut
         self._risk_tablosu = {tuple(y["yol"]): y for y in self.m.yollar}
 
@@ -88,10 +101,19 @@ class Kaynak:
 def _imza(analiz_id):
     """Dosyalar değişince önbellek yenilensin diye değişme zamanları."""
     if analiz_id == REFERANS:
-        return ()
+        dosyalar = (
+            FROZEN_INVENTORY,
+            INV_DIR / "control_mapping.csv",
+            INV_DIR / "after_controls.csv",
+            STATIK_KANIT_YOLU,
+            AI_DIR / "results_v2_llm.csv",
+            AI_DIR / "residual_risk.csv",
+            GRAPH_DIR / "paths.json",
+        )
+        return tuple(p.stat().st_mtime_ns if p.exists() else 0 for p in dosyalar)
     from pipeline import runs
     d = runs.run_dir(analiz_id)
-    return tuple((d / f).stat().st_mtime if (d / f).exists() else 0
+    return tuple((d / f).stat().st_mtime_ns if (d / f).exists() else 0
                  for f in ("inventory.csv", "ai_skorlari.csv", "graph/paths.json"))
 
 

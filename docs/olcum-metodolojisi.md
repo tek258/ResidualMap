@@ -95,7 +95,17 @@ Bu üç örnek projenin üç ana bulgusunu temsil ediyor: kontroller bazı riskl
 
 Saldırı grafiğindeki her yol (`graph/paths.json`) için:
 
-1. **Yol riski:** K3'ün S2'de seçtiği yöntemle (`docs/yol-risk-yontemi.md`) hesaplanır. Önce/sonra karşılaştırması için aynı yöntem iki kez uygulanır: bir kez `risk_before`, bir kez `risk_after` değerleriyle. Yöntem değiştirilmez, yalnızca girdi değişir.
+1. **Yol riski:** K3'ün S2'de seçtiği yöntemle (`docs/yol-risk-yontemi.md`) hesaplanır: `Π P_i (1 − e_i) × C_hedef`. Önce/sonra karşılaştırması için aynı yöntem iki kez uygulanır: bir kez `risk_before`, bir kez `risk_after` değerleriyle. Yöntem değiştirilmez, yalnızca girdi değişir.
+   - **Erişilebilirlik çarpanı:** `P_i = CVSS sömürülebilirlik olasılığı × erişilebilirlik çarpanı`. Çarpan, `inventory/raw/statik_kanitlar.json`'daki doğrulanmış erişilebilirlik sınıfından gelir (`tools/kanit_dogrula.py`):
+
+     | Sınıf | Kayıtlar | Çarpan |
+     |---|---|---|
+     | Uygulama, yapılandırma, istemci; doğrudan çalışma zamanı | V001–V021, V022, V030, V034 | 1.00 |
+     | Dolaylı çalışma zamanı (aktif alt kütüphane) | V023, V025, V026, V027, V028, V033 | 0.60 |
+     | Dolaylı/kısıtlı (açıklı fonksiyon çağrılmıyor), işletim sistemi paketi | V024, V031, V032, V035, V036 | 0.25 |
+     | Yalnızca kurulum/derleme bağımlılığı | V029 | 0.10 |
+
+     Çarpan yalnızca yol olasılığını ölçekler; zafiyet düzeyindeki artık risk (Bölüm 4) değişmez. Hiçbir kayıt grafikten çıkarılmaz: V029 imajda durduğu için tedarik zinciri riski sıfır değildir, ama canlı HTTP açıklarının önüne geçmez. Aynı formül beş yerde birebir kullanılır: `graph/find_paths.py` (`etkin_olasilik`), `graph/paths_after.py`, `ai/onlem_secimi.py`, `app/pipeline/calisma_modeli.py` ve (Model üzerinden) `app/server/kaynak.py`. Statik kanıtı olmayan yeni taranan kayıtlarda çarpan 1.00'dır.
 2. **Yol durumu** (K3, `cut_edges.py`):
    - **kesildi:** yoldaki en az bir zafiyetin toplam etkinliği ≥ 0.9 (pratikte: `engeller` + `test`)
    - **zayifladi:** kesilmedi ama yoldaki en az bir zafiyetin toplam etkinliği > 0
@@ -138,6 +148,7 @@ Sonuç bir paragraf ve küçük bir tabloyla rapora girer. Sıralama az değişi
 | 3 | Birden fazla kontrol: `1 − Π(1 − e_i)` | Onaylandı (K1, 18.11.2026) |
 | 4 | `varsayim` dayanaklı eşlemeler hesaba katılmaz, ayrı raporlanır | Onaylandı (K1, 18.11.2026) |
 | 5 | Yol riski K3'ün mevcut yöntemiyle; "kesildi" eşiği toplam etkinlik ≥ 0.9 | Onaylandı (K1, 18.11.2026) |
+| 6 | Yol olasılığına statik kanıttaki erişilebilirlik çarpanı uygulanır (1.00 / 0.60 / 0.25 / 0.10); giriş noktası rota kuralından, hedef kayıt bazlı kanıttan gelir | K1, 13.12.2026 |
 
 **Seçilen `risk_before` skoru (S4-K4 sonrası doldurulacak):** <!-- v2 / v1 / baseline ve gerekçe -->
 
@@ -146,6 +157,7 @@ Sonuç bir paragraf ve küçük bir tabloyla rapora girer. Sıralama az değişi
 - **Etkinlik değerleri atanmış, ölçülmemiş.** Duyarlılık analiziyle desteklenir ama gerçek bir saldırı istatistiğine dayanmaz.
 - **Testler sınırlı.** Her zafiyet için birkaç yük denendi; "test" dayanağı "her varyasyon engellenir" anlamına gelmez (bu yüzden 0.9).
 - **Kontrollerin bağımsızlığı varsayıldı** (Bölüm 3).
+- **Erişilebilirlik çarpanları sınıf düzeyinde seçildi.** 1.00 / 0.60 / 0.25 / 0.10 değerleri statik kanıttaki sınıfı sıralar; ölçülmüş sömürü olasılıkları değildir. Sınıflar kaynak kodla doğrulandı, değerler ise etkinlik değerleri gibi atanmıştır.
 - **Risk skorları modelden geliyor.** Modelin hataları artık riske de taşınır; model değerlendirmesi (S4-K4) bu yüzden önemli.
 - **Küçük örneklem.** 36 kayıt; yüzdeler birkaç kaydın değişmesiyle belirgin biçimde oynayabilir.
 - **Yalnızca bir anlık görüntü.** Sonuçlar 24.11.2026'da dondurulan lab yapılandırmasını yansıtır.

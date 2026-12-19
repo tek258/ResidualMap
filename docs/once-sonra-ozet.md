@@ -13,7 +13,7 @@ Kontroller (WAF, sanal yama, IDS, IAM, segmentasyon) devreye girdikten sonra art
 | Bütün kayıtlar | 36 | 240.30 | 163.33 | 76.97 | %32.0 | 2.14 |
 | **Yalnızca test kanıtlı** | 15 | 88.20 | 12.21 | 75.99 | %86.2 | 5.07 |
 
-Güvenilir sayı ikinci satır: etkinliği test edilmiş eşlemelere dayanıyor. `varsayim` dayanaklı 12 kayıt hesaba katılmadı (etkinlik 0, `risk_after = risk_before`).
+Güvenilir sayı ikinci satır: etkinliği test edilmiş eşlemelere dayanıyor. `varsayim` dayanaklı 0 kayıt hesaba katılmadı (etkinlik 0, `risk_after = risk_before`).
 
 ## 2. Kontroller açıkken durum
 
@@ -21,9 +21,9 @@ Güvenilir sayı ikinci satır: etkinliği test edilmiş eşlemelere dayanıyor.
 |---|---|
 | engellendi | 12 |
 | azaltildi | 3 |
-| tespit_edildi | 0 |
-| erisilebilir | 16 |
-| test_edilmedi | 5 |
+| tespit_edildi | 1 |
+| erisilebilir | 20 |
+| test_edilmedi | 0 |
 
 ## 3. Kaynak türüne göre
 
@@ -50,14 +50,14 @@ Kütüphane zafiyetlerinde düşüş %0.0: ağ kontrolleri paketlerin içini gö
 | Kayıt | Ad | Risk | Durum | Açıklama |
 |---|---|---|---|---|
 | V022 | jsonwebtoken 0.1.0 / 0.4.0 - CVE-2015-9235 | 9.30 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
-| V011 | Zayif guvenlik sorusu ile sifre sifirlama (Reset Jim's Password) | 7.80 | test_edilmedi | Mantıksal / iş kuralı açığı; geçerli biçimdeki isteği WAF, IDS ve IAM ayırt edemiyor. |
+| V011 | Zayif guvenlik sorusu ile sifre sifirlama (Reset Jim's Password) | 7.80 | erisilebilir | Mantıksal / iş kuralı açığı; geçerli biçimdeki isteği WAF, IDS ve IAM ayırt edemiyor. |
 | V024 | lodash 2.4.2 - CVE-2021-23337 | 7.80 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
 | V027 | decompress 4.2.1 - CVE-2026-101894 | 7.80 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
 | V030 | express-jwt 0.1.3 - CVE-2020-15084 | 7.80 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
 | V033 | ws 7.4.6 - CVE-2024-37890 | 7.80 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
 | V036 | libc6 2.41-12+deb13u3 - CVE-2019-1010022 | 7.80 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
 | V023 | lodash 2.4.2 - CVE-2019-10744 | 7.60 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
-| V014 | Acikta kalan kimlik bilgileri (Exposed Credentials) | 7.50 | test_edilmedi | Kimlik bilgisi istemci tarafı koda gömülü; ağ kontrolleri dosyanın içeriğini değiştirmez. |
+| V014 | Acikta kalan kimlik bilgileri (Exposed Credentials) | 7.50 | erisilebilir | Kimlik bilgisi istemci tarafı koda gömülü; ağ kontrolleri dosyanın içeriğini değiştirmez. |
 | V031 | moment 2.0.0 - CVE-2022-24785 | 7.50 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
 | V032 | moment 2.0.0 - CVE-2017-18214 | 7.50 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
 | V025 | crypto-js 3.3.0 - CVE-2023-46233 | 7.30 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
@@ -66,8 +66,8 @@ Kütüphane zafiyetlerinde düşüş %0.0: ağ kontrolleri paketlerin içini gö
 | V029 | tar 6.2.1 - CVE-2026-23950 | 7.30 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
 | V035 | libc6 2.41-12+deb13u3 - CVE-2026-5450 | 7.30 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
 | V034 | multer 1.4.5-lts.2 - CVE-2025-47944 | 7.00 | erisilebilir | Kütüphane zafiyeti; hiçbir yama uygulanmadı ve ağ kontrolleri paketin içini görmez. |
-| V006 | IDOR - baska kullanicinin sepetini gorme (View Basket) | 5.80 | test_edilmedi | Mantıksal / iş kuralı açığı; geçerli biçimdeki isteği WAF, IDS ve IAM ayırt edemiyor. |
-| V007 | IDOR - baska kullanicinin sepetini degistirme (Manipulate Basket) | 5.80 | test_edilmedi | Mantıksal / iş kuralı açığı; geçerli biçimdeki isteği WAF, IDS ve IAM ayırt edemiyor. |
+| V006 | IDOR - baska kullanicinin sepetini gorme (View Basket) | 5.80 | erisilebilir | Mantıksal / iş kuralı açığı; geçerli biçimdeki isteği WAF, IDS ve IAM ayırt edemiyor. |
+| V007 | IDOR - baska kullanicinin sepetini degistirme (Manipulate Basket) | 5.80 | erisilebilir | Mantıksal / iş kuralı açığı; geçerli biçimdeki isteği WAF, IDS ve IAM ayırt edemiyor. |
 | V020 | Tehlikeli JS fonksiyonlari | 3.80 | erisilebilir | Eksik güvenlik başlığı ya da istemci tarafı bulgu; kontroller sonrası taramada hâlâ var. |
 
 ## 6. Grafik

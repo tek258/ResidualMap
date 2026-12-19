@@ -14,12 +14,12 @@
         "secondary_v2_score": 9.5
     },
     {
-        "source": "node_entry_web",
+        "source": "node_entry_api",
         "target": "node_target_admin",
         "target_name": "node_target_admin",
         "target_criticality": 10.0,
         "path": [
-            "node_entry_web",
+            "node_entry_api",
             "V008",
             "node_target_admin"
         ],
@@ -42,63 +42,6 @@
         "secondary_v2_score": 9.3
     },
     {
-        "source": "node_entry_dependency",
-        "target": "node_target_rce",
-        "target_name": "node_target_rce",
-        "target_criticality": 10.0,
-        "path": [
-            "node_entry_dependency",
-            "V027",
-            "node_target_rce"
-        ],
-        "length": 2,
-        "path_risk": 10.0,
-        "secondary_v2_score": 7.8
-    },
-    {
-        "source": "node_entry_dependency",
-        "target": "node_target_rce",
-        "target_name": "node_target_rce",
-        "target_criticality": 10.0,
-        "path": [
-            "node_entry_dependency",
-            "V036",
-            "node_target_rce"
-        ],
-        "length": 2,
-        "path_risk": 10.0,
-        "secondary_v2_score": 7.8
-    },
-    {
-        "source": "node_entry_dependency",
-        "target": "node_target_rce",
-        "target_name": "node_target_rce",
-        "target_criticality": 10.0,
-        "path": [
-            "node_entry_dependency",
-            "V023",
-            "node_target_rce"
-        ],
-        "length": 2,
-        "path_risk": 10.0,
-        "secondary_v2_score": 7.6
-    },
-    {
-        "source": "node_entry_search",
-        "target": "node_target_admin",
-        "target_name": "node_target_admin",
-        "target_criticality": 10.0,
-        "path": [
-            "node_entry_search",
-            "V002",
-            "V025",
-            "node_target_admin"
-        ],
-        "length": 3,
-        "path_risk": 10.0,
-        "secondary_v2_score": 7.5
-    },
-    {
         "source": "node_entry_web",
         "target": "node_target_admin",
         "target_name": "node_target_admin",
@@ -111,62 +54,6 @@
         "length": 2,
         "path_risk": 10.0,
         "secondary_v2_score": 7.5
-    },
-    {
-        "source": "node_entry_dependency",
-        "target": "node_target_rce",
-        "target_name": "node_target_rce",
-        "target_criticality": 10.0,
-        "path": [
-            "node_entry_dependency",
-            "V031",
-            "node_target_rce"
-        ],
-        "length": 2,
-        "path_risk": 10.0,
-        "secondary_v2_score": 7.5
-    },
-    {
-        "source": "node_entry_dependency",
-        "target": "node_target_admin",
-        "target_name": "node_target_admin",
-        "target_criticality": 10.0,
-        "path": [
-            "node_entry_dependency",
-            "V028",
-            "node_target_admin"
-        ],
-        "length": 2,
-        "path_risk": 10.0,
-        "secondary_v2_score": 7.3
-    },
-    {
-        "source": "node_entry_dependency",
-        "target": "node_target_rce",
-        "target_name": "node_target_rce",
-        "target_criticality": 10.0,
-        "path": [
-            "node_entry_dependency",
-            "V035",
-            "node_target_rce"
-        ],
-        "length": 2,
-        "path_risk": 10.0,
-        "secondary_v2_score": 7.3
-    },
-    {
-        "source": "node_entry_dependency",
-        "target": "node_target_rce",
-        "target_name": "node_target_rce",
-        "target_criticality": 10.0,
-        "path": [
-            "node_entry_dependency",
-            "V029",
-            "node_target_rce"
-        ],
-        "length": 2,
-        "path_risk": 7.294,
-        "secondary_v2_score": 7.3
     },
     {
         "source": "node_entry_search",
@@ -226,13 +113,13 @@
     },
     {
         "source": "node_entry_dependency",
-        "target": "node_target_dos",
-        "target_name": "node_target_dos",
-        "target_criticality": 6.0,
+        "target": "node_target_rce",
+        "target_name": "node_target_rce",
+        "target_criticality": 10.0,
         "path": [
             "node_entry_dependency",
-            "V033",
-            "node_target_dos"
+            "V027",
+            "node_target_rce"
         ],
         "length": 2,
         "path_risk": 6.0,
@@ -240,17 +127,46 @@
     },
     {
         "source": "node_entry_dependency",
-        "target": "node_target_dos",
-        "target_name": "node_target_dos",
-        "target_criticality": 6.0,
+        "target": "node_target_rce",
+        "target_name": "node_target_rce",
+        "target_criticality": 10.0,
         "path": [
             "node_entry_dependency",
-            "V032",
-            "node_target_dos"
+            "V023",
+            "node_target_rce"
         ],
         "length": 2,
         "path_risk": 6.0,
+        "secondary_v2_score": 7.6
+    },
+    {
+        "source": "node_entry_search",
+        "target": "node_target_admin",
+        "target_name": "node_target_admin",
+        "target_criticality": 10.0,
+        "path": [
+            "node_entry_search",
+            "V002",
+            "V025",
+            "node_target_admin"
+        ],
+        "length": 3,
+        "path_risk": 6.0,
         "secondary_v2_score": 7.5
+    },
+    {
+        "source": "node_entry_dependency",
+        "target": "node_target_admin",
+        "target_name": "node_target_admin",
+        "target_criticality": 10.0,
+        "path": [
+            "node_entry_dependency",
+            "V028",
+            "node_target_admin"
+        ],
+        "length": 2,
+        "path_risk": 6.0,
+        "secondary_v2_score": 7.3
     },
     {
         "source": "node_entry_dependency",
@@ -315,20 +231,6 @@
         "target_criticality": 8.0,
         "path": [
             "node_entry_api",
-            "V006",
-            "node_target_account_takeover"
-        ],
-        "length": 2,
-        "path_risk": 5.8352,
-        "secondary_v2_score": 5.8
-    },
-    {
-        "source": "node_entry_api",
-        "target": "node_target_account_takeover",
-        "target_name": "node_target_account_takeover",
-        "target_criticality": 8.0,
-        "path": [
-            "node_entry_api",
             "V007",
             "node_target_account_takeover"
         ],
@@ -385,6 +287,20 @@
         "target_criticality": 7.0,
         "path": [
             "node_entry_api",
+            "V006",
+            "node_target_leak"
+        ],
+        "length": 2,
+        "path_risk": 5.1058,
+        "secondary_v2_score": 5.8
+    },
+    {
+        "source": "node_entry_api",
+        "target": "node_target_leak",
+        "target_name": "node_target_leak",
+        "target_criticality": 7.0,
+        "path": [
+            "node_entry_api",
             "V010",
             "node_target_leak"
         ],
@@ -393,12 +309,12 @@
         "secondary_v2_score": 5.8
     },
     {
-        "source": "node_entry_web",
+        "source": "node_entry_login",
         "target": "node_target_account_takeover",
         "target_name": "node_target_account_takeover",
         "target_criticality": 8.0,
         "path": [
-            "node_entry_web",
+            "node_entry_login",
             "V011",
             "node_target_account_takeover"
         ],
@@ -408,17 +324,17 @@
     },
     {
         "source": "node_entry_dependency",
-        "target": "node_target_account_takeover",
-        "target_name": "node_target_account_takeover",
-        "target_criticality": 8.0,
+        "target": "node_target_dos",
+        "target_name": "node_target_dos",
+        "target_criticality": 6.0,
         "path": [
             "node_entry_dependency",
-            "V026",
-            "node_target_account_takeover"
+            "V033",
+            "node_target_dos"
         ],
         "length": 2,
-        "path_risk": 4.5712,
-        "secondary_v2_score": 7.3
+        "path_risk": 3.6,
+        "secondary_v2_score": 7.8
     },
     {
         "source": "node_entry_web",
@@ -477,20 +393,6 @@
         "secondary_v2_score": 7.8
     },
     {
-        "source": "node_entry_dependency",
-        "target": "node_target_rce",
-        "target_name": "node_target_rce",
-        "target_criticality": 10.0,
-        "path": [
-            "node_entry_dependency",
-            "V024",
-            "node_target_rce"
-        ],
-        "length": 2,
-        "path_risk": 3.177,
-        "secondary_v2_score": 7.8
-    },
-    {
         "source": "node_entry_web",
         "target": "node_target_leak",
         "target_name": "node_target_leak",
@@ -503,5 +405,103 @@
         "length": 2,
         "path_risk": 2.9176,
         "secondary_v2_score": 4.5
+    },
+    {
+        "source": "node_entry_dependency",
+        "target": "node_target_rce",
+        "target_name": "node_target_rce",
+        "target_criticality": 10.0,
+        "path": [
+            "node_entry_dependency",
+            "V036",
+            "node_target_rce"
+        ],
+        "length": 2,
+        "path_risk": 2.5,
+        "secondary_v2_score": 7.8
+    },
+    {
+        "source": "node_entry_dependency",
+        "target": "node_target_rce",
+        "target_name": "node_target_rce",
+        "target_criticality": 10.0,
+        "path": [
+            "node_entry_dependency",
+            "V031",
+            "node_target_rce"
+        ],
+        "length": 2,
+        "path_risk": 2.5,
+        "secondary_v2_score": 7.5
+    },
+    {
+        "source": "node_entry_dependency",
+        "target": "node_target_rce",
+        "target_name": "node_target_rce",
+        "target_criticality": 10.0,
+        "path": [
+            "node_entry_dependency",
+            "V035",
+            "node_target_rce"
+        ],
+        "length": 2,
+        "path_risk": 2.5,
+        "secondary_v2_score": 7.3
+    },
+    {
+        "source": "node_entry_dependency",
+        "target": "node_target_leak",
+        "target_name": "node_target_leak",
+        "target_criticality": 7.0,
+        "path": [
+            "node_entry_dependency",
+            "V026",
+            "node_target_leak"
+        ],
+        "length": 2,
+        "path_risk": 2.3996,
+        "secondary_v2_score": 7.3
+    },
+    {
+        "source": "node_entry_dependency",
+        "target": "node_target_dos",
+        "target_name": "node_target_dos",
+        "target_criticality": 6.0,
+        "path": [
+            "node_entry_dependency",
+            "V032",
+            "node_target_dos"
+        ],
+        "length": 2,
+        "path_risk": 1.5,
+        "secondary_v2_score": 7.5
+    },
+    {
+        "source": "node_entry_dependency",
+        "target": "node_target_rce",
+        "target_name": "node_target_rce",
+        "target_criticality": 10.0,
+        "path": [
+            "node_entry_dependency",
+            "V024",
+            "node_target_rce"
+        ],
+        "length": 2,
+        "path_risk": 0.794,
+        "secondary_v2_score": 7.8
+    },
+    {
+        "source": "node_entry_dependency",
+        "target": "node_target_rce",
+        "target_name": "node_target_rce",
+        "target_criticality": 10.0,
+        "path": [
+            "node_entry_dependency",
+            "V029",
+            "node_target_rce"
+        ],
+        "length": 2,
+        "path_risk": 0.729,
+        "secondary_v2_score": 7.3
     }
 ]

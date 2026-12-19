@@ -21,7 +21,8 @@ export function useIs(baslangic: IsDurumu | null, bitti?: (i: IsDurumu) => void)
   return [is_, setIs] as const;
 }
 
-export default function IsIzleyici({ is_, gunluk = false }: { is_: IsDurumu; gunluk?: boolean }) {
+/** iptal=false: yarıda kesilmemesi gereken işler için (ör. WAF modunu geri alan canlı sömürü) iptal düğmesi gösterilmez. */
+export default function IsIzleyici({ is_, gunluk = false, iptal = true }: { is_: IsDurumu; gunluk?: boolean; iptal?: boolean }) {
   const suruyor = is_.durum === "calisiyor";
   const oran = is_.ilerleme ?? Math.min(0.95, is_.sure_sn / 120);
   return (
@@ -32,7 +33,7 @@ export default function IsIzleyici({ is_, gunluk = false }: { is_: IsDurumu; gun
           {suruyor ? `${is_.mesaj} · ${Math.round(is_.sure_sn)} sn` : is_.durum === "bitti" ? `Bitti · ${Math.round(is_.sure_sn)} sn`
             : is_.durum === "iptal" ? "İptal edildi" : `Hata: ${is_.hata}`}
         </span>
-        {suruyor && (
+        {suruyor && iptal && (
           <button type="button" className="ml-auto text-sm font-medium text-acik-metin" onClick={() => gonder(`/api/isler/${encodeURIComponent(is_.anahtar)}/iptal`)}>
             İptal et
           </button>

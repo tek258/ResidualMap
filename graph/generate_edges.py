@@ -112,9 +112,12 @@ def generate_attack_edges(csv_path=CSV_PATH, output_edges_path=OUTPUT_EDGES_PATH
                 "entry_point": row.get("entry_point", "").strip().lower(),
                 "requires_capability": row.get("requires_capability", "none").strip().lower() or "none",
                 "grants_capability": row.get("grants_capability", "none").strip().lower() or "none",
-                # İsteğe bağlı: uygulamanın 3. adımında yeni kayıtlar için onaylanan hedef.
-                # Dondurulmuş envanterde bu sütun yok; o zaman hedef aşağıdaki kuraldan gelir.
+                # Hedef: dondurulmuş envanterde kayıt bazlı kanıtlı hedef (hedef, hedef_gerekcesi;
+                # tools/kanit_dogrula.py), uygulamanın 3. adımında yeni kayıtlar için onaylanan hedef.
+                # Sütun boşsa hedef aşağıdaki CWE/yetkinlik kuralından gelir.
                 "hedef": (row.get("hedef") or "").strip(),
+                # Dondurulmuş envanterde hedefin kod/CIA kanıtı (tools/kanit_dogrula.py ile denetlenir)
+                "hedef_gerekcesi": (row.get("hedef_gerekcesi") or "").strip(),
             })
 
     unmapped_targets = []
@@ -146,12 +149,15 @@ def generate_attack_edges(csv_path=CSV_PATH, output_edges_path=OUTPUT_EDGES_PATH
         else:
             target_node = map_to_target(v_id, name, cwe_id, v["grants_capability"])
         if target_node is not None:
-            edges.append({
+            kenar = {
                 "source": v_id,
                 "target": target_node,
                 "relation": "Leads To",
                 "technique_name": TARGET_TECHNIQUE_NAMES[target_node]
-            })
+            }
+            if v["hedef_gerekcesi"]:
+                kenar["hedef_gerekcesi"] = v["hedef_gerekcesi"]
+            edges.append(kenar)
         else:
             unmapped_targets.append(v_id)
 

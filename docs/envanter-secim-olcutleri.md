@@ -42,6 +42,6 @@ V022, aynı CVE için Trivy'nin iki kurulu `jsonwebtoken` sürümünde (`0.1.0` 
 
 `entry_evidence` boş bırakılmaz. Kanıt, Juice Shop challenge adı ve özelliği, ZAP raporundaki gözlenen URL veya Trivy raporundaki paket/sürüm bilgisidir. Ham kaynakta endpoint ya da kullanıcı aidiyeti belirtilmediğinde, bu sınırlama açıkça yazılır; tahmin kanıt gibi sunulmaz. İncelenen kaynaklarda kanıtsız bırakılması gereken bir satır bulunmadı.
 
-V014 için `Exposed Credentials` challenge'ı yalnızca istemci tarafına sabitlenmiş, geçerli bir **test hesabı** kimlik bilgisinden söz eder. Challenge verisi belirli bir kullanıcıyı ya da hesabın admin olup olmadığını açıklamaz. Dolayısıyla `notes` alanı bu doğrulama sınırını belirtir ve `grants_capability` değeri `none` bırakılır.
+V014 için `Exposed Credentials` challenge'ı yalnızca istemci tarafına sabitlenmiş, geçerli bir **test hesabı** kimlik bilgisinden söz eder. Challenge verisi belirli bir kullanıcıyı ya da hesabın admin olup olmadığını açıklamaz. Bu sınır sonradan imajın kaynağıyla kaldırıldı: `data/static/users.yml:271-274` hesabı `role: 'admin'` olarak tanımlıyor. `notes` alanı bu kanıtı belirtir ve `grants_capability` değeri `admin_credentials` olur (`docs/yetkinlik-sozlugu.md`).
 
 Yetkinlik sütunlarının kapalı sözlüğü ve zafiyet başına eşlemeler için [`yetkinlik-sozlugu.md`](./yetkinlik-sozlugu.md) kullanılır.

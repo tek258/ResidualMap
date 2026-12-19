@@ -12,9 +12,22 @@ Saldırı grafiğinde zafiyet düğümlerinin (`V001`–`V036`) ulaşabileceği 
 
 ---
 
-## 2. CWE → Hedef Eşleme Tablosu (`generate_edges.py` Kümeleri)
+## 2. Kayıt Bazlı Kanıtlı Hedef (dondurulmuş 36 kayıt)
 
-`GRANTS_TARGETS` eşleşmesi olmadığında zafiyetin `cwe_id` değerine göre uygulanan kümeler ve tek cümlelik gerekçeleri:
+Dondurulmuş envanterde hedef artık CWE kümesinden türetilmez. Her kaydın hedefi `inventory/inventory_v1.0.csv` içindeki `hedef` ve `hedef_gerekcesi` sütunlarındadır; gerekçe kaynak kod satırına, verinin nasıl etkilendiğine ve NVD CVSS v3.1 CIA vektörüne dayanır. Tablonun kaynağı `tools/kanit_dogrula.py` içindeki `HEDEF_KANITI`; araç envanterle uyuşmayan hedefte hata verir ve gerekçeyi `inventory/raw/statik_kanitlar.json` (`hedef_kaniti`) ile `docs/kanit-dogrulama.md` (Bölüm 3) dosyalarına yazar. `generate_edges.py` `hedef` sütununu CWE kuralından önce kullanır ve gerekçeyi `Leads To` kenarına (`hedef_gerekcesi`) ekler; arayüzün sağ panelindeki "Neden bu varlığa gidiyor?" açıklaması da bu gerekçedir.
+
+CWE kümesiyle hedefi değişen kayıtlar:
+
+| Kayıt | CWE kümesine göre | Kanıtlı hedef | Kanıt |
+| :--- | :--- | :--- | :--- |
+| V006 | Hesap ele geçirme (`cwe-639`) | Veri sızıntısı | `routes/basket.ts:18-31` başka kullanıcının sepetini yalnızca okutuyor; oturum ya da hesap kontrolü vermiyor (`C:H/I:N/A:N`). |
+| V026 | Hesap ele geçirme (`cwe-331`) | Veri sızıntısı | crypto-js zayıf rastgeleliği yalnızca pdfkit'te (`routes/order.ts:42-43`) kullanılıyor; oturum jetonu üretiminde yok. |
+
+V014'ün hedefi (yönetici erişimi) değişmedi ama gerekçesi değişti: artık CWE-798 kümesinden değil, `data/static/users.yml:271-274`'te `testing@juice-sh.op` hesabının `role: 'admin'` olmasından ve kazandırdığı `admin_credentials` yetkinliğinden geliyor. V031 (moment, `C:N/I:H/A:N`) kod çalıştırma hedefinde kaldı: locale yol geçişi Node'da var olan bir `.js` dosyasını `require` ettiriyor (V027 Zip Slip ise dosya yazıyor); açıklı fonksiyon çağrılmadığı için yol olasılığı ×0.25.
+
+## 3. CWE → Hedef Eşleme Tablosu (yalnızca yeni taranan kayıtlar için yedek)
+
+Envanter dışı, yeni taranan kayıtlarda `hedef` sütunu boşsa ve `GRANTS_TARGETS` eşleşmesi yoksa zafiyetin `cwe_id` değerine göre uygulanan kümeler ve tek cümlelik gerekçeleri:
 
 | Hedef Düğümü | CWE Kümesi / Kuralı | Tek Cümlelik Gerekçe |
 | :--- | :--- | :--- |
@@ -26,7 +39,7 @@ Saldırı grafiğinde zafiyet düğümlerinin (`V001`–`V036`) ulaşabileceği 
 
 ---
 
-## 3. Yetkinliğe Göre Hedef Seçimi (`GRANTS_TARGETS`)
+## 4. Yetkinliğe Göre Hedef Seçimi (`GRANTS_TARGETS`)
 
 Hedef belirlenirken `map_to_target` içinde **ilk olarak `GRANTS_TARGETS`** kontrol edilir, ancak eşleşme yoksa CWE kümelerine geçilir:
 
@@ -39,17 +52,18 @@ CWE kümeleri yerine önce `GRANTS_TARGETS` bakılmasının nedeni, zafiyetin ka
 
 ---
 
-## 4. Zincirleme (`Chains To`) ve Giriş Kuralı
+## 5. Zincirleme (`Chains To`) ve Giriş Kuralı
 
 * Ön koşulu (`requires_capability != "none"`) bulunan zafiyetlere doğrudan giriş (`Entry Point`) kenarı verilmez; bu zafiyetlere yalnızca gerekli yeteneği (`grants_capability`) sağlayan önceki zafiyet üzerinden `Chains To` kenarıyla erişilir.
 * Mevcut envanterdeki tek zincir **V002 → V025** (`password_hashes`) bağlantısıdır.
+* **Giriş noktası `server.ts` rota tablosundan kuralla gelir** (`tools/kanit_dogrula.py` → `giris_kurali`): `login` kimlik doğrulama ve parola sıfırlama (`/rest/user/login`, `/rest/user/reset-password`); `search` ürün arama (`/rest/products/search`, `/#/search`); `api` doğrudan JSON/çok parçalı veri işleyen uçlar (`/api/*`, `/rest/basket*`, `/file-upload`); geri kalanı `web`. Bağımlılıklar `dependency` girişinden gelir ve açıklı koda ulaşan yol `tetikleyen_yol` alanında tutulur. Bu kurala göre V011 `web` → `login` (`server.ts:362, 617`) ve V008 `web` → `api` (`server.ts:427-441`) olarak düzeltildi; V010'un `auth_required` değeri `hayir` oldu (`server.ts:328` üzerinde `security.isAuthorized()` yok).
 
 ---
 
-## 5. Yedek Kural ve Üretim Sayıları
+## 6. Yedek Kural ve Üretim Sayıları
 
 * **Yedek kural:** `GRANTS_TARGETS`, özel `cwe-89` kuralı ve CWE kümeleri eşleşmezse zafiyet adında `"admin"` geçmesi durumunda `node_target_admin` seçilir; aksi halde `None` döner. Mevcut envanterde hiçbir kayıt bu yedek kurala düşmez (`"Tüm zafiyetler bir hedefe eşlendi"`).
 * **`python graph/generate_edges.py` çıktısı:**
   * **Toplam 72 kenar:** `Entry Point` 35, `Leads To` 36, `Chains To` 1
-  * **Girişler:** `dependency` 14, `web` 13, `api` 4, `login` 2, `search` 2
-  * **Hedefler:** `account_takeover` 12, `admin` 8, `rce` 7, `leak` 6, `dos` 3
+  * **Girişler:** `dependency` 14, `web` 11, `api` 5, `login` 3, `search` 2
+  * **Hedefler:** `account_takeover` 10, `admin` 8, `leak` 8, `rce` 7, `dos` 3

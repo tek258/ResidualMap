@@ -33,10 +33,19 @@ export interface Grafik {
   yollar: { giris: string; hedef: string; giris_id: string; hedef_id: string; zafiyetler: string[]; durum: DurumlarModa; risk: number | null }[];
 }
 
+export interface ZafiyetDogrulama {
+  tur: string; konum: string; uc_nokta: string; zincir?: string | null; erisilebilirlik?: string | null;
+  kod_aciklama: string; savunma_aciklama: string; kurallar: string[]; kanit_dosyasi: string; dayanak: string;
+  giris?: { nokta: string; rota: string; kanit: string; oturum: boolean } | null;
+  tetikleyen_yol?: string | null; carpan?: number | null;
+  hedef_kaniti?: { hedef: string; gerekce: string; cia: string } | null;
+}
+
 export interface Zafiyet {
   id: string; ad: string; tam_ad: string; kaynak: string; cwe: string; cve: string | null;
   cvss: number | null; ai: number | null; ai_sinif: string | null; ai_gerekce: string | null;
   durum: DurumlarModa; yol: number; emin_degil: boolean; yeni: boolean; ai_kaynak: string | null; kanit: string;
+  notlar?: string; kontrol_kaniti?: string; dogrulama?: ZafiyetDogrulama | null;
   nasil: string; kazanim: string; neden: { hedef: string; metin: string; zincir: boolean }[]; durdur: string;
 }
 
@@ -45,6 +54,22 @@ export interface Savunma {
   canli_sonuc: boolean; calisma: { durum: "bos" | "calisiyor" | "bitti" | "hata"; baslangic: number | null; mesaj: string };
   kaynak: string; toplam: number; engellenen: number; normal: number; dogrulanan: number; beklenmeyen: number;
   kategoriler: { id: string; ad: string; alt: string; gruplar: { ad: string; alt: string; testler: SavunmaTesti[] }[] }[];
+}
+
+export interface SomuruFazi {
+  id: "savunmasiz" | "savunmali"; ad: string; alt: string; waf_modu: string | null;
+  saldiri_http: number | null; kontrol_http: number | null; sonuc: string;
+  oturum: { email: string | null; rol: string | null; token_kisa: string | null } | null;
+  ids: { on: number; arka: number; imzalar: string[] } | null;
+}
+export interface SomuruSonucu {
+  ok: boolean; mesaj: string; zaman: string | null; sure_sn: number | null; hedef: string | null;
+  ilk_waf_modu: string | null; son_waf_modu: string | null; waf_geri_alinamadi: boolean;
+  fazlar: SomuruFazi[]; kontroller: { ad: string; durum: "ok" | "hata" | "uyari"; detay: string }[]; cikti: string;
+}
+export interface Somuru {
+  zafiyet: { id: string; ad: string; yuk: string; alan: string; savunma: string; challenge: string };
+  sonuc: SomuruSonucu | null; calisma: IsDurumu | null;
 }
 
 export interface PlanAdimi { onlem: string; yol_riski: number; acik: number; zayifladi: number; kesildi: number }

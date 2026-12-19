@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { gonder, useApi, type Ortam, type Ozet, type Savunma as SavunmaVeri, type SavunmaTesti } from "../api";
+import CanliSomuru from "../bilesenler/CanliSomuru";
 import { Durumlu, Kart, Metrik, SayfaBasligi, birlestir } from "../bilesenler/ortak";
 import { useKalici } from "../kalici";
 
@@ -19,6 +20,7 @@ export default function Savunma() {
   const [uyari, setUyari] = useKalici<string | null>("savunma.uyari", null);
   const onceki = useRef(veri?.calisma.durum);
   const calisiyor = veri?.calisma.durum === "calisiyor";
+  const [somuruSuruyor] = useKalici<boolean>("savunma.somuru.suruyor", false);   // gösterim WAF modunu değiştiriyor
 
   // Test sürerken durumu sor; bitince sonuçları satır satır göster
   useEffect(() => {
@@ -51,7 +53,9 @@ export default function Savunma() {
         sag={
           <div className="flex items-center gap-3">
             {ortam && <a href={ortam.pano_url} target="_blank" rel="noreferrer" className="px-2 py-3 font-medium">Panoda gör ↗</a>}
-            <button type="button" onClick={calistir} className="rounded-xl bg-vurgu px-5 py-3 font-semibold text-white hover:bg-vurgu-koyu">
+            <button type="button" onClick={calistir} disabled={somuruSuruyor}
+              title={somuruSuruyor ? "Canlı sömürü gösterimi sürüyor" : undefined}
+              className="rounded-xl bg-vurgu px-5 py-3 font-semibold text-white hover:bg-vurgu-koyu disabled:opacity-60 disabled:hover:bg-vurgu">
               {calisiyor ? "Çalışıyor…" : "Testi çalıştır"}
             </button>
           </div>
@@ -99,6 +103,8 @@ export default function Savunma() {
                   </div>
                 )}
               </Kart>
+
+              <CanliSomuru labHazir={ortam?.lab_hazir} testSuruyor={calisiyor} />
 
               {v.kategoriler.map((k) => (
                 <section key={k.id} className="flex flex-col gap-3.5">

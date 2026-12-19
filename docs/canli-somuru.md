@@ -3,7 +3,8 @@
 Hocanın final sunumu geri bildirimi (madde 1): seçilen bir zafiyet lab'da gerçekten sömürülsün, sonra savunma açıkken aynı saldırının engellendiği gösterilsin.
 
 - **Betik:** `defense/canli-somuru.py` (yalnızca standart kütüphane)
-- **API:** `app/server/somuru.py` (betiği `app/pipeline/canli_somuru.py` üzerinden `--json` ile çağırır); uç noktalar aşağıda. Ön yüz (Savunma sekmesi) ayrı yapılacak.
+- **API:** `app/server/somuru.py` (betiği `app/pipeline/canli_somuru.py` üzerinden `--json` ile çağırır); uç noktalar aşağıda.
+- **Ekran:** Savunma sekmesi, "Canlı sömürü gösterimi" bölümü (`app/web/src/bilesenler/CanliSomuru.tsx`)
 - **Zafiyet:** V001, giriş formunda SQL enjeksiyonu (Juice Shop eğitim challenge'ı "Login Admin")
 - **Savunma:** sanal yama SY-7 (kural 10160, e-posta alanında tek tırnak) ve CRS 942100 (`inventory/control_mapping.csv`, V001 satırı)
 
@@ -71,4 +72,4 @@ Testler: `python -m pytest app/server/test_api.py` (gösterim testleri lab gerek
 | Demo sonunda WAF engelleme modunda (`On`) | Kontrol "WAF sonunda engelleme modunda" (dosyadan okunur) |
 | Suricata demo boyunca ve sonrasında çalışıyor | Kontrol "Suricata kesintisiz çalıştı" (başlama zamanı değişmedi) ve iki fazda da IDS alarmı |
 | `defense/test-waf.sh` 0 beklenmeyen sonuç | Gösterimden sonra testi çalıştır (Savunma sekmesi "Testi çalıştır" ya da `bash test-waf.sh`) |
-| Sunumda canlı çalıştırma ya da yedek kayıt/ekran görüntüsü | Ön yüz bağlanınca Savunma sekmesinden; yedek olarak `python defense/canli-somuru.py --kayit` çıktısı ve ekran kaydı |
+| Sunumda canlı çalıştırma ya da yedek kayıt/ekran görüntüsü | Savunma sekmesi, "Sömürüyü çalıştır"; yedek olarak `python defense/canli-somuru.py --kayit` çıktısı ve ekran kaydı |
