@@ -3,4 +3,8 @@ pyvis>=0.3
 networkx>=3.0
 pandas
 fastapi>=0.110
-uvicorn>=0.29
+uvicorn>=0.29          # ASGI sunucusu (app/server/main.py)
+matplotlib>=3.8         # grafik/plot (ai/before_after.py, ai/onlem_secimi.py)
+requests>=2.31          # HTTP istemcisi (ai/model_v1_local_llm.py, ai/model_v2_local_llm.py, ai/fetch_scores.py)
+scipy>=1.11             # bilimsel hesap (ai/v1_hata_analizi.py, ai/v2_degerlendirme.py)
+python-dotenv>=1.0      # .env yükleme (ai/fetch_scores.py)

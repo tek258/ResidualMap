@@ -188,10 +188,36 @@ def test_gecersiz_analiz_kimligi():
     assert c.get("/api/analizler/yok-boyle").status_code in (404, 409)
 
 
+def test_analiz_baglanti_elle():
+    import shutil
+    from pipeline import runs
+    rid = c.post("/api/analizler", json={"ornek": True}).json()["id"]
+    try:
+        c.post(f"/api/analizler/{rid}/bulgular", json={"secim": "kural"})
+        bag = c.get(f"/api/analizler/{rid}/baglanti").json()
+        assert bag["secenekler"]["hedefler"] and bag["yeniler"]
+        ilk = next((y for y in bag["yeniler"] if not y["hedef_id"]), bag["yeniler"][0])
+        r = c.put(f"/api/analizler/{rid}/baglanti", json={
+            "vuln_id": ilk["id"], "hedef": "node_target_leak", "entry_point": "api",
+        })
+        assert r.status_code == 200
+        guncel = next(y for y in r.json()["yeniler"] if y["id"] == ilk["id"])
+        assert guncel["hedef_id"] == "node_target_leak"
+        assert guncel["entry_point"] == "api"
+        assert guncel["kaynak"] == "elle"
+        # Geçersiz hedef reddedilmeli
+        bad = c.put(f"/api/analizler/{rid}/baglanti", json={"vuln_id": ilk["id"], "hedef": "gecersiz_hedef"})
+        assert bad.status_code == 409
+    finally:
+        shutil.rmtree(runs.run_dir(rid), ignore_errors=True)
+
+
 def test_modele_giden_prompt_ve_rapor():
     p = c.get("/api/zafiyetler/V035/prompt").json()
     assert "libc6" in p["kanit"] and p["model"] and len(p["prompt"]) > 1000
-    assert c.get("/api/analizler/referans/rapor").status_code == 409    # rapor çalıştırma için
+    r = c.get("/api/analizler/referans/rapor")
+    assert r.status_code == 200 and "text/html" in r.headers["content-type"]
+    assert "36/36" in r.text and "101.44" in r.text
 
 
 # --- Canlı sömürü gösterimi (#140). Lab gerektirmez: betik ve ortam durumu taklit edilir. ---
@@ -293,6 +319,20 @@ def test_zafiyet_dogrulama_kanitlari_eksiksiz():
         assert d and d["konum"] and d["uc_nokta"] and d["kod_aciklama"] and d["kanit_dosyasi"], z["id"]
     v001 = next(z for z in liste if z["id"] == "V001")
     assert any("10160" in k for k in v001["dogrulama"]["kurallar"])
+    assert v001["dogrulama"]["savunma_testi"] and v001["dogrulama"]["savunma_testi"]["beklenmeyen"] == 0
+    v017 = next(z for z in liste if z["id"] == "V017")
+    assert v017["dogrulama"]["savunma_testi"] and v017["dogrulama"]["savunma_testi"]["toplam"] >= 1
     v022 = next(z for z in liste if z["id"] == "V022")
     assert "jsonwebtoken" in v022["dogrulama"]["zincir"] and v022["dogrulama"]["erisilebilirlik"]
+    assert v022["dogrulama"]["savunma_testi"] is None
+
+
+def test_savunma_canli_sifirla(monkeypatch, tmp_path):
+    from server import savunma                                   # canlı testin kayıt yolu taklit edilir
+    monkeypatch.setattr(savunma, "SON_CIKTI", tmp_path / "savunma_son.log")
+    (tmp_path / "savunma_son.log").write_text("eski canli kayit\n", encoding="utf-8")
+    r = c.delete("/api/savunma/canli")
+    assert r.status_code == 200
+    assert r.json()["ok"] is True
+    assert not (tmp_path / "savunma_son.log").exists()             # sıfırlama kayıt dosyasını kaldırıyor
 

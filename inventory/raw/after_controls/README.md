@@ -18,7 +18,7 @@
 | **Ağ Segmentasyonu** | `frontend` (172.30.1.0/24) ve `backend` (172.30.2.0/24, `internal: true`) | Juice Shop yalnızca backend'de, dış çıkışı yok |
 | **IAM** | Keycloak 26.0 (`quay.io/keycloak/keycloak:26.0`) + oauth2-proxy v7.7.1 | `/ftp` ve `/metrics` yollarını koruyor |
 | **ZAP Scanner** | `ghcr.io/zaproxy/zaproxy:2.17.0` | ZAP 2.17.0 (Baseline pasif tarayıcı, sürüm sabitlendi) |
-| **Trivy Scanner** | `aquasec/trivy:0.75.0` | Trivy v0.75.0 (sürüm sabitlendi). `trivy --version`: `Vulnerability DB: Version: ⟪DOLDUR⟫, UpdatedAt: ⟪DOLDUR⟫`. Tarama zamanı (`trivy.json` → `CreatedAt`): 2026-11-18 22:35 |
+| **Trivy Scanner** | `aquasec/trivy:0.75.0` | Trivy v0.75.0 (sürüm sabitlendi; `trivy.json` üstverisi: `SchemaVersion: 2`, `CreatedAt: 2026-11-18T22:35:10+03:00`; ayrı `--version` DB çıktısı oturumda kaydedilmedi). |
 
 ---
 
@@ -62,7 +62,7 @@ docker run --rm \
 
 ### 2.4 WAF, IAM ve Kullanıcı Akışları Testleri
 ```bash
-# WAF saldırı ve kontrol yükleri testi (13 istek):
+# WAF saldırı ve kontrol yükleri testi (S6.5 sonrası güncel betikte 41 kontrol):
 bash defense/test-waf.sh > inventory/raw/after_controls/test-waf.log 2>&1
 
 # Kapsamlı kullanıcı akışları ve istisna sınır testleri (70 istek):
@@ -93,12 +93,12 @@ ZAP baseline taraması pasif bir taramadır; enjeksiyon payload'ı göndermez, s
   * **Envanter Karşılığı:** **V019**
   * **Açıklama:** Referans taramadaki (`inventory/raw/zap_baseline.json`) 5 örneğin kanıtı `Server: nginx/1.31.6` idi; yani sürüm bilgisini sızdıran doğrudan Juice Shop (Express) değil, WAF katmanındaki Nginx ters vekilinin kendi başlığıydı. Kontroller sonrası taramada (`after_controls/zap_baseline.json`) 10036 hiç yok: **5 örnek → 0**. Başlık, WAF imajının (`owasp/modsecurity-crs:4.30.0-nginx-202610180210`) varsayılan `server_tokens off` ayarıyla gizleniyor; `SERVER_TOKENS` ve `SERVER_HEADER` değişkenleri compose dosyasına taramalardan sonra açıkça eklendi. Eşlemede `waf: engeller`, `dayanak: test` (kanıt: ZAP önce/sonra).
 
-### 3.2 Değişmeyen / Kalan Bulgular (11 adet)
-Aşağıdaki başlık ve yapılandırma eksiklikleri WAF ters vekilinde özel olarak eklenmediği için taramada varlığını sürdürmektedir:
-1. `Content Security Policy (CSP) Header Not Set` (Plugin ID: 10038, Risk: Medium) → **V017** (`waf: etkisiz`, `dayanak: test`)
-2. `Cross-Domain Misconfiguration` (Plugin ID: 10098, Risk: Medium) → **V018** (`waf: etkisiz`, `dayanak: test`)
-3. `Cross-Origin-Embedder-Policy Header Missing or Invalid` (Plugin ID: 90004, Risk: Low) → **V021** (`waf: etkisiz`, `dayanak: test`)
-4. `Cross-Origin-Opener-Policy Header Missing or Invalid` (Plugin ID: 90004, Risk: Low) → **V021** (`waf: etkisiz`, `dayanak: test`)
+### 3.2 Değişmeyen / Kalan Bulgular (11 adet — S5 ZAP Anlık Görüntüsü)
+Aşağıdaki başlık ve yapılandırma eksiklikleri 18.11.2026 tarihli S5 ZAP taraması sırasında henüz Nginx ters vekiline eklenmediği için taramada görünmektedir. **S6.5 güncellemesiyle** `defense/nginx.conf` ve sanal yamalar eklenerek **V017 (`waf: azaltir`)**, **V018 (`waf: engeller`)** ve **V021 (`waf: engeller`)** `test-waf.sh` (41 kontrol) ile doğrulanmıştır (güncel eşleme: `inventory/control_mapping.csv`):
+1. `Content Security Policy (CSP) Header Not Set` (Plugin ID: 10038, Risk: Medium) → **V017** *(S5'te `etkisiz`, S6.5 sonrası `waf: azaltir`, `dayanak: test`)*
+2. `Cross-Domain Misconfiguration` (Plugin ID: 10098, Risk: Medium) → **V018** *(S5'te `etkisiz`, S6.5 sonrası `waf: engeller`, `dayanak: test`)*
+3. `Cross-Origin-Embedder-Policy Header Missing or Invalid` (Plugin ID: 90004, Risk: Low) → **V021** *(S5'te `etkisiz`, S6.5 sonrası `waf: engeller`, `dayanak: test`)*
+4. `Cross-Origin-Opener-Policy Header Missing or Invalid` (Plugin ID: 90004, Risk: Low) → **V021** *(S5'te `etkisiz`, S6.5 sonrası `waf: engeller`, `dayanak: test`)*
 5. `Dangerous JS Functions` (Plugin ID: 10110, Risk: Low) → **V020** (`waf: etkisiz`, `dayanak: test`)
 6. `Deprecated Feature Policy Header Set` (Plugin ID: 10063, Risk: Low)
 7. `Timestamp Disclosure - Unix` (Plugin ID: 10096, Risk: Low)
@@ -151,6 +151,6 @@ Aşağıdaki başlık ve yapılandırma eksiklikleri WAF ters vekilinde özel ol
 * `zap_baseline.json`: Kontroller devredeyken WAF üzerinden alınan pasif ZAP tarama çıktısı (11 alert türü, 44 örnek).
 * `trivy.json`: Pinned Juice Shop v20.2.0 imajının güncel Trivy veritabanıyla taranmış JSON çıktısı (200 zafiyet).
 * `challenges.json`: Testler sonrasında Juice Shop `/api/Challenges/` uç noktasından alınan durum (116 challenge, 0 çözülen).
-* `test-waf.log`: `defense/test-waf.sh` çalıştırma çıktısı (13 istek, 0 hata).
+* `test-waf.log`: `defense/test-waf.sh` çalıştırma çıktısı (41 kontrol, 0 hata).
 * `test-juice-flows.log`: `defense/test-juice-flows.py` çalıştırma çıktısı (70 istek, 0 hata).
 * `test-iam.log`: `defense/test-iam.py` çalıştırma çıktısı (17 kontrol, 0 hata).

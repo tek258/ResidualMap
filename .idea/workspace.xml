@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="bec8e0ad-7b27-450b-9011-336d8850844b" name="Changes" comment="=?UTF-8?q?Sald=C4=B1r=C4=B1=20grafi=C4=9Fi=20girdileri=20?=&#10; =?UTF-8?q?kod=20kan=C4=B1t=C4=B1na=20ba=C4=9Fland=C4=B1:=20giri=C5=9F=20r?=&#10; =?UTF-8?q?otas=C4=B1,=20kan=C4=B1tl=C4=B1=20hedef,=20eri=C5=9Filebilirlik?=&#10; =?UTF-8?q?=20=C3=A7arpan=C4=B1?=&#10;MIME-Version: 1.0&#10;Content-Type: text/plain; charset=UTF-8&#10;Content-Transfer-Encoding: 8bit&#10;&#10;Giriş noktası, yetkinlik, hedef ve yol olasılığı artık varsayım yerine sabit&#10;imajın (bkimminich/juice-shop:v20.2.0) kaynağına ve NVD CIA vektörüne dayanıyor.&#10;Zafiyet düzeyindeki risk (240.30 -&gt; 163.33, %32.03), 36 kayıt ve uzman&#10;uyumu (24/33) değişmedi; hiçbir kayıt grafikten çıkarılmadı (72 kenar, 36 yol).&#10;&#10;Giriş ve yetkinlik (inventory_v1.0.csv, tools/kanit_dogrula.py):&#10;- server.ts rota tablosundan giriş kuralı (login / search / api / web);&#10;  araç envanterdeki entry_point ve auth_required ile uyuşmazlıkta hata veriyor.&#10;- V011 web -&gt; login (server.ts:362, 617), V008 web -&gt; api (server.ts:427-441),&#10;  V010 auth_required evet -&gt; hayir (server.ts:328'de isAuthorized yok;&#10;  CVSS vektörü ekip standardı olarak korundu).&#10;- V014 grants_capability none -&gt; admin_credentials&#10;  (data/static/users.yml:271-274, role admin).&#10;- Bağımlılıklara tetikleyen_yol alanı.&#10;&#10;Hedef:&#10;- 36 kayda hedef ve hedef_gerekcesi sütunları (kod satırı + veri etkisi +&#10;  CIA). hedef_kaynagi eklenmedi; kayıtlar &quot;yeni&quot; görünmüyor.&#10;- V006 hesap ele geçirme -&gt; veri sızıntısı, V026 hesap ele geçirme -&gt; veri&#10;  sızıntısı; V031 kod çalıştırmada kaldı (gerekçesi yazıldı).&#10;- generate_edges.py gerekçeyi Leads To kenarına ekliyor; CWE kümeleri&#10;  yalnızca yeni taranan kayıtlar için yedek.&#10;&#10;Erişilebilirlik çarpanı (P_i = CVSS olasılığı x çarpan; 1.00 / 0.60 /&#10;0.25 / 0.10): find_paths.etkin_olasilik, paths_after.py, onlem_secimi.py,&#10;calisma_modeli.py (kaynak.py Model üzerinden). Yol riski 243.53 -&gt; 186.29&#10;(önce), 154.85 -&gt; 101.44 (bugün); %30 planı 7 önlem, 70.20; en fazla %56.&#10;&#10;Arayüz: sağ panelde CWE varsayım cümlesi yerine kayıt bazlı hedef kanıtı;&#10;&quot;Nasıl ulaşılıyor?&quot; ve Doğrulama panelinde rota, tetikleyen yol ve çarpan.&#10;Testler: yeni sayılar + giriş kuralı, kanıtlı hedef ve çarpan testleri (18).&#10;Belgeler: hedef-esleme-gerekcesi, yetkinlik-sozlugu, olcum-metodolojisi,&#10;envanter-secim-olcutleri, kanit-dogrulama (Bölüm 3), demo senaryosu.&#10;&#10;Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;&#10;Claude-Session: https://claude.ai/code/session_011mBERgZBY8CBG1YF9AFCP3" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="602" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Tek258&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Tek258/ResidualMap.git&quot;,
+    &quot;accountId&quot;: &quot;1238ee31-d013-494c-b6ea-f36e003d2918&quot;
+  }
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/inventory/raw/trivy.json" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.342331776445949" />
+      <entry key="MS500" value="2.861733806119969" />
+      <entry key="S2" value="5.340474126374622" />
+      <entry key="S5" value="8.999965562893468" />
+      <entry key="S10" value="11.550965254725423" />
+      <entry key="S30" value="23.257862518552805" />
+      <entry key="S60" value="50.15586680986798" />
+      <entry key="M2" value="100.89065581325248" />
+      <entry key="M5" value="203.41415830532353" />
+      <entry key="M10" value="292.1721104731097" />
+      <entry key="M15" value="339.07027595193534" />
+      <entry key="M30" value="407.9221518089608" />
+      <entry key="H1" value="502.98336196034876" />
+      <entry key="H2" value="748.3159100756914" />
+      <entry key="H4" value="1386.4708350676704" />
+      <entry key="D1" value="4860.149470801031" />
+      <entry key="W1" value="6835.692890148023" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="2.3404132160735265E-242" />
+      <entry key="MS500" value="5.486611829675173E-49" />
+      <entry key="S2" value="1.355189296311621E-12" />
+      <entry key="S5" value="2.6962978400463932E-5" />
+      <entry key="S10" value="0.007335968348725746" />
+      <entry key="S30" value="0.31276954701293624" />
+      <entry key="S60" value="0.8518062990228746" />
+      <entry key="M2" value="1.5237696075776526" />
+      <entry key="M5" value="2.4161206196264295" />
+      <entry key="M10" value="3.00352610408695" />
+      <entry key="M15" value="3.280457643795945" />
+      <entry key="M30" value="3.8568771119015963" />
+      <entry key="H1" value="5.521063032192418" />
+      <entry key="H2" value="9.059877540590259" />
+      <entry key="H4" value="16.08855999820702" />
+      <entry key="D1" value="59.398365333503335" />
+      <entry key="W1" value="86.85960016714805" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.2905269049900494" />
+      <entry key="MS500" value="2.8352154349858556" />
+      <entry key="S2" value="5.323490438506824" />
+      <entry key="S5" value="8.98526265785626" />
+      <entry key="S10" value="11.547634246562037" />
+      <entry key="S30" value="23.55718695005542" />
+      <entry key="S60" value="50.99083869869302" />
+      <entry key="M2" value="102.39774677243452" />
+      <entry key="M5" value="205.81769748621488" />
+      <entry key="M10" value="295.16695824918986" />
+      <entry key="M15" value="342.3441273074786" />
+      <entry key="M30" value="411.7750237952049" />
+      <entry key="H1" value="508.5016756051654" />
+      <entry key="H2" value="757.3735645117223" />
+      <entry key="H4" value="1402.557425721907" />
+      <entry key="D1" value="4919.54657475304" />
+      <entry key="W1" value="6922.552220369672" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3JrssaAGa89KXx2ko7vQLkTnI4Q" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Docker.defense.juice-shop: Compose Deployment.executor": "Run",
+    "Docker.defense.nginx: Compose Deployment.executor": "Run",
+    "Docker.defense: Compose Deployment.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.add_trivy_to_cwe.executor": "Run",
+    "Python.fetch_scores.executor": "Run",
+    "Python.generate_edges.executor": "Run",
+    "Python.ollama_deneme.executor": "Run",
+    "Python.v1_hata_analizi.executor": "Run",
+    "Python.v1_tutarlilik.executor": "Run",
+    "Python.visualize_graph.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHELLCHECK.PATH": "I do mind",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "docs/dokuman-fix",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/Arda/PycharmProjects/ResidualMap/tools",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.lookFeel",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Arda\PycharmProjects\ResidualMap\tools" />
+      <recent name="C:\Users\Arda\PycharmProjects\ResidualMap" />
+      <recent name="C:\Users\Arda\PycharmProjects\ResidualMap\docs" />
+      <recent name="C:\Users\Arda\PycharmProjects\ResidualMap\defense\nginx" />
+      <recent name="C:\Users\Arda\PycharmProjects\ResidualMap\defense" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Arda\PycharmProjects\ResidualMap\app" />
+      <recent name="C:\Users\Arda\PycharmProjects\ResidualMap\defense\siem\grafana\dashboards" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Docker.defense.juice-shop: Compose Deployment">
+    <configuration name="ollama_deneme" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="ResidualMap" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/ai" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/ai/ollama_deneme.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="v1_hata_analizi" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="ResidualMap" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/ai" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/ai/v1_hata_analizi.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="v1_tutarlilik" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="ResidualMap" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/ai" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/ai/v1_tutarlilik.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="test-waf.sh" type="ShConfigurationType" temporary="true">
+      <option name="SCRIPT_TEXT" value="" />
+      <option name="INDEPENDENT_SCRIPT_PATH" value="true" />
+      <option name="SCRIPT_PATH" value="$PROJECT_DIR$/defense/test-waf.sh" />
+      <option name="SCRIPT_OPTIONS" value="" />
+      <option name="INDEPENDENT_SCRIPT_WORKING_DIRECTORY" value="true" />
+      <option name="SCRIPT_WORKING_DIRECTORY" value="$PROJECT_DIR$/defense" />
+      <option name="INDEPENDENT_INTERPRETER_PATH" value="true" />
+      <option name="INTERPRETER_PATH" value="/usr/bin/env" />
+      <option name="INTERPRETER_OPTIONS" value="bash" />
+      <option name="EXECUTE_IN_TERMINAL" value="true" />
+      <option name="EXECUTE_SCRIPT_FILE" value="true" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="docker-deploy" factoryName="docker-compose.yml" temporary="true">
+      <deployment type="docker-compose.yml">
+        <settings />
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="defense.juice-shop: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="services">
+            <list>
+              <option value="juice-shop" />
+            </list>
+          </option>
+          <option name="sourceFilePath" value="defense/docker-compose.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Docker.defense.juice-shop: Compose Deployment" />
+        <item itemvalue="Shell Script.test-waf.sh" />
+        <item itemvalue="Python.v1_tutarlilik" />
+        <item itemvalue="Python.v1_hata_analizi" />
+        <item itemvalue="Python.ollama_deneme" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-c59985aa861c-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.24374.152" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="bec8e0ad-7b27-450b-9011-336d8850844b" name="Changes" comment="" />
+      <created>1790430728373</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1790430728373</updated>
+      <workItem from="1791029175672" duration="4128000" />
+      <workItem from="1791461643079" duration="1563000" />
+      <workItem from="1791463252236" duration="69000" />
+      <workItem from="1791485824315" duration="988000" />
+      <workItem from="1791631033012" duration="1570000" />
+      <workItem from="1791818038278" duration="4411000" />
+      <workItem from="1791822694737" duration="1596000" />
+      <workItem from="1792239485806" duration="1016000" />
+      <workItem from="1792264161838" duration="218000" />
+      <workItem from="1792317196490" duration="3179000" />
+      <workItem from="1792662535688" duration="27000" />
+      <workItem from="1792937816890" duration="916000" />
+      <workItem from="1793024499226" duration="13000" />
+      <workItem from="1793025686165" duration="1000" />
+      <workItem from="1793200471553" duration="666000" />
+      <workItem from="1793265911042" duration="41000" />
+      <workItem from="1793372866603" duration="359000" />
+      <workItem from="1793373275517" duration="1420000" />
+      <workItem from="1793386436293" duration="660000" />
+      <workItem from="1793797156900" duration="7020000" />
+      <workItem from="1793816512624" duration="1557000" />
+      <workItem from="1795015712720" duration="1063000" />
+      <workItem from="1795016824572" duration="7844000" />
+      <workItem from="1795027565228" duration="7032000" />
+      <workItem from="1795044106947" duration="80000" />
+      <workItem from="1795086112156" duration="3832000" />
+      <workItem from="1795092758866" duration="9737000" />
+      <workItem from="1795111612018" duration="246000" />
+      <workItem from="1795111888361" duration="418000" />
+      <workItem from="1795208661996" duration="4334000" />
+      <workItem from="1795264941520" duration="5705000" />
+      <workItem from="1795371031891" duration="3719000" />
+      <workItem from="1795374849610" duration="2845000" />
+      <workItem from="1795381783277" duration="327000" />
+      <workItem from="1795429602414" duration="2640000" />
+      <workItem from="1795435328829" duration="701000" />
+      <workItem from="1795535828170" duration="5570000" />
+      <workItem from="1796038368269" duration="1280000" />
+      <workItem from="1796116709436" duration="725000" />
+      <workItem from="1796132666850" duration="1839000" />
+      <workItem from="1796146946989" duration="4791000" />
+      <workItem from="1797078553928" duration="2227000" />
+      <workItem from="1797151887492" duration="3574000" />
+      <workItem from="1797187469448" duration="1635000" />
+      <workItem from="1797189954083" duration="923000" />
+      <workItem from="1797683772409" duration="3293000" />
+      <workItem from="1797694438781" duration="345000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.conf" />
+    <option featureType="com.intellij.fileTypeFactory" implementationName="*.alloy" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="=?UTF-8?q?Sald=C4=B1r=C4=B1=20grafi=C4=9Fi=20girdileri=20?=&#10; =?UTF-8?q?kod=20kan=C4=B1t=C4=B1na=20ba=C4=9Fland=C4=B1:=20giri=C5=9F=20r?=&#10; =?UTF-8?q?otas=C4=B1,=20kan=C4=B1tl=C4=B1=20hedef,=20eri=C5=9Filebilirlik?=&#10; =?UTF-8?q?=20=C3=A7arpan=C4=B1?=&#10;MIME-Version: 1.0&#10;Content-Type: text/plain; charset=UTF-8&#10;Content-Transfer-Encoding: 8bit&#10;&#10;Giriş noktası, yetkinlik, hedef ve yol olasılığı artık varsayım yerine sabit&#10;imajın (bkimminich/juice-shop:v20.2.0) kaynağına ve NVD CIA vektörüne dayanıyor.&#10;Zafiyet düzeyindeki risk (240.30 -&gt; 163.33, %32.03), 36 kayıt ve uzman&#10;uyumu (24/33) değişmedi; hiçbir kayıt grafikten çıkarılmadı (72 kenar, 36 yol).&#10;&#10;Giriş ve yetkinlik (inventory_v1.0.csv, tools/kanit_dogrula.py):&#10;- server.ts rota tablosundan giriş kuralı (login / search / api / web);&#10;  araç envanterdeki entry_point ve auth_required ile uyuşmazlıkta hata veriyor.&#10;- V011 web -&gt; login (server.ts:362, 617), V008 web -&gt; api (server.ts:427-441),&#10;  V010 auth_required evet -&gt; hayir (server.ts:328'de isAuthorized yok;&#10;  CVSS vektörü ekip standardı olarak korundu).&#10;- V014 grants_capability none -&gt; admin_credentials&#10;  (data/static/users.yml:271-274, role admin).&#10;- Bağımlılıklara tetikleyen_yol alanı.&#10;&#10;Hedef:&#10;- 36 kayda hedef ve hedef_gerekcesi sütunları (kod satırı + veri etkisi +&#10;  CIA). hedef_kaynagi eklenmedi; kayıtlar &quot;yeni&quot; görünmüyor.&#10;- V006 hesap ele geçirme -&gt; veri sızıntısı, V026 hesap ele geçirme -&gt; veri&#10;  sızıntısı; V031 kod çalıştırmada kaldı (gerekçesi yazıldı).&#10;- generate_edges.py gerekçeyi Leads To kenarına ekliyor; CWE kümeleri&#10;  yalnızca yeni taranan kayıtlar için yedek.&#10;&#10;Erişilebilirlik çarpanı (P_i = CVSS olasılığı x çarpan; 1.00 / 0.60 /&#10;0.25 / 0.10): find_paths.etkin_olasilik, paths_after.py, onlem_secimi.py,&#10;calisma_modeli.py (kaynak.py Model üzerinden). Yol riski 243.53 -&gt; 186.29&#10;(önce), 154.85 -&gt; 101.44 (bugün); %30 planı 7 önlem, 70.20; en fazla %56.&#10;&#10;Arayüz: sağ panelde CWE varsayım cümlesi yerine kayıt bazlı hedef kanıtı;&#10;&quot;Nasıl ulaşılıyor?&quot; ve Doğrulama panelinde rota, tetikleyen yol ve çarpan.&#10;Testler: yeni sayılar + giriş kuralı, kanıtlı hedef ve çarpan testleri (18).&#10;Belgeler: hedef-esleme-gerekcesi, yetkinlik-sozlugu, olcum-metodolojisi,&#10;envanter-secim-olcutleri, kanit-dogrulama (Bölüm 3), demo senaryosu.&#10;&#10;Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;&#10;Claude-Session: https://claude.ai/code/session_011mBERgZBY8CBG1YF9AFCP3" />
+    <option name="LAST_COMMIT_MESSAGE" value="=?UTF-8?q?Sald=C4=B1r=C4=B1=20grafi=C4=9Fi=20girdileri=20?=&#10; =?UTF-8?q?kod=20kan=C4=B1t=C4=B1na=20ba=C4=9Fland=C4=B1:=20giri=C5=9F=20r?=&#10; =?UTF-8?q?otas=C4=B1,=20kan=C4=B1tl=C4=B1=20hedef,=20eri=C5=9Filebilirlik?=&#10; =?UTF-8?q?=20=C3=A7arpan=C4=B1?=&#10;MIME-Version: 1.0&#10;Content-Type: text/plain; charset=UTF-8&#10;Content-Transfer-Encoding: 8bit&#10;&#10;Giriş noktası, yetkinlik, hedef ve yol olasılığı artık varsayım yerine sabit&#10;imajın (bkimminich/juice-shop:v20.2.0) kaynağına ve NVD CIA vektörüne dayanıyor.&#10;Zafiyet düzeyindeki risk (240.30 -&gt; 163.33, %32.03), 36 kayıt ve uzman&#10;uyumu (24/33) değişmedi; hiçbir kayıt grafikten çıkarılmadı (72 kenar, 36 yol).&#10;&#10;Giriş ve yetkinlik (inventory_v1.0.csv, tools/kanit_dogrula.py):&#10;- server.ts rota tablosundan giriş kuralı (login / search / api / web);&#10;  araç envanterdeki entry_point ve auth_required ile uyuşmazlıkta hata veriyor.&#10;- V011 web -&gt; login (server.ts:362, 617), V008 web -&gt; api (server.ts:427-441),&#10;  V010 auth_required evet -&gt; hayir (server.ts:328'de isAuthorized yok;&#10;  CVSS vektörü ekip standardı olarak korundu).&#10;- V014 grants_capability none -&gt; admin_credentials&#10;  (data/static/users.yml:271-274, role admin).&#10;- Bağımlılıklara tetikleyen_yol alanı.&#10;&#10;Hedef:&#10;- 36 kayda hedef ve hedef_gerekcesi sütunları (kod satırı + veri etkisi +&#10;  CIA). hedef_kaynagi eklenmedi; kayıtlar &quot;yeni&quot; görünmüyor.&#10;- V006 hesap ele geçirme -&gt; veri sızıntısı, V026 hesap ele geçirme -&gt; veri&#10;  sızıntısı; V031 kod çalıştırmada kaldı (gerekçesi yazıldı).&#10;- generate_edges.py gerekçeyi Leads To kenarına ekliyor; CWE kümeleri&#10;  yalnızca yeni taranan kayıtlar için yedek.&#10;&#10;Erişilebilirlik çarpanı (P_i = CVSS olasılığı x çarpan; 1.00 / 0.60 /&#10;0.25 / 0.10): find_paths.etkin_olasilik, paths_after.py, onlem_secimi.py,&#10;calisma_modeli.py (kaynak.py Model üzerinden). Yol riski 243.53 -&gt; 186.29&#10;(önce), 154.85 -&gt; 101.44 (bugün); %30 planı 7 önlem, 70.20; en fazla %56.&#10;&#10;Arayüz: sağ panelde CWE varsayım cümlesi yerine kayıt bazlı hedef kanıtı;&#10;&quot;Nasıl ulaşılıyor?&quot; ve Doğrulama panelinde rota, tetikleyen yol ve çarpan.&#10;Testler: yeni sayılar + giriş kuralı, kanıtlı hedef ve çarpan testleri (18).&#10;Belgeler: hedef-esleme-gerekcesi, yetkinlik-sozlugu, olcum-metodolojisi,&#10;envanter-secim-olcutleri, kanit-dogrulama (Bölüm 3), demo senaryosu.&#10;&#10;Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;&#10;Claude-Session: https://claude.ai/code/session_011mBERgZBY8CBG1YF9AFCP3" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/ResidualMap$add_trivy_to_cwe.coverage" NAME="add_trivy_to_cwe Coverage Results" MODIFIED="1792318510648" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/inventory" />
+    <SUITE FILE_PATH="coverage/ResidualMap$generate_edges.coverage" NAME="generate_edges Coverage Results" MODIFIED="1792938110419" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/graph" />
+    <SUITE FILE_PATH="coverage/ResidualMap$visualize_graph.coverage" NAME="visualize_graph Coverage Results" MODIFIED="1792938118418" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/graph" />
+    <SUITE FILE_PATH="coverage/ResidualMap$v1_tutarlilik.coverage" NAME="v1_tutarlilik Coverage Results" MODIFIED="1795087187687" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/ai" />
+    <SUITE FILE_PATH="coverage/ResidualMap$fetch_scores.coverage" NAME="fetch_scores Coverage Results" MODIFIED="1791820875821" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/ai" />
+    <SUITE FILE_PATH="coverage/ResidualMap$ollama_deneme.coverage" NAME="ollama_deneme Coverage Results" MODIFIED="1795086985823" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/ai" />
+    <SUITE FILE_PATH="coverage/ResidualMap$v1_hata_analizi.coverage" NAME="v1_hata_analizi Coverage Results" MODIFIED="1795087038487" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/ai" />
+  </component>
+</project>
