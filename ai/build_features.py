@@ -1,9 +1,7 @@
 import csv
-from pathlib import Path
 
-KOK = Path(__file__).resolve().parents[1]
-INPUT_CSV = KOK / "inventory" / "inventory_v1.0.csv"
-OUTPUT_CSV = KOK / "ai" / "features.csv"
+INPUT_CSV = "inventory/inventory_v1.0.csv"
+OUTPUT_CSV = "ai/features.csv"
 
 
 def parse_cvss_vector(vector):
@@ -39,20 +37,8 @@ def main():
 
         attack_vector = vector_parts.get("AV", "Unknown")        # N/A/L/P
         attack_complexity = vector_parts.get("AC", "Unknown")    # L/H
-        if "PR" in vector_parts:
-            auth_required = "Hayır" if vector_parts["PR"] == "N" else "Evet"
-        else:
-            raw_auth = r.get("auth_required", "").strip().lower()
-            if raw_auth in ("hayır", "hayir"):
-                auth_required = "Hayır"
-            elif raw_auth == "evet":
-                auth_required = "Evet"
-            else:
-                auth_required = "Unknown"
-        if "UI" in vector_parts:
-            user_interaction = "Hayır" if vector_parts["UI"] == "N" else "Evet"
-        else:
-            user_interaction = "Unknown"
+        auth_required = "Hayır" if vector_parts.get("PR") == "N" else "Evet"
+        user_interaction = "Hayır" if vector_parts.get("UI") == "N" else "Evet"
 
         features.append({
 

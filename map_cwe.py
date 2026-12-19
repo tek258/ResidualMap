@@ -1,16 +1,11 @@
 import json
 import csv
 import os
-from pathlib import Path
-
-# Repo kökü: dosya tools/map_cwe.py içinde olduğu için parents[1] repo köküdür.
-# Böylece script hangi çalışma dizininden çalıştırılırsa çalıştırılsın doğru yolları bulur.
-KOK = Path(__file__).resolve().parents[1]
 
 # Dosya yolları
-zap_path = KOK / "inventory" / "raw" / "zap_baseline.json"
-trivy_path = KOK / "inventory" / "raw" / "trivy.json"
-output_csv = KOK / "inventory" / "cwe_mapping.csv"
+zap_path = "inventory/raw/zap_baseline.json"
+trivy_path = "inventory/raw/trivy.json"
+output_csv = "inventory/cwe_mapping.csv"
 
 # Ayıklanan zaafiyetlerin koyulacağı liste
 vulnerabilities = []
@@ -125,8 +120,8 @@ if os.path.exists(trivy_path):
         except json.JSONDecodeError:
             print("Hata: trivy.json dosyası geçerli bir JSON formatında değil.")
 
-# Çıktı klasörünü (repo kökü altındaki inventory/) oluşturur ve verileri yazdırır
-(KOK / "inventory").mkdir(parents=True, exist_ok=True)
+# CSV klasörünü oluşturur ve verileri yazdırır
+os.makedirs("inventory", exist_ok=True)
 with open(output_csv, "w", newline="", encoding="utf-8") as f:
     writer = csv.DictWriter(f, fieldnames=["vulnerability_name", "juice_shop_category", "cwe_id", "cwe_name"])
     writer.writeheader()

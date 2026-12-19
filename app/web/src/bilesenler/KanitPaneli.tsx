@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import type { Zafiyet } from "../api";
 import { useKalici } from "../kalici";
 import { Rozet } from "./ortak";
@@ -52,19 +51,6 @@ export default function KanitPaneli({ z }: { z: Zafiyet }) {
                     {k}
                   </span>
                 ))}
-              </div>
-            )}
-            {d.savunma_testi && (
-              <div className="mt-1 flex flex-col gap-1 border-t border-cizgi pt-2 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold text-savunma">
-                    Savunma testi doğrulaması · {d.savunma_testi.toplam} test{d.savunma_testi.beklenmeyen === 0 ? " (tümü beklenen)" : ` (${d.savunma_testi.beklenmeyen} beklenmeyen)`}
-                  </span>
-                  <Link to="/savunma" className="font-medium text-vurgu hover:text-vurgu-koyu">Savunma sekmesi →</Link>
-                </div>
-                <ul className="m-0 list-disc pl-4 text-ikincil">
-                  {d.savunma_testi.ozet.slice(0, 3).map((s) => <li key={s}>{s}</li>)}
-                </ul>
               </div>
             )}
           </>

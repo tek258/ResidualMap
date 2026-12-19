@@ -39,7 +39,6 @@ export interface ZafiyetDogrulama {
   giris?: { nokta: string; rota: string; kanit: string; oturum: boolean } | null;
   tetikleyen_yol?: string | null; carpan?: number | null;
   hedef_kaniti?: { hedef: string; gerekce: string; cia: string } | null;
-  savunma_testi?: { grup: string; toplam: number; beklenmeyen: number; ozet: string[]; kaynak: string } | null;
 }
 
 export interface Zafiyet {
@@ -113,12 +112,7 @@ export interface BulguOzeti {
 
 export interface Baglanti {
   dagilim: Record<string, number>;
-  secenekler?: { hedefler: Record<string, string>; girisler: string[]; yetkinlikler: string[] };
-  yeniler: {
-    id: string; ad: string; cwe: string; hedef: string | null; hedef_id?: string;
-    entry_point?: string; requires_capability?: string; grants_capability?: string;
-    kaynak: string | null; gerekce: string;
-  }[];
+  yeniler: { id: string; ad: string; cwe: string; hedef: string | null; kaynak: string | null; gerekce: string }[];
 }
 
 const onbellek = new Map<string, unknown>();
@@ -146,9 +140,9 @@ export function useApi<T>(adres: string | null): { veri: T | null; hata: string 
   return { veri, hata, yenile: () => setSurum((n) => n + 1) };
 }
 
-/** POST/PUT isteği. Hata varsa sunucunun mesajını fırlatır. */
-export async function gonder<T = unknown>(adres: string, govde?: unknown, yontem: "POST" | "PUT" = "POST"): Promise<T> {
-  const r = await fetch(adres, { method: yontem, headers: { "Content-Type": "application/json" },
+/** POST isteği. Hata varsa sunucunun mesajını fırlatır. */
+export async function gonder<T = unknown>(adres: string, govde?: unknown): Promise<T> {
+  const r = await fetch(adres, { method: "POST", headers: { "Content-Type": "application/json" },
     body: govde === undefined ? undefined : JSON.stringify(govde) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.detail ?? `HTTP ${r.status}`);

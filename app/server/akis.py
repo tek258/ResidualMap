@@ -124,58 +124,17 @@ def baglanti_tablosu(run_id):
     d = runs.run_dir(run_id)
     meta = runs.load_meta(run_id)
     yeni_idler = set(meta["steps"].get("bulgular", {}).get("varsayilanlar", {}))
-    secenekler = {"hedefler": baglanti.HEDEFLER, "girisler": baglanti.GIRISLER, "yetkinlikler": baglanti.YETKINLIKLER}
     if not (d / "inventory.csv").exists() or not yeni_idler:
-        return {"yeniler": [], "dagilim": {}, "secenekler": secenekler}
+        return {"yeniler": [], "dagilim": {}}
     _, satirlar = envanter.yukle_envanter(d / "inventory.csv")
     yeniler = [r for r in satirlar if r["vuln_id"] in yeni_idler]
     dagilim = {ad: sum(1 for r in yeniler if (r.get("hedef_kaynagi") or "") == ad)
                for ad in (baglanti.KAYNAK_EKIP, baglanti.KAYNAK_CWE, baglanti.KAYNAK_AI, baglanti.KAYNAK_ELLE)}
     dagilim["belirsiz"] = sum(1 for r in yeniler if not r.get("hedef"))
-    return {"dagilim": dagilim, "secenekler": secenekler, "yeniler": [{
+    return {"dagilim": dagilim, "yeniler": [{
         "id": r["vuln_id"], "ad": r["name"], "cwe": r.get("cwe_id", ""),
-        "hedef": baglanti.HEDEFLER.get(r.get("hedef"), None), "hedef_id": r.get("hedef") or "",
-        "entry_point": r.get("entry_point") or "",
-        "requires_capability": r.get("requires_capability") or "none",
-        "grants_capability": r.get("grants_capability") or "none",
-        "kaynak": r.get("hedef_kaynagi") or None,
+        "hedef": baglanti.HEDEFLER.get(r.get("hedef"), None), "kaynak": r.get("hedef_kaynagi") or None,
         "gerekce": r.get("hedef_gerekcesi", "")} for r in sorted(yeniler, key=lambda r: (bool(r.get("hedef")), r["vuln_id"]))]}
-
-
-def baglanti_elle_kaydet(run_id, vuln_id, hedef="", entry_point=None, requires_capability=None, grants_capability=None):
-    """Yeni bir bulgunun hedef, giriş noktası ve yetkinlik alanlarını elle günceller."""
-    from pipeline import baglanti, envanter, runs
-    if isler.suruyor_mu(f"baglanti:{run_id}"):
-        raise ValueError("AI bağlantı önerisi sürüyor; bitince düzenleyin.")
-    if hedef and hedef not in baglanti.HEDEFLER:
-        raise ValueError(f"Geçersiz hedef: {hedef}")
-    if entry_point is not None and entry_point not in baglanti.GIRISLER:
-        raise ValueError(f"Geçersiz giriş noktası: {entry_point}")
-    for alan, deger in (("requires_capability", requires_capability), ("grants_capability", grants_capability)):
-        if deger is not None and deger not in baglanti.YETKINLIKLER:
-            raise ValueError(f"Geçersiz yetkinlik ({alan}): {deger}")
-    d = runs.run_dir(run_id)
-    yol = d / "inventory.csv"
-    if not yol.exists():
-        raise ValueError("Önce bulguları seçip kaydedin.")
-    sutunlar, satirlar = envanter.yukle_envanter(yol)
-    hedef_satir = next((s for s in satirlar if s["vuln_id"] == vuln_id), None)
-    if hedef_satir is None:
-        raise KeyError(f"Bulgu bulunamadı: {vuln_id}")
-    hedef_satir["hedef"] = hedef
-    hedef_satir["hedef_kaynagi"] = baglanti.KAYNAK_ELLE if hedef else ""
-    hedef_satir["hedef_gerekcesi"] = "Kullanıcı tarafından elle seçildi." if hedef else ""
-    if entry_point is not None:
-        hedef_satir["entry_point"] = entry_point
-    if requires_capability is not None:
-        hedef_satir["requires_capability"] = requires_capability
-    if grants_capability is not None:
-        hedef_satir["grants_capability"] = grants_capability
-    envanter.kaydet(yol, _sutunlar(sutunlar), satirlar)
-    meta = runs.load_meta(run_id)
-    meta["steps"].pop("grafik", None)
-    runs.save_meta(run_id, meta)
-    return baglanti_tablosu(run_id)
 
 
 def bulgular_kaydet(run_id, secim):

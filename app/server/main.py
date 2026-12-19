@@ -86,14 +86,6 @@ def savunma_calistir():
     return {"mesaj": mesaj}
 
 
-@app.delete("/api/savunma/canli")
-def savunma_sifirla():
-    ok, mesaj = savunma.sifirla()
-    if not ok:
-        raise HTTPException(409, mesaj)
-    return {"ok": True, "mesaj": mesaj}
-
-
 # --- Canlı sömürü gösterimi (#140, V001) ---
 
 @app.get("/api/savunma/somuru")
@@ -152,18 +144,6 @@ def bulgular_kaydet(run_id: str, secim: str = Body(..., embed=True)):
 @app.get("/api/analizler/{run_id}/baglanti")
 def baglanti(run_id: str):
     return _hata(akis.baglanti_tablosu, run_id)
-
-
-@app.put("/api/analizler/{run_id}/baglanti")
-def baglanti_elle(
-    run_id: str,
-    vuln_id: str = Body(...),
-    hedef: str = Body(""),
-    entry_point: str | None = Body(None),
-    requires_capability: str | None = Body(None),
-    grants_capability: str | None = Body(None),
-):
-    return _hata(akis.baglanti_elle_kaydet, run_id, vuln_id, hedef, entry_point, requires_capability, grants_capability)
 
 
 @app.post("/api/analizler/{run_id}/baglanti-ai")
