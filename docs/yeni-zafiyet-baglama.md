@@ -68,7 +68,7 @@ Kalan 58 kaydın 17'si CWE'siz. Diğerlerinin çoğu teknik etkisi tanımlı olm
 
 ## 5. ve 6. adımda yeni zafiyetler
 
-5. adımdaki kontroller öncesi/sonrası grafik ve 6. adımdaki önlem seçimi, açık bir çalıştırmanın grafiği varsa o çalıştırmanın yolları ve zafiyetleriyle hesaplanır (`app/pipeline/calisma_modeli.py`). Motor ve formüller `ai/onlem_secimi.py` ile aynıdır. Yalnızca dondurulmuş envanterle yapılan bir çalıştırma ekibin sonucunu birebir verir: yol riski 154.85, 16 saatte 103.41.
+5. adımdaki kontroller öncesi/sonrası grafik ve 6. adımdaki önlem seçimi, açık bir çalıştırmanın grafiği varsa o çalıştırmanın yolları ve zafiyetleriyle hesaplanır (`app/pipeline/calisma_modeli.py`). Motor ve formüller `ai/onlem_secimi.py` ile aynıdır. Yalnızca dondurulmuş envanterle yapılan bir çalıştırma ekibin sonucunu birebir verir: yol riski 101.44, 16 saatte 69.70 (bütün önlemlerle 48 saatte 44.58).
 
 - **Risk:** Zafiyetin riski (risk_before) bu çalıştırmanın AI skorudur. AI skoru yoksa CVSS kullanılır.
 - **Mevcut kontroller:** Etkinlik ekibin eşlemesinden (`ai/residual_risk.csv`) gelir. Eşlemesi olmayan yeni zafiyetler için etkinlik 0 sayılır, çünkü hiçbir kontrolün onları durdurduğu test edilmedi ya da gerekçelendirilmedi. Ekranda bu zafiyetlerin sayısı ve listesi gösterilir.
