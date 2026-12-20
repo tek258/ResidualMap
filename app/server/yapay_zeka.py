@@ -99,10 +99,8 @@ def iz(k):
 
 
 def rapor(k):
-    """Çalıştırma raporu (HTML). Plan: %30 hedefi (ulaşılamıyorsa en kapsamlı plan); açıklandıysa AI metni."""
+    """Analiz raporu (HTML). Plan: %30 hedefi (ulaşılamıyorsa en kapsamlı plan); açıklandıysa AI metni."""
     from pipeline import rapor as rp
-    if k.id == REFERANS:
-        raise ValueError("Rapor bir çalıştırma için üretilir; referans analizin raporu report/ klasöründe.")
     pl = plan.planlar(k, False)
     sira = next((i for i, p in enumerate(pl["planlar"]) if p["hedef"] == 30 and p["ulasilabilir"]), len(pl["planlar"]) - 1)
     p, secim = plan_verisi(k, False, sira)
@@ -123,4 +121,6 @@ def rapor(k):
                      for o in secim],
         "aciklama": aciklama,
     }
+    if k.id == REFERANS:
+        return rp.olustur_referans(onlem, grafik_ekle=True)
     return rp.olustur(k.id, onlem, grafik_ekle=True)
