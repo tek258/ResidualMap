@@ -20,7 +20,7 @@ export interface Ozet {
   zafiyet: number; yol: number; varlik: number; kaynak_sayisi: number; risksiz_yol: number; acik_bagimlilik: number; durum: Record<Durum, number>;
   zafiyet_riski: { once: number; sonra: number; azalma_yuzde: number };
   yol_riski: number; kesilenler_testle: boolean;
-  plan30: { hedef: number | null; onlem: number; yol_riski: number; azalma_yuzde: number } | null;
+  kod_plani: { onlem: number; yol_riski: number; azalma_yuzde: number; test_yol_riski: number; test_kesildi: number };
   en_fazla: { onlem: number; yol_riski: number; acik: number; zayifladi: number; kesildi: number; tam_kapanmayan: number };
   hedefler: { ad: string; risk: number; acik: number; zayifladi: number; kesildi: number }[];
   onlemler: Onlem[]; acik_yollar: Yol[];
@@ -74,11 +74,36 @@ export interface Somuru {
 }
 
 export interface PlanAdimi { onlem: string; yol_riski: number; acik: number; zayifladi: number; kesildi: number }
+export interface SavunmaKatmani {
+  id: string; ad: string; aciklama: string; yol_katki: number; zafiyet_katki: number; zafiyet_sayisi: number; zafiyetler: string[];
+}
+export interface OnlemGrubu {
+  id: string; ad: string; alt: string; onlemler: string[]; efor_saat: number;
+  yol_riski_dusus: number; test_yol_riski_dusus: number; test_kesilen_yol: number;
+}
+export interface KodButcePlani {
+  butce_saat: number | null; efor_saat: number; onlem_sayisi: number;
+  yol_riski: number; zafiyet_riski: number; azalma_yuzde: number; toplam_azalma_yuzde: number;
+  acik: number; zayifladi: number; kesildi: number;
+  test_sonrasi: {
+    yol_riski: number; zafiyet_riski: number; azalma_yuzde: number; toplam_azalma_yuzde: number;
+    acik: number; zayifladi: number; kesildi: number;
+  };
+  gruplar: OnlemGrubu[];
+  adimlar: PlanAdimi[];
+}
 export interface Plan {
-  taban_yol_riski: number; taban_acik: number; en_fazla_yuzde: number; yontem: "kesin" | "açgözlü";
-  planlar: ({ hedef: number | null; ulasilabilir: false } | {
-    hedef: number | null; ulasilabilir: true; efor_saat: number; yol_riski: number; azalma_yuzde: number; adimlar: PlanAdimi[];
-  })[];
+  baslangic: { yol_riski: number; zafiyet_riski: number; toplam_yol: number; acik: number; zayifladi: number; kesildi: number };
+  taban_yol_riski: number; taban_acik: number;
+  savunma: {
+    id: "savunma"; ad: string; alt: string; yol_riski: number; zafiyet_riski: number;
+    azalma_yuzde: number; zafiyet_azalma_yuzde: number; acik: number; zayifladi: number; kesildi: number;
+    katmanlar: SavunmaKatmani[];
+  };
+  kod: KodButcePlani & {
+    id: "kod"; ad: string; alt: string; yontem: "kesin" | "açgözlü";
+    butceler: KodButcePlani[];
+  };
   onlemler: Record<string, Onlem>;
 }
 

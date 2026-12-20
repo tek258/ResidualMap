@@ -16,7 +16,7 @@ MODLAR = ("once", "bugun", "plan")
 
 def _etkinlikler(k):
     from .plan import plan_sonrasi_etkinlik
-    plan_etk, _ = plan_sonrasi_etkinlik(k, 30)
+    plan_etk, _ = plan_sonrasi_etkinlik(k)
     return {"once": {}, "bugun": k.etkinlik, "plan": plan_etk}
 
 
@@ -82,18 +82,15 @@ def ozet(k):
             gorulen.add(p["hedef"])
         if len(secilen) == 3:
             break
-    pl = planlar(k, False)
-    # Katalogdaki bütün önlemler alınınca (en kapsamlı plan) zafiyetlerin durumu
-    en = next((p for p in pl["planlar"] if p["hedef"] is None and p["ulasilabilir"]), None)
-    en_secim = [a["onlem"] for a in en["adimlar"]] if en else []
-    en_etk = m.senaryo(en_secim, "gerekce")["etkinlik"] if en else k.etkinlik
+    pl = planlar(k)
+    kod = pl["kod"]
+    en_secim = [a["onlem"] for a in kod["adimlar"]]
+    en_etk = m.senaryo(en_secim, "gerekce")["etkinlik"] if en_secim else k.etkinlik
     en_durum = [k.durum(en_etk, [v]) for v in k.envanter]
-    en_fazla = {"onlem": len(en_secim), "yol_riski": round(en["yol_riski"], 1) if en else round(taban["yol_riski"], 1),
+    en_fazla = {"onlem": len(en_secim), "yol_riski": round(kod["yol_riski"], 1),
                 "acik": en_durum.count("acik"), "zayifladi": en_durum.count("zayifladi"),
                 "kesildi": en_durum.count("kesildi"),
                 "tam_kapanmayan": en_durum.count("acik") + en_durum.count("zayifladi")}
-    p30 = next((p for p in pl["planlar"] if p["hedef"] == 30 and p["ulasilabilir"]), None) \
-        or next((p for p in pl["planlar"] if p["hedef"] is None and p["ulasilabilir"]), None)
     kaynaklar = {_kaynak_adi(r) for r in k.envanter.values()}
     return {
         "zafiyet": len(k.envanter), "yol": len(y), "varlik": len(taban["hedef"]),
@@ -103,8 +100,10 @@ def ozet(k):
                           "azalma_yuzde": round((1 - sonra / once) * 100) if once else 0},
         "yol_riski": round(taban["yol_riski"], 1),
         "kesilenler_testle": kesik_test,
-        "plan30": p30 and {"hedef": p30["hedef"], "onlem": len(p30["adimlar"]), "yol_riski": round(p30["yol_riski"], 1),
-                           "azalma_yuzde": p30["azalma_yuzde"]},
+        "kod_plani": {"onlem": kod["onlem_sayisi"], "yol_riski": round(kod["yol_riski"], 1),
+                      "azalma_yuzde": round(kod["azalma_yuzde"]),
+                      "test_yol_riski": round(kod["test_sonrasi"]["yol_riski"], 1),
+                      "test_kesildi": kod["test_sonrasi"]["kesildi"]},
         "hedefler": hedefler,
         "onlemler": onlemler,
         "acik_yollar": secilen,

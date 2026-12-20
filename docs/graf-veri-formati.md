@@ -90,3 +90,17 @@ Bu belge, `graph/` dizininde üretilen ve arayüz (`app/server/`) ile önlem mot
 | `path_risk_after` | `float` | `Π (P_etkin(i) × (1 − e_i)) × C_hedef` |
 | `kontroller` | `string[]` | Yoldaki zafiyetlere etki eden aktif savunma kontrollerinin listesi |
 | `etkinlik` | `object` | Yoldaki her `vuln_id` için birleşik kontrol etkinliği (`{"V001": 0.99, ...}`) |
+
+---
+
+## 6. Çoklu Ön Koşul (`VE / AND` Kapısı) Düğümleri
+
+Bir saldırı adımının gerçekleşmesi için birden fazla yetkinliğin **aynı anda** gerektiği durumlarda envanterin `requires_capability` sütununda koşullar `;` veya `+` ile ayrılır (ör. `password_hashes;internal_access`).
+
+- **Düğüm kimliği:** `node_and_<vuln_id>`
+- **Gelen kenarlar (`Requires (AND)`):** Her ön koşulu sağlayan zafiyet düğümünden `node_and_<vuln_id>` düğümüne gider (`capability` alanını taşır).
+- **Çıkan kenar (`Enables (AND)`):** `node_and_<vuln_id>` düğümünden hedef zafiyete gider (`required_capabilities` listesini taşır).
+- **Yol ve savunma semantiği (`find_paths.py`, `cut_edges.py`, `paths_after.py`):**
+  - Tüm ön koşul kolları aynı anda erişilebilir değilse saldırı yolu **oluşmaz**.
+  - Birleşik olasılık tüm kollardaki tekil zafiyetlerin olasılıklarının çarpımıdır (`and_preconditions.all_vulnerabilities`).
+  - Ön koşul kollarından **herhangi biri** bir savunma kontrolüyle kesilirse (`etkinlik ≥ 0.9`) tüm `AND` yolu `"kesildi"` durumuna geçer.

@@ -154,56 +154,68 @@ def find_attack_paths(edges_file=None, output_file=None, csv_path=None):
     with open(edges_file, 'r', encoding='utf-8') as f:
         edges = json.load(f)
 
+    import itertools
     import networkx as nx
     G = nx.DiGraph()
+    and_gates = {}  # node_and_V -> {"target": V, "required": [cap1, cap2], "by_cap": {cap: [src_v, ...]}}
     for edge in edges:
         src = edge.get('source')
         tgt = edge.get('target')
         relation = edge.get('relation', '')
         technique = edge.get('technique_name', '')
-        vuln_id = edge.get('vuln_id') or (src if src.startswith('V') else None)
+        vuln_id = edge.get('vuln_id') or (src if src and src.startswith('V') else None)
         if src and tgt:
             G.add_edge(src, tgt, relation=relation, technique_name=technique, vuln_id=vuln_id)
+            if relation == "Enables (AND)" and src.startswith("node_and_"):
+                g_info = and_gates.setdefault(src, {"target": tgt, "required": [], "by_cap": {}})
+                g_info["target"] = tgt
+                g_info["required"] = list(edge.get("required_capabilities") or [])
+            elif relation == "Requires (AND)" and tgt.startswith("node_and_"):
+                g_info = and_gates.setdefault(tgt, {"target": None, "required": [], "by_cap": {}})
+                cap = edge.get("capability") or technique
+                g_info["by_cap"].setdefault(cap, []).append(src)
 
     entry_nodes = [node for node in G.nodes() if node.startswith('node_entry_')]
     target_nodes = [node for node in G.nodes() if node.startswith('node_target_')]
 
+    def _skorla_yol(vuln_nodes_in_path, target):
+        probabilities = []
+        has_missing_vector = False
+        for v_id in vuln_nodes_in_path:
+            if v_id in vuln_data:
+                p = vuln_data[v_id]["probability"]
+                if p is None:
+                    has_missing_vector = True
+                else:
+                    probabilities.append(p)
+            else:
+                logging.warning(f"Zafiyet envanterde bulunamadı: {v_id}")
+                has_missing_vector = True
+        if target in TARGET_CRITICALITIES:
+            target_criticality = TARGET_CRITICALITIES[target]
+        else:
+            logging.warning(f"Bilinmeyen hedef düğüm ({target}) tespit edildi!")
+            target_criticality = 5.0
+        if has_missing_vector:
+            path_risk = None
+        else:
+            prod_p = math.prod(probabilities) if probabilities else 0.0
+            path_risk = round(prod_p * target_criticality, 4)
+        path_v2_scores = [v2_scores.get(node, 0.0) for node in vuln_nodes_in_path if node in v2_scores]
+        secondary_v2_score = max(path_v2_scores) if path_v2_scores else 0.0
+        return target_criticality, path_risk, secondary_v2_score
+
+    # Standart (tek kollu) saldırı yolları — node_and_* düğümlerinden geçen yollar aşağıda VE semantiğiyle işlenir
+    G_plain = G.copy()
+    G_plain.remove_nodes_from(list(and_gates))
+
     paths_data = []
     for source in entry_nodes:
         for target in target_nodes:
-            if nx.has_path(G, source, target):
-                for path in nx.all_simple_paths(G, source, target):
-                    probabilities = []
-                    has_missing_vector = False
-
+            if nx.has_path(G_plain, source, target):
+                for path in nx.all_simple_paths(G_plain, source, target):
                     vuln_nodes_in_path = [node for node in path if node.startswith('V')]
-
-                    for v_id in vuln_nodes_in_path:
-                        if v_id in vuln_data:
-                            p = vuln_data[v_id]["probability"]
-                            if p is None:
-                                has_missing_vector = True
-                            else:
-                                probabilities.append(p)
-                        else:
-                            logging.warning(f"Zafiyet envanterde bulunamadı: {v_id}")
-                            has_missing_vector = True
-
-                    if target in TARGET_CRITICALITIES:
-                        target_criticality = TARGET_CRITICALITIES[target]
-                    else:
-                        logging.warning(f"Bilinmeyen hedef düğüm ({target}) tespit edildi!")
-                        target_criticality = 5.0
-
-                    if has_missing_vector:
-                        path_risk = None
-                    else:
-                        prod_p = math.prod(probabilities) if probabilities else 0.0
-                        path_risk = round(prod_p * target_criticality, 4)
-
-                    path_v2_scores = [v2_scores.get(node, 0.0) for node in vuln_nodes_in_path if node in v2_scores]
-                    secondary_v2_score = max(path_v2_scores) if path_v2_scores else 0.0
-
+                    target_criticality, path_risk, secondary_v2_score = _skorla_yol(vuln_nodes_in_path, target)
                     paths_data.append({
                         "source": source,
                         "target": target,
@@ -213,6 +225,60 @@ def find_attack_paths(edges_file=None, output_file=None, csv_path=None):
                         "length": len(path) - 1,
                         "path_risk": path_risk,
                         "secondary_v2_score": secondary_v2_score
+                    })
+
+    # Çoklu ön koşul (VE / AND kapısı) saldırı yolları: tüm ön koşul kolları birlikte sağlanmalıdır
+    for gate, info in and_gates.items():
+        v_tgt = info["target"]
+        req_caps = info["required"]
+        if not v_tgt or not req_caps:
+            continue
+        cap_branch_paths = []
+        tum_saglandi = True
+        for cap in req_caps:
+            kollari = []
+            for prov in info["by_cap"].get(cap, []):
+                for src in entry_nodes:
+                    if nx.has_path(G_plain, src, prov):
+                        for p in nx.all_simple_paths(G_plain, src, prov):
+                            kollari.append(p)
+            if not kollari:
+                tum_saglandi = False
+                break
+            cap_branch_paths.append(kollari)
+        if not tum_saglandi:
+            continue
+
+        for target in target_nodes:
+            if not nx.has_path(G_plain, v_tgt, target):
+                continue
+            for tail in nx.all_simple_paths(G_plain, v_tgt, target):
+                for combo in itertools.product(*cap_branch_paths):
+                    birlesik_zaf = []
+                    for br in combo:
+                        for n in br:
+                            if n.startswith("V") and n not in birlesik_zaf:
+                                birlesik_zaf.append(n)
+                    for n in tail:
+                        if n.startswith("V") and n not in birlesik_zaf:
+                            birlesik_zaf.append(n)
+                    target_criticality, path_risk, secondary_v2_score = _skorla_yol(birlesik_zaf, target)
+                    temsili_yol = list(combo[0]) + [gate] + list(tail)
+                    paths_data.append({
+                        "source": combo[0][0],
+                        "target": target,
+                        "target_name": target,
+                        "target_criticality": target_criticality,
+                        "path": temsili_yol,
+                        "length": len(temsili_yol) - 1,
+                        "path_risk": path_risk,
+                        "secondary_v2_score": secondary_v2_score,
+                        "and_preconditions": {
+                            "gate": gate,
+                            "capabilities": req_caps,
+                            "branches": [list(b) for b in combo],
+                            "all_vulnerabilities": birlesik_zaf,
+                        },
                     })
 
     paths_data.sort(key=lambda x: (x["path_risk"] is not None, x["path_risk"] if x["path_risk"] is not None else 0,
