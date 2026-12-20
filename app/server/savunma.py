@@ -96,6 +96,28 @@ def kayitli():
                    "defense/test-waf.sh, kayıtlı çıktı" + (f" ({tarih})" if tarih else ""))
 
 
+@lru_cache(maxsize=1)
+def zafiyet_testleri():
+    """Kayıtlı test-waf.sh gruplarını vuln_id bazında özetler (KanitPaneli bağlantısı için)."""
+    veri = kayitli()
+    sonuc = {}
+    for kat in veri["kategoriler"]:
+        for g in kat["gruplar"]:
+            vidler = re.findall(r"V\d{3}", g["ad"])
+            if not vidler or not g["testler"]:
+                continue
+            ozet = {
+                "grup": g["ad"],
+                "toplam": len(g["testler"]),
+                "beklenmeyen": sum(1 for t in g["testler"] if t["beklenmeyen"]),
+                "ozet": [f"{t['ad']} → {t['sonuc']}" for t in g["testler"]],
+                "kaynak": veri["kaynak"],
+            }
+            for vid in vidler:
+                sonuc[vid] = ozet
+    return sonuc
+
+
 # --- Canlı çalıştırma ---
 # Test ~30 sn sürer; arka planda çalışır, sayfa durumu sorar. Son canlı çıktı runs/_genel/ altına
 # yazılır; sunucu yeniden başlasa da son sonuç görünür.
@@ -166,3 +188,14 @@ def baslat():
 
     threading.Thread(target=_is, name="savunma-testi", daemon=True).start()
     return True, "Başladı."
+
+
+def sifirla():
+    """Canlı test sonuçlarını kayıtlı referans çıktıya döndürür. Dönüş: (sıfırlandı mı, mesaj)."""
+    with _kilit:
+        if _canli["durum"] == "calisiyor":
+            return False, "Test çalışırken sıfırlanamaz."
+        if SON_CIKTI.exists():
+            SON_CIKTI.unlink(missing_ok=True)
+        _canli.update(durum="bos", baslangic=None, mesaj="")
+        return True, "Kayıtlı referans çıktısına dönüldü."

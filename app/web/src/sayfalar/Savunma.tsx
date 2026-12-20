@@ -21,6 +21,7 @@ export default function Savunma() {
   const onceki = useRef(veri?.calisma.durum);
   const calisiyor = veri?.calisma.durum === "calisiyor";
   const [somuruSuruyor] = useKalici<boolean>("savunma.somuru.suruyor", false);   // gösterim WAF modunu değiştiriyor
+  const [istek, setIstek] = useState(false);   // sıfırlama isteği sürerken butonu kapat
 
   // Test sürerken durumu sor; bitince sonuçları satır satır göster
   useEffect(() => {
@@ -44,6 +45,20 @@ export default function Savunma() {
   const calistir = async () => {
     setUyari(null);
     try { await gonder("/api/savunma/calistir"); yenile(); } catch (e) { setUyari((e as Error).message); }
+  };
+
+  const sifirla = async () => {
+    setUyari(null);
+    setIstek(true);
+    try {
+      const r = await fetch("/api/savunma/canli", { method: "DELETE" });
+      if (!r.ok) throw new Error(`Sunucu hatası (${r.status})`);
+      yenile();
+    } catch (e) {
+      setUyari((e as Error).message);
+    } finally {
+      setIstek(false);
+    }
   };
 
   return (
@@ -84,6 +99,12 @@ export default function Savunma() {
                     </p>
                     <p className="mt-1.5 mb-0 text-sm text-ikincil">Kaynak: {v.kaynak}.</p>
                   </div>
+                  {v.canli_sonuc && (
+                    <button type="button" onClick={sifirla} disabled={calisiyor || istek}
+                      className="rounded-xl border border-cizgi-koyu bg-yuzey px-4 py-2 text-sm font-medium text-metin hover:border-vurgu disabled:opacity-50">
+                      Kayıtlı referans çıktısına dön
+                    </button>
+                  )}
                 </div>
                 <div aria-hidden className="h-2 overflow-hidden rounded-full bg-cizgi-acik">
                   <div className={birlestir("h-full rounded-full transition-all", bitti ? "bg-savunma" : "bg-vurgu")}
