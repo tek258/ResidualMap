@@ -85,9 +85,9 @@ def _edge_vulnerability_id(edge: dict) -> Optional[str]:
     tgt = (edge.get("target") or "").strip()
     rel = (edge.get("relation") or "").strip()
 
-    if src.startswith("node_entry_"):
+    if src.startswith("node_entry_") or src.startswith("node_and_"):
         return tgt if tgt and not tgt.startswith("node_target_") else None
-    if rel == "Chains To":
+    if rel in ("Chains To", "Requires (AND)"):
         return src if src and not src.startswith("node_target_") else None
     return src if src and not src.startswith("node_target_") else None
 
@@ -168,6 +168,15 @@ def cut_edges(
                 edge_status_lookup.get((nodes[i], nodes[i + 1]), "acik")
                 for i in range(len(nodes) - 1)
             ]
+            # Çoklu ön koşul (VE / AND) yolunda herhangi bir ön koşul kolu kesildiyse tüm yol kesilir
+            and_info = p_obj.get("and_preconditions")
+            if and_info:
+                gate = and_info.get("gate")
+                for br in and_info.get("branches", []):
+                    for i in range(len(br) - 1):
+                        hop_statuses.append(edge_status_lookup.get((br[i], br[i + 1]), "acik"))
+                    if br and gate:
+                        hop_statuses.append(edge_status_lookup.get((br[-1], gate), "acik"))
             if "kesildi" in hop_statuses:
                 p_status = "kesildi"
             elif "zayifladi" in hop_statuses:

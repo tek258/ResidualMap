@@ -194,14 +194,14 @@ def zafiyet_skorla(vid: str, analiz: str = kaynak.REFERANS):
 
 
 @app.get("/api/plan/aciklama")
-def plan_aciklamasi(analiz: str = kaynak.REFERANS, kesintisiz: bool = False, sira: int = 2):
-    i = isler.bul(yapay_zeka.plan_anahtari(_k(analiz), kesintisiz, sira))
+def plan_aciklamasi(analiz: str = kaynak.REFERANS, kesintisiz: bool = False, butce_sira: int = 3):
+    i = isler.bul(yapay_zeka.plan_anahtari(_k(analiz), kesintisiz, butce_sira))
     return i.ozet() if i else None
 
 
 @app.post("/api/plan/aciklama")
-def plan_acikla(analiz: str = Body(kaynak.REFERANS), kesintisiz: bool = Body(False), sira: int = Body(2)):
-    return _hata(yapay_zeka.plan_acikla_baslat, _k(analiz), kesintisiz, sira)
+def plan_acikla(analiz: str = Body(kaynak.REFERANS), kesintisiz: bool = Body(False), butce_sira: int = Body(3)):
+    return _hata(yapay_zeka.plan_acikla_baslat, _k(analiz), kesintisiz, butce_sira)
 
 
 @app.get("/api/ai-iz")

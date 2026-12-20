@@ -52,7 +52,8 @@ def main():
 
     sonuc = []
     for p in paths:
-        zafiyetler = [n for n in p["path"] if n.startswith("V")]
+        and_info = p.get("and_preconditions") or {}
+        zafiyetler = list(and_info.get("all_vulnerabilities") or [n for n in p["path"] if n.startswith("V")])
         etk = {v: float(residual[v]["etkinlik"]) for v in zafiyetler}
         c = fp.TARGET_CRITICALITIES[p["target"]]
         once = sonra = None

@@ -38,24 +38,37 @@ def test_grafik_repodaki_grafikle_ayni():
     assert zincir["x"] > [d for d in g["dugumler"] if d["id"] == "V002"][0]["x"]   # V002 → V025 zinciri
 
 
-def test_plan_hedefleri():
+def test_plan_iki_senaryo():
     p = c.get("/api/plan").json()
-    assert p["taban_yol_riski"] == pytest.approx(101.44, abs=0.01)
-    yuzde30 = p["planlar"][2]
-    assert yuzde30["hedef"] == 30 and len(yuzde30["adimlar"]) == 7
-    assert yuzde30["yol_riski"] == pytest.approx(70.20, abs=0.01)
-    assert p["en_fazla_yuzde"] == 56
-    for plan in p["planlar"]:                             # her plan hedefini gerçekten tutturuyor
-        if plan["ulasilabilir"] and plan["hedef"]:
-            assert plan["yol_riski"] <= p["taban_yol_riski"] * (1 - plan["hedef"] / 100) + 1e-6
+    assert p["baslangic"]["yol_riski"] == pytest.approx(186.29, abs=0.05)
+    assert p["taban_yol_riski"] == pytest.approx(101.44, abs=0.05)
+    # 1. Seçenek: Uyguladığımız savunma mimarisi (koda dokunmadan)
+    s = p["savunma"]
+    assert s["yol_riski"] == pytest.approx(101.44, abs=0.05)
+    assert (s["kesildi"], s["zayifladi"], s["acik"]) == (13, 4, 19)
+    assert len(s["katmanlar"]) == 5 and s["katmanlar"][0]["yol_katki"] > 0
+    # 2. Seçenek: Koda müdahale edilseydi (kaynak kodu + bağımlılıklar)
+    k = p["kod"]
+    assert k["onlem_sayisi"] == 15 and len(k["adimlar"]) == 15
+    assert k["yol_riski"] == pytest.approx(44.58, abs=0.05)
+    assert k["acik"] == 0
+    assert k["test_sonrasi"]["yol_riski"] == pytest.approx(20.22, abs=0.05)
+    assert k["test_sonrasi"]["kesildi"] == 34
+    assert [g["id"] for g in k["gruplar"]] == ["kod", "bagimlilik"]
+    assert set(k["gruplar"][0]["onlemler"]) == {"K01", "K02", "K03", "K04"}
+    assert len(k["gruplar"][1]["onlemler"]) == 11
+    # SİPER-AI kısıtları: 8/16/24/Tümü saat bütçeleri ve kesintisiz hizmet filtresi
+    assert [b["butce_saat"] for b in k["butceler"]] == [8, 16, 24, None]
+    b16 = k["butceler"][1]
+    assert b16["efor_saat"] <= 16 and b16["yol_riski"] == pytest.approx(69.70, abs=0.05)
 
 
-def test_kesintisiz_planda_kesinti_gerektiren_onlem_yok():
+def test_plan_kesintisiz_kisiti():
     p = c.get("/api/plan?kesintisiz=true").json()
-    assert p["en_fazla_yuzde"] == 45
-    assert not p["planlar"][4]["ulasilabilir"]            # %50 bu modda ulaşılamaz
-    for plan in p["planlar"]:
-        for a in plan.get("adimlar", []):
+    for bp in p["kod"]["butceler"]:
+        if bp["butce_saat"] is not None:
+            assert bp["efor_saat"] <= bp["butce_saat"]
+        for a in bp["adimlar"]:
             assert p["onlemler"][a["onlem"]]["kesinti"] != "var"
 
 
@@ -169,7 +182,7 @@ def test_ornek_veriyle_analiz_akisi():
         o = c.get(f"/api/ozet?analiz={rid}").json()
         assert o["zafiyet"] == 61 and o["yol"] == g["yol"]
         p = c.get(f"/api/plan?analiz={rid}").json()
-        assert p["yontem"] == "açgözlü" and p["planlar"][2]["ulasilabilir"]
+        assert p["kod"]["onlem_sayisi"] > 0 and p["kod"]["yol_riski"] < p["taban_yol_riski"]
         assert len(c.get(f"/api/zafiyetler?analiz={rid}").json()) == 61
         # Envanter seçimiyle aynı çalıştırma referans sayılarını verir
         c.post(f"/api/analizler/{rid}/bulgular", json={"secim": "envanter"})

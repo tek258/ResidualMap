@@ -104,13 +104,17 @@ def generate_attack_edges(csv_path=CSV_PATH, output_edges_path=OUTPUT_EDGES_PATH
             v_id = row.get("vuln_id", "").strip()
             if not v_id:
                 continue
+            # Birden fazla ön koşul (VE / AND ilişkisi): ';' veya '+' ile ayrılabilir
+            raw_req = row.get("requires_capability", "none").strip().lower() or "none"
+            req_list = [c.strip() for c in raw_req.replace("+", ";").split(";") if c.strip() and c.strip() != "none"]
             vulnerabilities.append({
                 "id": v_id,
                 "name": row.get("name", "").strip(),
                 "component": row.get("component", "").strip().lower(),
                 "cwe_id": row.get("cwe_id", "").strip().upper(),
                 "entry_point": row.get("entry_point", "").strip().lower(),
-                "requires_capability": row.get("requires_capability", "none").strip().lower() or "none",
+                "requires_capability": raw_req,
+                "requires_list": req_list,
                 "grants_capability": row.get("grants_capability", "none").strip().lower() or "none",
                 # Hedef: dondurulmuş envanterde kayıt bazlı kanıtlı hedef (hedef, hedef_gerekcesi;
                 # tools/kanit_dogrula.py), uygulamanın 3. adımında yeni kayıtlar için onaylanan hedef.
@@ -128,10 +132,10 @@ def generate_attack_edges(csv_path=CSV_PATH, output_edges_path=OUTPUT_EDGES_PATH
         name = v["name"]
         cwe_id = v["cwe_id"]
         entry_point = v["entry_point"]
-        requires = v["requires_capability"]
+        req_list = v["requires_list"]
 
-        # KRİTİK DÜZELTME: Eğer zafiyetin bir ön koşulu (requires) varsa, dışarıdan doğrudan giriş noktası ATAMA!
-        if requires == "none":
+        # KRİTİK DÜZELTME: Eğer zafiyetin bir veya daha fazla ön koşulu varsa, dışarıdan doğrudan giriş noktası ATAMA!
+        if not req_list:
             if entry_point in ENTRY_POINT_NODES:
                 entry_node = ENTRY_POINT_NODES[entry_point]
                 edges.append({
@@ -161,24 +165,48 @@ def generate_attack_edges(csv_path=CSV_PATH, output_edges_path=OUTPUT_EDGES_PATH
         else:
             unmapped_targets.append(v_id)
 
-    # Capability (Yetenek) tabanlı mantıksal zincirleme ('Chains To' ilişkileri)
+    # Capability (Yetenek) tabanlı mantıksal zincirleme ('Chains To' ve çoklu 'VE / AND' kapıları)
     capability_sources = {}
     for v in vulnerabilities:
         grants = v["grants_capability"]
         if grants != "none":
-            capability_sources.setdefault(grants, []).append(v["id"])
+            for g in [x.strip() for x in grants.replace("+", ";").split(";") if x.strip() and x.strip() != "none"]:
+                capability_sources.setdefault(g, []).append(v["id"])
 
     for v in vulnerabilities:
-        requires = v["requires_capability"]
-        if requires != "none" and requires in capability_sources:
-            for source_id in capability_sources[requires]:
-                if source_id != v["id"]:
-                    edges.append({
-                        "source": source_id,
-                        "target": v["id"],
-                        "relation": "Chains To",
-                        "technique_name": f"{requires} elde edilince mümkün olur"
-                    })
+        req_list = v["requires_list"]
+        if len(req_list) == 1:
+            req = req_list[0]
+            if req in capability_sources:
+                for source_id in capability_sources[req]:
+                    if source_id != v["id"]:
+                        edges.append({
+                            "source": source_id,
+                            "target": v["id"],
+                            "relation": "Chains To",
+                            "technique_name": f"{req} elde edilince mümkün olur"
+                        })
+        elif len(req_list) >= 2:
+            # Çoklu ön koşul (VE / AND kapısı): tüm ön koşulların en az bir sağlayıcısı olmalı
+            if all(any(sid != v["id"] for sid in capability_sources.get(req, [])) for req in req_list):
+                and_node = f"node_and_{v['id']}"
+                for req in req_list:
+                    for source_id in capability_sources[req]:
+                        if source_id != v["id"]:
+                            edges.append({
+                                "source": source_id,
+                                "target": and_node,
+                                "relation": "Requires (AND)",
+                                "technique_name": f"{req} (VE ön koşulu)",
+                                "capability": req,
+                            })
+                edges.append({
+                    "source": and_node,
+                    "target": v["id"],
+                    "relation": "Enables (AND)",
+                    "technique_name": "Tüm ön koşullar sağlandı: " + " VE ".join(req_list),
+                    "required_capabilities": req_list,
+                })
 
     # Tekrarlayan ve fazla kenarların temizlenmesi (Unique edges)
     unique_edges = []

@@ -56,29 +56,38 @@ def canli_skorla(k, vid):
     return {"skor": skor, "sinif": sinif, "gerekce": gerekce, "sure_sn": sure, "kaydedildi": kayit}
 
 
-def plan_anahtari(k, kesintisiz, sira):
-    return f"plan:{k.id}:{int(bool(kesintisiz))}:{sira}"
+def plan_anahtari(k, kesintisiz=False, butce_sira=3):
+    return f"plan:{k.id}:{int(bool(kesintisiz))}:{butce_sira}"
 
 
-def plan_verisi(k, kesintisiz, sira):
-    p = plan.planlar(k, kesintisiz)["planlar"][sira]
-    if not p["ulasilabilir"]:
-        raise ValueError("Bu hedefe ulaşılamıyor; açıklanacak plan yok.")
-    secim = [a["onlem"] for a in p["adimlar"]]
-    return p, secim
+def plan_verisi(k, kesintisiz=False, butce_sira=3):
+    butceler = plan.planlar(k, kesintisiz)["kod"]["butceler"]
+    idx = max(0, min(int(butce_sira), len(butceler) - 1))
+    secilen = butceler[idx]
+    secim = [a["onlem"] for a in secilen["adimlar"]]
+    if not secim:
+        raise ValueError("Seçilen kısıtlar altında uygulanabilir önlem bulunamadı.")
+    return secilen, secim
 
 
-def plan_acikla_baslat(k, kesintisiz, sira):
+def plan_acikla_baslat(k, kesintisiz=False, butce_sira=3):
     from pipeline import ai_aciklama, ai_skor
     ok, mesaj, _ = ai_skor.ollama_durumu()
     if not ok:
         raise ValueError(mesaj)
-    p, secim = plan_verisi(k, kesintisiz, sira)
+    secilen, secim = plan_verisi(k, kesintisiz, butce_sira)
     if not hasattr(k.m, "adlar"):
         k.m.adlar = {v: r["name"] for v, r in k.envanter.items()}
-    veri = ai_aciklama.baglam(k.m, secim, plan.GUVEN, p["efor_saat"])
-    veri["hedef"] = (f"kalan yol riskini en az %{p['hedef']} azaltmak" if p["hedef"]
-                     else "katalogdaki önlemlerle ulaşılabilecek en düşük risk")
+    veri = ai_aciklama.baglam(k.m, secim, plan.GUVEN, secilen["efor_saat"])
+    kisit = []
+    if secilen["butce_saat"] is not None:
+        kisit.append(f"en fazla {secilen['butce_saat']} saat bakım bütçesi")
+    if kesintisiz:
+        kisit.append("kesintisiz hizmet kısıtı")
+    veri["hedef"] = (
+        f"{' ve '.join(kisit)} altında kalan yol riskini en çok azaltan önlem bileşimini uygulamak"
+        if kisit else "mevcut savunmanın üzerine uygulama kodu ve bağımlılık düzeltmeleriyle kalan riski en aza indirmek"
+    )
     m = _model()
 
     def _is(is_):
@@ -88,7 +97,7 @@ def plan_acikla_baslat(k, kesintisiz, sira):
             raise RuntimeError(ek)
         return {"metin": metin, "uyari": ek, "veri": veri, "model": m.MODEL_NAME}
 
-    return isler.baslat(plan_anahtari(k, kesintisiz, sira), "Plan açıklaması", _is).ozet()
+    return isler.baslat(plan_anahtari(k, kesintisiz, butce_sira), "Plan açıklaması", _is).ozet()
 
 
 def iz(k):
@@ -99,20 +108,17 @@ def iz(k):
 
 
 def rapor(k):
-    """Analiz raporu (HTML). Plan: %30 hedefi (ulaşılamıyorsa en kapsamlı plan); açıklandıysa AI metni."""
+    """Analiz raporu (HTML). Plan: 'Koda müdahale edilseydi' senaryosu; açıklandıysa AI metni."""
     from pipeline import rapor as rp
-    pl = plan.planlar(k, False)
-    sira = next((i for i, p in enumerate(pl["planlar"]) if p["hedef"] == 30 and p["ulasilabilir"]), len(pl["planlar"]) - 1)
-    p, secim = plan_verisi(k, False, sira)
+    kod, secim = plan_verisi(k, False, 3)
     kat = plan.katalog(k)
     taban = k.m.degerlendir(k.m.mevcut)
     son = k.m.senaryo(secim, plan.GUVEN)
-    is_ = isler.bul(plan_anahtari(k, False, sira))
+    is_ = isler.bul(plan_anahtari(k, False, 3))
     aciklama = (is_.sonuc["metin"], is_.sonuc["uyari"]) if is_ and is_.durum == isler.BITTI else None
     onlem = {
-        "butce": p["efor_saat"], "efor": p["efor_saat"], "toplam_yol": len(k.m.yollar),
-        "dayanak": "plan aşaması (etkinlik gerekçeye dayalı); " + (f"hedef: kalan yol riskini %{p['hedef']} azaltmak"
-                                                                   if p["hedef"] else "hedef: en düşük risk"),
+        "butce": kod["efor_saat"], "efor": kod["efor_saat"], "toplam_yol": len(k.m.yollar),
+        "dayanak": "plan aşaması (etkinlik gerekçeye dayalı); koda ve bağımlılıklara müdahale edilseydi",
         "once": {"yol": taban["yol_riski"], "kesik": taban["yol_durum"].get("kesildi", 0)},
         "sonra": {"yol": son["yol_riski"], "kesik": son["yol_durum"].get("kesildi", 0)},
         "dusus_yuzde": (1 - son["yol_riski"] / taban["yol_riski"]) * 100 if taban["yol_riski"] else 0,

@@ -6,12 +6,12 @@ import { Kart } from "./ortak";
 
 type Sonuc = { metin: string; uyari: number[]; veri: unknown; model: string };
 
-/** Seçilen planı yerel modelle Türkçe açıklar. Sayılar motordan gelir; model yalnızca anlatır. */
-export default function PlanAciklamasi({ kesintisiz, sira }: { kesintisiz: boolean; sira: number }) {
+/** Seçilen kısıtlı planı yerel modelle Türkçe açıklar. Sayılar motordan gelir; model yalnızca anlatır. */
+export default function PlanAciklamasi({ kesintisiz, butceSira }: { kesintisiz: boolean; butceSira: number }) {
   const { analiz } = useAnaliz();
   const ortam = useApi<Ortam>("/api/ortam").veri;
   const [acilis] = useState(() => Date.now());      // her açılışta sunucuya sor (önbelleğe alınmasın)
-  const adres = `/api/plan/aciklama?analiz=${encodeURIComponent(analiz)}&kesintisiz=${kesintisiz}&sira=${sira}&t=${acilis}`;
+  const adres = `/api/plan/aciklama?analiz=${encodeURIComponent(analiz)}&kesintisiz=${kesintisiz}&butce_sira=${butceSira}&t=${acilis}`;
   const onceki = useApi<IsDurumu | null>(adres);
   const [is_, setIs] = useIs(null);
   const [hata, setHata] = useState<string | null>(null);
@@ -20,7 +20,7 @@ export default function PlanAciklamasi({ kesintisiz, sira }: { kesintisiz: boole
 
   const acikla = async () => {
     setHata(null);
-    try { setIs(await gonder<IsDurumu>("/api/plan/aciklama", { analiz, kesintisiz, sira })); }
+    try { setIs(await gonder<IsDurumu>("/api/plan/aciklama", { analiz, kesintisiz, butce_sira: butceSira })); }
     catch (e) { setHata((e as Error).message); }
   };
   const sonuc = is_?.durum === "bitti" ? (is_.sonuc as Sonuc) : null;

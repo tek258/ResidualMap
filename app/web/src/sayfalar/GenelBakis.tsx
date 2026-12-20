@@ -25,8 +25,8 @@ export default function GenelBakis() {
               Bugün {o.varlik} kritik varlığa giden {o.yol} yolun {iyelik(o.durum.acik)} açık; kontroller {o.durum.kesildi} yolu
               kesiyor, {o.durum.zayifladi} yolu zayıflatıyor. Katalogdaki {o.en_fazla.onlem} önlemin hepsi alınınca
               {o.en_fazla.acik ? ` ${o.en_fazla.acik} zafiyet açık kalıyor, ${o.en_fazla.zayifladi} zafiyet` : ` açık zafiyet kalmıyor; ${o.en_fazla.zayifladi} zafiyet`} yalnızca
-              zayıflıyor: önlemler uygulanıp testle doğrulanana kadar kapanmış sayılmaz. Yol riski {sayi(o.yol_riski)} → {sayi(o.en_fazla.yol_riski)} olur
-              {o.plan30 ? `; ${o.plan30.onlem} önlemlik bir plan riski %${o.plan30.azalma_yuzde} azaltır` : ""}.
+              zayıflıyor: önlemler uygulanıp testle doğrulanana kadar kapanmış sayılmaz. Yol riski {sayi(o.yol_riski)} → {sayi(o.kod_plani.yol_riski)} olur
+              (uygulanıp test edilirse {sayi(o.kod_plani.test_yol_riski)}, {o.kod_plani.test_kesildi}/{o.yol} yol kesilir).
             </p>
           </section>
 
@@ -43,11 +43,11 @@ export default function GenelBakis() {
             <Metrik etiket="Artık zafiyet riski" deger={<span className="text-savunma">−%{o.zafiyet_riski.azalma_yuzde}</span>}
               alt={`${Math.round(o.zafiyet_riski.once)} → ${Math.round(o.zafiyet_riski.sonra)}, kontroller açıkken`} />
             <Metrik etiket="Kalan yol riski" deger={sayi(o.yol_riski)} alt={`${o.yol} yolun toplam riski`} />
-            {o.plan30 && <Link to="/plan" className="block rounded-kart border border-vurgu-cizgi bg-vurgu-acik px-6 py-6 text-vurgu-koyu hover:text-vurgu-koyu">
-              <div className="text-sm">{o.plan30.hedef ? `%${o.plan30.hedef} hedefli plan ile` : "En kapsamlı plan ile"}</div>
-              <div className="rakam mt-1 text-[34px] font-semibold">{o.plan30.onlem} önlem</div>
-              <div className="mt-2 text-[13px]">yol riski {sayi(o.yol_riski)} → {sayi(o.plan30.yol_riski)} · Planı aç →</div>
-            </Link>}
+            <Link to="/plan" className="block rounded-kart border border-vurgu-cizgi bg-vurgu-acik px-6 py-6 text-vurgu-koyu hover:text-vurgu-koyu">
+              <div className="text-sm">Koda dokunulsaydı</div>
+              <div className="rakam mt-1 text-[34px] font-semibold">−%{o.kod_plani.azalma_yuzde}</div>
+              <div className="mt-2 text-[13px]">yol riski {sayi(o.yol_riski)} → {sayi(o.kod_plani.yol_riski)} · {o.kod_plani.onlem} önlem →</div>
+            </Link>
           </section>
 
           <div className="flex flex-wrap items-start gap-7">

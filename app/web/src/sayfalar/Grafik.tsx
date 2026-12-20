@@ -6,7 +6,7 @@ import { useAnaliz, useAnalizAdresi } from "../analiz";
 import { useKalici } from "../kalici";
 import { DURUM_AD, DURUM_CIZGI, DURUM_ROZET, Durumlu, Haplar, Kart, Nokta, Rozet, birlestir } from "../bilesenler/ortak";
 
-const MOD_AD: Record<Mod, string> = { once: "Kontroller öncesi", bugun: "Bugün", plan: "%30 planı sonrası" };
+const MOD_AD: Record<Mod, string> = { once: "Kontroller öncesi", bugun: "Uyguladığımız savunma", plan: "Koda dokunulsaydı" };
 const ADIM_RENK = ["bg-cizgi-acik text-kesik-metin", "bg-vurgu-acik text-vurgu-koyu", "bg-acik-zemin text-acik-metin", "bg-savunma-acik text-savunma"];
 
 export default function Grafik() {
@@ -122,7 +122,7 @@ export default function Grafik() {
                   <Link to="/plan" className="text-sm font-medium">Bu yolları kapatan önlemler →</Link>
                 </Kart>
               </div>
-              <p className="m-0 text-[13px] text-ikincil">"%30 planı sonrası", Önlem planındaki %30 hedefinin (ulaşılamıyorsa en kapsamlı planın) grafiğe etkisini gösterir. {g.kenarlar.length} kenar, {g.yollar.length} yol.</p>
+              <p className="m-0 text-[13px] text-ikincil">"Koda dokunulsaydı", Önlem planındaki kaynak kodu düzeltmeleri ve bağımlılık güncellemelerinin birlikte uygulanmasının grafiğe etkisini gösterir. {g.kenarlar.length} kenar, {g.yollar.length} yol.</p>
             </>
           );
         }}
